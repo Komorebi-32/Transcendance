@@ -1,3 +1,5 @@
+**English** · [Français](modules_analysis.fr.md)
+
 # What is this doc
 
 Analysis of every module in the subject, and how well each one fits our idea. It is the reference for choosing or swapping modules. The modules we chose and the workload estimates are in [modules_and_workload.md](modules_and_workload.md).
