@@ -27,3 +27,19 @@ Slide 19 listed "data types (ids, timestamps, enums)" as open. Every table, endp
 - Route params that are ids are validated as UUIDs (invalid → 400, not 500).
 - Never send `Date` objects over the wire in shared types — use `string` (ISO). Convert at the edges.
 - Adding an enum value = a migration + a change to `enums.ts` → a contract change: agree with the other groups first, then `!` and a `BREAKING CHANGE:` footer if their code must change (CONTRIBUTING §3.2).
+
+## Update (2026-12-03): `Uuid` is a plain string
+
+**Before:** the Decision section above says `Uuid` is "a branded string". A branded type
+is a TypeScript trick that makes the compiler treat a `Uuid` as different from any other
+`string`, so an email could never be passed where an id is expected.
+
+**Now:** `Uuid` is a plain `string`. `UuidSchema` (in `packages/shared/src/common.ts`)
+checks the UUID format wherever data enters the API: route parameters, request bodies.
+
+**Why:** Prisma returns every id as a plain `string`. With a branded type, each group would
+have to convert ids by hand everywhere they use Prisma, which adds work and errors for
+little benefit in a project of this size.
+
+**What this means for your code:** type ids as `Uuid` (or `string`) and validate them
+with `UuidSchema` at the boundary. No conversion is needed.
