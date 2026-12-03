@@ -4,5 +4,6 @@
 export const APP_NAME = 'Showcase Room';
 export const API_PREFIX = 'api';
 
+export * from './common';
 export * from './errors';
 export * from './health';
