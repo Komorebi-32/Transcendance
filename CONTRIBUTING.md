@@ -6,7 +6,9 @@ How we work with Git and GitHub on Transcendance: branches, commit messages, pul
 
 Notes that change often and need no review (meeting notes, glossary, how-tos) go in the [wiki](https://github.com/Komorebi-32/Transcendance/wiki), not in the repository. The wiki is a separate git repository: edit it directly, with no branch and no pull request. Decisions and docs that describe the code stay in `documentation/` and go through pull requests.
 
-Sources: `documentation/en.subject.transcenDANCE.pdf` (v21.1), [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), [modules_and_workload.md](documentation/modules_and_workload.md) for the groups. Last update: Dec 2 2026.
+Most docs have a French version next to them, named `<name>.fr.md`, with a link at the top to switch language. The English version is the reference. If you change a doc that has a French version, update both in the same pull request.
+
+Sources: `documentation/en.subject.transcenDANCE.pdf` (v21.1), [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), [modules_and_workload.md](documentation/modules_and_workload.md) for the groups. Last update: Dec 3 2026.
 
 ## Why these rules
 
