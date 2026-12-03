@@ -1,3 +1,5 @@
+**English** · [Français](0001-monorepo-pnpm-typescript.fr.md)
+
 # 0001 — Monorepo with pnpm workspaces, TypeScript 6.0
 
 - Status: Accepted

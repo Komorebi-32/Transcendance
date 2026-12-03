@@ -1,0 +1,108 @@
+[English](getting-started.md) · **Français** (traduction : la version anglaise fait foi)
+
+# Prise en main
+
+_Responsable : groupe A, Plateforme et données (Merve)_
+
+Deux façons de lancer le projet :
+
+|                          | Stack complète en conteneurs                    | Développement local   |
+| ------------------------ | ----------------------------------------------- | --------------------- |
+| Commande                 | `make`                                          | `pnpm dev`            |
+| Sert à                   | L'évaluation, tester la vraie config avec HTTPS | Coder au quotidien    |
+| Recharge à la sauvegarde | Non : rebuild avec `make`                       | Oui, instantanément   |
+| Ouvrir                   | https://localhost:8443                          | http://localhost:5173 |
+
+Pourquoi la stack est construite ainsi : [décision 0004](../decisions/0004-docker-stack.fr.md).
+
+---
+
+## Lancer la stack complète
+
+**Il te faut :** `git`, `make`, et Docker avec Compose v2, ou Podman avec `docker-compose`, comme sur les machines de 42 (lis d'abord [Podman](#podman-machines-de-42)).
+
+```bash
+git clone https://github.com/Komorebi-32/Transcendance.git
+cd Transcendance
+make
+```
+
+Le premier `make` crée `.env` à partir de `.env.example`, builde les images et démarre trois services : `db`, `api` et `proxy`. Ça prend environ une minute la première fois, quelques secondes ensuite.
+
+Ouvre **https://localhost:8443**. Le navigateur prévient que le certificat n'est pas reconnu : il est auto-signé, créé pour `localhost` au premier démarrage. Accepte-le une fois ; tu dois voir « Showcase Room » et « API: ok ».
+
+| Commande     | Effet                                                               |
+| ------------ | ------------------------------------------------------------------- |
+| `make`       | Builde et démarre tout en arrière-plan                              |
+| `make ps`    | Affiche les services et leur état                                   |
+| `make logs`  | Suit les logs de tous les services (`Ctrl+C` pour sortir)           |
+| `make down`  | Arrête les conteneurs ; les données et le certificat sont conservés |
+| `make db`    | Démarre uniquement la base de données (pour le développement local) |
+| `make clean` | Arrête tout et **supprime** les données de la base et le certificat |
+| `make re`    | `clean`, puis `make`                                                |
+
+Seul le proxy est accessible depuis ta machine : `https://localhost:8443`, et `http://localhost:8080`, qui ne fait que rediriger vers HTTPS. L'API et la base de données restent sur le réseau Docker interne (la base est aussi publiée sur `127.0.0.1` pour le développement local).
+
+## Podman (machines de 42)
+
+Sur les machines de l'école, `docker` est Podman déguisé (« Emulate Docker CLI using podman »). Les commandes `docker` simples marchent telles quelles, mais Compose a besoin du service API de Podman. Démarre-le une fois :
+
+```bash
+systemctl --user enable --now podman.socket
+```
+
+`enable` le relance à chaque connexion. Si `systemctl --user` n'est pas disponible, démarre-le plutôt pour la session en cours :
+
+```bash
+podman system service --time=0 unix:///run/user/$(id -u)/podman/podman.sock &
+```
+
+Ici, Podman tourne sans root, donc il ne peut pas utiliser les ports sous 1024. C'est pour ça que les ports par défaut sont 8443 et 8080, et non 443 et 80.
+
+## Développement local
+
+**Il te faut :** Node 22.12 ou plus récent, et pnpm.
+
+```bash
+pnpm install
+pnpm build      # builde @ft/shared d'abord, puis les apps
+pnpm dev        # API sur :3000, web sur :5173 — les deux rechargent à la sauvegarde
+```
+
+Le serveur de dev web transmet `/api` à l'API : le navigateur ne parle qu'à http://localhost:5173.
+
+À partir du jour 4, l'API a besoin de la base de données : lance d'abord `make db`. Il ne démarre que Postgres, publié sur `127.0.0.1:5432`.
+
+**Pas de pnpm ?** Si `corepack enable` est introuvable ou interdit (machines de 42), installe pnpm dans ton dossier personnel :
+
+```bash
+curl -fsSL https://get.pnpm.io/install.sh | sh -
+source ~/.bashrc
+```
+
+Il peut installer un pnpm plus récent : ce n'est pas grave. pnpm lit `packageManager` dans `package.json` et passe à la version que nous fixons. Ignore son message « Update available ».
+
+## Configuration : `.env`
+
+`.env` est créé à partir de `.env.example` et n'est jamais commité. Change les mots de passe qu'il contient avant de partager quoi que ce soit.
+
+| Variable                                            | Valeur par défaut                             | Utilisée par                                                                           |
+| --------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | `transcendence`, `change-me`, `transcendence` | La base de données, et le `DATABASE_URL` de l'API (construit par `docker-compose.yml`) |
+| `HTTPS_PORT`                                        | `8443`                                        | Port de l'hôte pour le site                                                            |
+| `HTTP_PORT`                                         | `8080`                                        | Port de l'hôte qui redirige vers HTTPS                                                 |
+| `DB_PORT`                                           | `5432`                                        | Port de l'hôte pour la base de données, uniquement sur `127.0.0.1`                     |
+
+Une nouvelle variable va aussi dans `.env.example`, avec un commentaire qui nomme le groupe responsable.
+
+## Dépannage
+
+| Tu vois                                                                 | Cause                                           | Solution                                                  |
+| ----------------------------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------- |
+| `failed to connect to the docker API at unix:///run/user/…/podman.sock` | Le service API de Podman ne tourne pas          | [Podman](#podman-machines-de-42)                          |
+| `required variable POSTGRES_USER is missing a value`                    | Pas de `.env`                                   | Lance `make` (il le crée) ou `cp .env.example .env`       |
+| `address already in use` sur 8443, 8080 ou 5432                         | Un autre programme utilise ce port              | Change `HTTPS_PORT`, `HTTP_PORT` ou `DB_PORT` dans `.env` |
+| `pnpm: command not found`                                               | pnpm n'est pas installé                         | [Développement local](#développement-local)               |
+| `npm error EACCES` en installant pnpm avec npm                          | Pas de droits sur le dossier Node du système    | Utilise l'installeur pnpm ci-dessus, jamais `sudo`        |
+| Le navigateur avertit à nouveau pour le certificat                      | Le volume `certs` a été supprimé (`make clean`) | Accepte le nouveau certificat                             |
+| Tu veux repartir de zéro                                                | —                                               | `make re` (supprime les données de la base)               |

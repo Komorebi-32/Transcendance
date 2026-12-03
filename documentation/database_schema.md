@@ -1,3 +1,5 @@
+**English** · [Français](database_schema.fr.md)
+
 # What is this doc
 
 The database schema, in two versions: **schema A** for the required part of the project (mandatory part + the 14 core points), and **schema B** for the required part plus the 7 buffer modules. The modules themselves are listed in [modules_and_workload.md](modules_and_workload.md).
