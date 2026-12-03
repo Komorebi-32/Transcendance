@@ -1,3 +1,5 @@
+**English** · [Français](0003-ids-and-timestamps.fr.md)
+
 # 0003 — UUID ids, `timestamptz`, ISO strings, Postgres enums
 
 - Status: Accepted
