@@ -7,3 +7,4 @@ export const API_PREFIX = 'api';
 export * from './common';
 export * from './errors';
 export * from './health';
+export * from './ws-events';
