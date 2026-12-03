@@ -1,3 +1,5 @@
+**English** · [Français](CONTRIBUTING.fr.md)
+
 # What is this doc
 
 How we work with Git and GitHub on Transcendance: branches, commit messages, pull requests and issues. Read it once before your first commit, then keep it as a reference.
