@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { PrismaModule } from './common/prisma/prisma.module';
 import { SystemModule } from './modules/system/system.module';
 
 /**
@@ -7,6 +8,6 @@ import { SystemModule } from './modules/system/system.module';
  *   B → IdentityModule   C → SocialModule   D → ContentModule
  */
 @Module({
-  imports: [SystemModule],
+  imports: [PrismaModule, SystemModule],
 })
 export class AppModule {}
