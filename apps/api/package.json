@@ -4,10 +4,10 @@
   "private": true,
   "description": "NestJS API (REST + WebSocket gateways)",
   "scripts": {
-    "build": "nest build",
+    "build": "prisma generate && nest build",
     "dev": "nest start --watch",
     "start": "node dist/main.js",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "prisma generate && tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@ft/shared": "workspace:*",
