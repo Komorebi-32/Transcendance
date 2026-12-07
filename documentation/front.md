@@ -1,3 +1,5 @@
+**English** · [Français](front.fr.md)
+
 # What is this doc
 
 Specs for the front. 

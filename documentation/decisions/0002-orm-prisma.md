@@ -1,3 +1,5 @@
+**English** · [Français](0002-orm-prisma.fr.md)
+
 # 0002 — Prisma as the ORM
 
 - Status: Accepted

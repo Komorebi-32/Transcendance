@@ -1,3 +1,5 @@
+**English** · [Français](modules_and_workload.fr.md)
+
 # What is this doc
 
 The modules we chose for the project and the estimated workload, for a team of 4. The analysis of every possible module (and why the others were not chosen) is in [modules_analysis.md](modules_analysis.md).
