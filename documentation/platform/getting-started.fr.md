@@ -31,15 +31,17 @@ Le premier `make` crée `.env` à partir de `.env.example`, builde les images et
 
 Ouvre **https://localhost:8443**. Le navigateur prévient que le certificat n'est pas reconnu : il est auto-signé, créé pour `localhost` au premier démarrage. Accepte-le une fois ; tu dois voir « Showcase Room » et « API: ok ».
 
-| Commande     | Effet                                                               |
-| ------------ | ------------------------------------------------------------------- |
-| `make`       | Builde et démarre tout en arrière-plan                              |
-| `make ps`    | Affiche les services et leur état                                   |
-| `make logs`  | Suit les logs de tous les services (`Ctrl+C` pour sortir)           |
-| `make down`  | Arrête les conteneurs ; les données et le certificat sont conservés |
-| `make db`    | Démarre uniquement la base de données (pour le développement local) |
-| `make clean` | Arrête tout et **supprime** les données de la base et le certificat |
-| `make re`    | `clean`, puis `make`                                                |
+| Commande     | Effet                                                                                            |
+| ------------ | ------------------------------------------------------------------------------------------------ |
+| `make`       | Builde et démarre tout en arrière-plan                                                           |
+| `make ps`    | Affiche les services et leur état                                                                |
+| `make logs`  | Suit les logs de tous les services (`Ctrl+C` pour sortir)                                        |
+| `make down`  | Arrête les conteneurs ; les données et le certificat sont conservés                              |
+| `make db`    | Démarre uniquement la base de données (pour le développement local)                              |
+| `make dev`   | `make db`, puis `pnpm dev` : le développement local en une commande                              |
+| `make seed`  | Remplit la base avec les données de démo (Ada, Bao, Chloé). Sans risque si on le lance deux fois |
+| `make clean` | Arrête tout et **supprime** les données de la base et le certificat                              |
+| `make re`    | `clean`, puis `make`                                                                             |
 
 Seul le proxy est accessible depuis ta machine : `https://localhost:8443`, et `http://localhost:8080`, qui ne fait que rediriger vers HTTPS. L'API et la base de données restent sur le réseau Docker interne (la base est aussi publiée sur `127.0.0.1` pour le développement local).
 
@@ -71,7 +73,7 @@ pnpm dev        # API sur :3000, web sur :5173 — les deux rechargent à la sau
 
 Le serveur de dev web transmet `/api` à l'API : le navigateur ne parle qu'à http://localhost:5173.
 
-À partir du jour 4, l'API a besoin de la base de données : lance d'abord `make db`. Il ne démarre que Postgres, publié sur `127.0.0.1:5432`.
+L'API a besoin de la base de données. **`make dev`** fait les deux : il démarre uniquement Postgres dans Docker (publié sur `127.0.0.1:5432`), puis lance `pnpm dev`. La première fois, remplis la base avec les données de démo : `make seed`. Tout sur la base de données : [database.fr.md](database.fr.md).
 
 **Pas de pnpm ?** Si `corepack enable` est introuvable ou interdit (machines de 42), installe pnpm dans ton dossier personnel :
 
@@ -97,12 +99,14 @@ Une nouvelle variable va aussi dans `.env.example`, avec un commentaire qui nomm
 
 ## Dépannage
 
-| Tu vois                                                                 | Cause                                           | Solution                                                  |
-| ----------------------------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------- |
-| `failed to connect to the docker API at unix:///run/user/…/podman.sock` | Le service API de Podman ne tourne pas          | [Podman](#podman-machines-de-42)                          |
-| `required variable POSTGRES_USER is missing a value`                    | Pas de `.env`                                   | Lance `make` (il le crée) ou `cp .env.example .env`       |
-| `address already in use` sur 8443, 8080 ou 5432                         | Un autre programme utilise ce port              | Change `HTTPS_PORT`, `HTTP_PORT` ou `DB_PORT` dans `.env` |
-| `pnpm: command not found`                                               | pnpm n'est pas installé                         | [Développement local](#développement-local)               |
-| `npm error EACCES` en installant pnpm avec npm                          | Pas de droits sur le dossier Node du système    | Utilise l'installeur pnpm ci-dessus, jamais `sudo`        |
-| Le navigateur avertit à nouveau pour le certificat                      | Le volume `certs` a été supprimé (`make clean`) | Accepte le nouveau certificat                             |
-| Tu veux repartir de zéro                                                | —                                               | `make re` (supprime les données de la base)               |
+| Tu vois                                                                 | Cause                                           | Solution                                                      |
+| ----------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------- |
+| `failed to connect to the docker API at unix:///run/user/…/podman.sock` | Le service API de Podman ne tourne pas          | [Podman](#podman-machines-de-42)                              |
+| `required variable POSTGRES_USER is missing a value`                    | Pas de `.env`                                   | Lance `make` (il le crée) ou `cp .env.example .env`           |
+| `address already in use` sur 8443, 8080 ou 5432                         | Un autre programme utilise ce port              | Change `HTTPS_PORT`, `HTTP_PORT` ou `DB_PORT` dans `.env`     |
+| `pnpm: command not found`                                               | pnpm n'est pas installé                         | [Développement local](#développement-local)                   |
+| `npm error EACCES` en installant pnpm avec npm                          | Pas de droits sur le dossier Node du système    | Utilise l'installeur pnpm ci-dessus, jamais `sudo`            |
+| Le navigateur avertit à nouveau pour le certificat                      | Le volume `certs` a été supprimé (`make clean`) | Accepte le nouveau certificat                                 |
+| Tu veux repartir de zéro                                                | —                                               | `make re` (supprime les données de la base), puis `make seed` |
+| `Can't reach database server at localhost:5432`                         | La base ne tourne pas                           | `make db`, ou utilise `make dev`                              |
+| Toute autre erreur de base de données                                   | —                                               | [database.fr.md, Dépannage](database.fr.md#dépannage)         |
