@@ -41,6 +41,105 @@ Démarre d'abord la base : make db (ou make dev, qui l'inclut). Il applique auss
 
 ## Les tables (schéma A)
 
+Le diagramme est généré à partir de `schema.prisma`. Chaque trait entre deux tables est une clé étrangère : la patte d'oie (`{`) est le côté « plusieurs », `|` veut dire exactement un, `o` veut dire facultatif.
+
+```mermaid
+erDiagram
+  files |o--o{ users : "avatar_file_id"
+  users ||--o{ oauth_accounts : "user_id"
+  users ||--o{ sessions : "user_id"
+  users ||--o| rooms : "owner_id"
+  users ||--o{ contents : "owner_id"
+  files |o--o{ contents : "file_id"
+  contents ||--o{ content_tags : "content_id"
+  users ||--o{ files : "owner_id"
+  users ||--o{ friendships : "requester_id"
+  users ||--o{ friendships : "addressee_id"
+  users ||--o{ messages : "sender_id"
+  users ||--o{ messages : "recipient_id"
+  users {
+    uuid id PK
+    text email UK
+    text password_hash
+    text display_name
+    uuid avatar_file_id FK
+    timestamptz created_at
+    timestamptz last_seen_at
+  }
+  oauth_accounts {
+    uuid id PK
+    uuid user_id FK
+    text provider
+    text provider_user_id
+    timestamptz created_at
+  }
+  sessions {
+    uuid id PK
+    text token_hash UK
+    uuid user_id FK
+    timestamptz expires_at
+    timestamptz created_at
+  }
+  rooms {
+    uuid id PK
+    uuid owner_id FK, UK
+    text slug UK
+    text title
+    room_visibility visibility
+    text theme
+    timestamptz created_at
+  }
+  contents {
+    uuid id PK
+    uuid owner_id FK
+    content_type type
+    text title
+    text description
+    text creator
+    int year
+    smallint rating
+    uuid file_id FK
+    text provider
+    text external_id
+    text source_url
+    jsonb details
+    int details_version
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  content_tags {
+    uuid content_id PK, FK
+    text tag PK
+    tag_source source
+    real confidence
+  }
+  files {
+    uuid id PK
+    uuid owner_id FK
+    text mime_type
+    int size
+    text storage_path
+    text thumbnail_path
+    text checksum
+    timestamptz created_at
+  }
+  friendships {
+    uuid id PK
+    uuid requester_id FK
+    uuid addressee_id FK
+    friendship_status status
+    timestamptz created_at
+  }
+  messages {
+    uuid id PK
+    uuid sender_id FK
+    uuid recipient_id FK
+    varchar body
+    timestamptz created_at
+    timestamptz read_at
+  }
+```
+
 | Table                                 | Propriétaire | Contient                                                            |
 | ------------------------------------- | ------------ | ------------------------------------------------------------------- |
 | `users`, `oauth_accounts`, `sessions` | Benjamin (B) | Les comptes, les connexions 42/Google, les sessions actives         |
