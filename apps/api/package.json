@@ -5,7 +5,7 @@
   "description": "NestJS API (REST + WebSocket gateways)",
   "scripts": {
     "build": "prisma generate && nest build",
-    "dev": "nest start --watch",
+    "dev": "prisma generate && nest start --watch",
     "start": "node dist/main.js",
     "typecheck": "prisma generate && tsc --noEmit -p tsconfig.json"
   },
