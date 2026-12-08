@@ -79,8 +79,21 @@ The API needs the database. **`make dev`** does both: it starts only Postgres in
 
 ```bash
 curl -fsSL https://get.pnpm.io/install.sh | sh -
-source ~/.bashrc
 ```
+
+Then reload your shell's settings, so it finds the new command: `source ~/.bashrc` for bash, `source ~/.zshrc` for zsh, or simply open a new terminal. **Not sure which shell you use?** Run `echo $0`. Don't trust the look of the prompt: a theme can make bash look like zsh.
+
+**If the installer doesn't work**, use the `npm` that comes with Node, told to install into your home folder instead of the system folder (where you have no rights):
+
+```bash
+npm config set prefix ~/.local
+npm install -g pnpm@10.28.0
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc   # zsh: ~/.zshrc
+source ~/.bashrc                                           # zsh: source ~/.zshrc
+pnpm -v
+```
+
+Never use `sudo` to install pnpm.
 
 It may install a newer pnpm: that is fine. pnpm reads `packageManager` in `package.json` and switches to the version we pin. Ignore its "Update available" message.
 
@@ -99,14 +112,15 @@ A new variable goes into `.env.example` too, with a comment naming the group tha
 
 ## Troubleshooting
 
-| You see                                                                 | Cause                                         | Fix                                                         |
-| ----------------------------------------------------------------------- | --------------------------------------------- | ----------------------------------------------------------- |
-| `failed to connect to the docker API at unix:///run/user/…/podman.sock` | Podman's API service is not running           | [Podman](#podman-42-machines)                               |
-| `required variable POSTGRES_USER is missing a value`                    | No `.env`                                     | Run `make` (it creates it) or `cp .env.example .env`        |
-| `address already in use` on 8443, 8080 or 5432                          | Another program uses that port                | Change `HTTPS_PORT`, `HTTP_PORT` or `DB_PORT` in `.env`     |
-| `pnpm: command not found`                                               | pnpm not installed                            | [Local development](#local-development)                     |
-| `npm error EACCES` when installing pnpm with npm                        | No rights on the system Node folder           | Use the pnpm installer above, never `sudo`                  |
-| The browser warns about the certificate again                           | The `certs` volume was deleted (`make clean`) | Accept the new certificate                                  |
-| You want a completely fresh start                                       | —                                             | `make re` (deletes the database data), then `make seed`     |
-| `Can't reach database server at localhost:5432`                         | The database is not running                   | `make db`, or use `make dev`                                |
-| Any other database error                                                | —                                             | [database.md, Troubleshooting](database.md#troubleshooting) |
+| You see                                                                                 | Cause                                                                           | Fix                                                                                               |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `failed to connect to the docker API at unix:///run/user/…/podman.sock`                 | Podman's API service is not running                                             | [Podman](#podman-42-machines)                                                                     |
+| `required variable POSTGRES_USER is missing a value`                                    | No `.env`                                                                       | Run `make` (it creates it) or `cp .env.example .env`                                              |
+| `address already in use` on 8443, 8080 or 5432                                          | Another program uses that port                                                  | Change `HTTPS_PORT`, `HTTP_PORT` or `DB_PORT` in `.env`                                           |
+| `pnpm: command not found` (also as `/bin/sh: pnpm: command not found` during `make db`) | pnpm not installed                                                              | [Local development](#local-development), "No pnpm?"                                               |
+| `pnpm: command not found` right after installing it                                     | The shell has not reloaded its settings, or they went to the other shell's file | `echo $0` to see your shell, then `source ~/.bashrc` or `source ~/.zshrc`, or open a new terminal |
+| `npm error EACCES` when installing pnpm with npm                                        | No rights on the system Node folder                                             | Use the pnpm installer above, never `sudo`                                                        |
+| The browser warns about the certificate again                                           | The `certs` volume was deleted (`make clean`)                                   | Accept the new certificate                                                                        |
+| You want a completely fresh start                                                       | —                                                                               | `make re` (deletes the database data), then `make seed`                                           |
+| `Can't reach database server at localhost:5432`                                         | The database is not running                                                     | `make db`, or use `make dev`                                                                      |
+| Any other database error                                                                | —                                                                               | [database.md, Troubleshooting](database.md#troubleshooting)                                       |
