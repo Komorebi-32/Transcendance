@@ -18,16 +18,22 @@ RUN pnpm install --frozen-lockfile --filter "@ft/api..."
 COPY tsconfig.base.json ./
 COPY packages/shared packages/shared
 COPY apps/api apps/api
-RUN pnpm --filter @ft/shared build && pnpm --filter @ft/api build
+# `prisma generate` reads prisma.config.ts, which needs a database URL      
+# even though generating never connects: give it a placeholder               
+RUN pnpm --filter @ft/shared build \
+ && DATABASE_URL=postgresql://build:build@localhost:5432/build pnpm --filter @ft/api build
 
 # A standalone folder: the compiled API + its production dependencies only
 RUN pnpm --filter @ft/api deploy --prod --legacy /out
 
 # ── Stage 2: run ────────────────────────────────────────────────
 FROM docker.io/library/node:22-alpine
+# The Prisma migration engine needs OpenSSL, which Alpine doesn't ship   
+RUN apk add --no-cache openssl
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build --chown=node:node /out ./
 USER node
 EXPOSE 3000
-CMD ["node", "dist/main.js"]
+# Apply pending migrations, then start the API                            
+CMD ["sh", "docker-entrypoint.sh"]
