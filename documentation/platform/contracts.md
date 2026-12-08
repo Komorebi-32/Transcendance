@@ -1,3 +1,5 @@
+**English** · [Français](contracts.fr.md)
+
 # Contracts between groups
 
 _Owner: Group A, Platform and data (Merve)_
