@@ -29,3 +29,13 @@ La slide 19 laissait ouverts les « types de données (ids, timestamps, enums) �
 - Les paramètres de route qui sont des ids sont validés comme UUID (invalide → 400, pas 500).
 - N'envoie jamais d'objets `Date` sur le réseau dans les types partagés : utilise `string` (ISO). Convertis aux extrémités.
 - Ajouter une valeur d'enum = une migration + une modification de `enums.ts` → un changement de contrat : mets-toi d'abord d'accord avec les autres groupes, puis `!` et un footer `BREAKING CHANGE:` si leur code doit changer (CONTRIBUTING §3.2).
+
+## Mise à jour (2026-12-03) : `Uuid` est une simple chaîne
+
+**Avant :** la section Décision ci-dessus dit que `Uuid` est « une chaîne marquée » (_branded string_). Un type marqué est une astuce TypeScript qui fait traiter un `Uuid` par le compilateur comme différent de toute autre `string`, pour qu'on ne puisse jamais passer un e-mail là où un id est attendu.
+
+**Maintenant :** `Uuid` est une simple `string`. `UuidSchema` (dans `packages/shared/src/common.ts`) vérifie le format UUID partout où des données entrent dans l'API : paramètres de route, corps de requête.
+
+**Pourquoi :** Prisma renvoie chaque id sous forme de simple `string`. Avec un type marqué, chaque groupe devrait convertir les ids à la main partout où il utilise Prisma : du travail et des erreurs en plus, pour peu de bénéfice dans un projet de cette taille.
+
+**Ce que ça change pour ton code :** type les ids en `Uuid` (ou `string`) et valide-les avec `UuidSchema` à l'entrée. Aucune conversion n'est nécessaire.
