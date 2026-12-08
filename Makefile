@@ -24,6 +24,7 @@ ps: ## Show the services and their health
 	$(COMPOSE) ps
 
 db: .env ## Start only the database and apply the migrations (for local development)
+	@command -v pnpm >/dev/null || { echo "pnpm is not installed: see documentation/platform/getting-started.md (No pnpm?)"; exit 1; }
 	$(COMPOSE) up --detach db
 	@echo "Waiting for the database, then applying migrations…"
 	@for i in $$(seq 15); do \
