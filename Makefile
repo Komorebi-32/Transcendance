@@ -1,7 +1,7 @@
 # Shortcuts for the Docker stack. Everything works with plain `docker compose` too.
 COMPOSE := docker compose
 
-.PHONY: all up down logs ps db clean re
+.PHONY: all up down logs ps db seed dev clean re
 
 all: up
 
@@ -23,8 +23,21 @@ logs: ## Follow the logs of every service
 ps: ## Show the services and their health
 	$(COMPOSE) ps
 
-db: .env ## Start only the database, for local development with pnpm dev
+db: .env ## Start only the database and apply the migrations (for local development)
 	$(COMPOSE) up --detach db
+	@echo "Waiting for the database, then applying migrations…"
+	@for i in $$(seq 15); do \
+		if pnpm --silent db migrate deploy >/dev/null 2>&1; then echo "Database ready, migrations applied."; exit 0; fi; \
+		sleep 2; \
+	done; \
+	pnpm db migrate deploy
+
+seed: db ## Fill the database with demo data (safe to run twice)
+	pnpm db generate
+	pnpm db db seed
+
+dev: db ## Local development: the database in Docker, the apps with reload
+	pnpm dev
 
 clean: ## Stop everything and delete the volumes: database data and certificate
 	$(COMPOSE) down --volumes --remove-orphans
