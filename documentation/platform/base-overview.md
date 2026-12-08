@@ -1,3 +1,5 @@
+**English** · [Français](base-overview.fr.md)
+
 # Platform base — what's in the repo and why
 
 _Owner: Group A, Platform and data (Merve) · Covers: Days 1–2 of the platform setup_

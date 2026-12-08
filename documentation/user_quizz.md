@@ -1,3 +1,5 @@
+**English** · [Français](user_quizz.fr.md)
+
 # What is this doc
 
 Questions to send to potential users to better design the app. For the Product Manager (PM) role by Benjamin

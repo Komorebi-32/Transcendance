@@ -1,3 +1,5 @@
+**English** · [Français](getting-started.fr.md)
+
 # Getting started
 
 _Owner: Group A, Platform and data (Merve)_

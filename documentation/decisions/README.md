@@ -1,3 +1,5 @@
+**English** · [Français](README.fr.md)
+
 # Decision records (ADRs)
 
 One short file per decision that someone might later ask "why did we do that?" about — including the evaluators.
