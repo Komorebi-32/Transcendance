@@ -79,8 +79,21 @@ L'API a besoin de la base de données. **`make dev`** fait les deux : il démarr
 
 ```bash
 curl -fsSL https://get.pnpm.io/install.sh | sh -
-source ~/.bashrc
 ```
+
+Recharge ensuite les réglages de ton shell, pour qu'il trouve la nouvelle commande : `source ~/.bashrc` pour bash, `source ~/.zshrc` pour zsh, ou ouvre simplement un nouveau terminal. **Tu ne sais pas quel shell tu utilises ?** Lance `echo $0`. Ne te fie pas à l'apparence du prompt : un thème peut faire ressembler bash à zsh.
+
+**Si l'installeur ne marche pas**, utilise le `npm` fourni avec Node, en lui demandant d'installer dans ton dossier personnel plutôt que dans le dossier système (où tu n'as pas les droits) :
+
+```bash
+npm config set prefix ~/.local
+npm install -g pnpm@10.28.0
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc   # zsh : ~/.zshrc
+source ~/.bashrc                                           # zsh : source ~/.zshrc
+pnpm -v
+```
+
+N'utilise jamais `sudo` pour installer pnpm.
 
 Il peut installer un pnpm plus récent : ce n'est pas grave. pnpm lit `packageManager` dans `package.json` et passe à la version que nous fixons. Ignore son message « Update available ».
 
@@ -99,14 +112,15 @@ Une nouvelle variable va aussi dans `.env.example`, avec un commentaire qui nomm
 
 ## Dépannage
 
-| Tu vois                                                                 | Cause                                           | Solution                                                      |
-| ----------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------- |
-| `failed to connect to the docker API at unix:///run/user/…/podman.sock` | Le service API de Podman ne tourne pas          | [Podman](#podman-machines-de-42)                              |
-| `required variable POSTGRES_USER is missing a value`                    | Pas de `.env`                                   | Lance `make` (il le crée) ou `cp .env.example .env`           |
-| `address already in use` sur 8443, 8080 ou 5432                         | Un autre programme utilise ce port              | Change `HTTPS_PORT`, `HTTP_PORT` ou `DB_PORT` dans `.env`     |
-| `pnpm: command not found`                                               | pnpm n'est pas installé                         | [Développement local](#développement-local)                   |
-| `npm error EACCES` en installant pnpm avec npm                          | Pas de droits sur le dossier Node du système    | Utilise l'installeur pnpm ci-dessus, jamais `sudo`            |
-| Le navigateur avertit à nouveau pour le certificat                      | Le volume `certs` a été supprimé (`make clean`) | Accepte le nouveau certificat                                 |
-| Tu veux repartir de zéro                                                | —                                               | `make re` (supprime les données de la base), puis `make seed` |
-| `Can't reach database server at localhost:5432`                         | La base ne tourne pas                           | `make db`, ou utilise `make dev`                              |
-| Toute autre erreur de base de données                                   | —                                               | [database.fr.md, Dépannage](database.fr.md#dépannage)         |
+| Tu vois                                                                                              | Cause                                                                                      | Solution                                                                                                  |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `failed to connect to the docker API at unix:///run/user/…/podman.sock`                              | Le service API de Podman ne tourne pas                                                     | [Podman](#podman-machines-de-42)                                                                          |
+| `required variable POSTGRES_USER is missing a value`                                                 | Pas de `.env`                                                                              | Lance `make` (il le crée) ou `cp .env.example .env`                                                       |
+| `address already in use` sur 8443, 8080 ou 5432                                                      | Un autre programme utilise ce port                                                         | Change `HTTPS_PORT`, `HTTP_PORT` ou `DB_PORT` dans `.env`                                                 |
+| `pnpm: command not found` (aussi sous la forme `/bin/sh: pnpm: command not found` pendant `make db`) | pnpm n'est pas installé                                                                    | [Développement local](#développement-local), « Pas de pnpm ? »                                            |
+| `pnpm: command not found` juste après l'avoir installé                                               | Le shell n'a pas rechargé ses réglages, ou ils sont allés dans le fichier de l'autre shell | `echo $0` pour voir ton shell, puis `source ~/.bashrc` ou `source ~/.zshrc`, ou ouvre un nouveau terminal |
+| `npm error EACCES` en installant pnpm avec npm                                                       | Pas de droits sur le dossier Node du système                                               | Utilise l'installeur pnpm ci-dessus, jamais `sudo`                                                        |
+| Le navigateur avertit à nouveau pour le certificat                                                   | Le volume `certs` a été supprimé (`make clean`)                                            | Accepte le nouveau certificat                                                                             |
+| Tu veux repartir de zéro                                                                             | —                                                                                          | `make re` (supprime les données de la base), puis `make seed`                                             |
+| `Can't reach database server at localhost:5432`                                                      | La base ne tourne pas                                                                      | `make db`, ou utilise `make dev`                                                                          |
+| Toute autre erreur de base de données                                                                | —                                                                                          | [database.fr.md, Dépannage](database.fr.md#dépannage)                                                     |
