@@ -26,7 +26,7 @@ packages/shared/src/enums.ts   the database enums, for Zod and the web app
 
 ## Commands
 
-Start the database first: `make db` (or `make`, or `make dev`).
+Start the database first: make db (or make dev, which includes it). It also applies any migration not applied yet, including teammates' after a git pull.
 
 | Command                                                         | Does                                                                                                                    |
 | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |

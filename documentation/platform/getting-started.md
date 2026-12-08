@@ -31,17 +31,17 @@ The first `make` creates `.env` from `.env.example`, builds the images and start
 
 Open **https://localhost:8443**. The browser warns that the certificate is not trusted: it is self-signed, made for `localhost` on the first start. Accept it once; you should see "Showcase Room" and "API: ok".
 
-| Command      | Does                                                                  |
-| ------------ | --------------------------------------------------------------------- |
-| `make`       | Build and start everything in the background                          |
-| `make ps`    | Show the services and their state                                     |
-| `make logs`  | Follow the logs of every service (`Ctrl+C` to leave)                  |
-| `make down`  | Stop the containers; data and certificate are kept                    |
-| `make db`    | Start only the database (for local development)                       |
-| `make dev`   | `make db`, then `pnpm dev`: local development in one command          |
-| `make seed`  | Fill the database with demo data (Ada, Bao, Chloé). Safe to run twice |
-| `make clean` | Stop everything and **delete** the database data and the certificate  |
-| `make re`    | `clean`, then `make`                                                  |
+| Command      | Does                                                                     |
+| ------------ | ------------------------------------------------------------------------ |
+| `make`       | Build and start everything in the background                             |
+| `make ps`    | Show the services and their state                                        |
+| `make logs`  | Follow the logs of every service (`Ctrl+C` to leave)                     |
+| `make down`  | Stop the containers; data and certificate are kept                       |
+| `make db`    | Start only the database and apply the migrations (for local development) |
+| `make dev`   | `make db`, then `pnpm dev`: local development in one command             |
+| `make seed`  | Fill the database with demo data (Ada, Bao, Chloé). Safe to run twice    |
+| `make clean` | Stop everything and **delete** the database data and the certificate     |
+| `make re`    | `clean`, then `make`                                                     |
 
 Only the proxy is reachable from your machine: `https://localhost:8443`, and `http://localhost:8080`, which only redirects to HTTPS. The API and the database stay on the internal Docker network (the database is also published on `127.0.0.1` for local development).
 

@@ -26,7 +26,7 @@ packages/shared/src/enums.ts   les enums de la base, pour Zod et l'application w
 
 ## Commandes
 
-Démarre d'abord la base : `make db` (ou `make`, ou `make dev`).
+Démarre d'abord la base : make db (ou make dev, qui l'inclut). Il applique aussi toute migration pas encore appliquée, y compris celles des autres après un git pull.
 
 | Commande                                                        | Fait                                                                                                                                                    |
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |

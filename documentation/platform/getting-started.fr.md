@@ -37,7 +37,7 @@ Ouvre **https://localhost:8443**. Le navigateur prévient que le certificat n'es
 | `make ps`    | Affiche les services et leur état                                                                |
 | `make logs`  | Suit les logs de tous les services (`Ctrl+C` pour sortir)                                        |
 | `make down`  | Arrête les conteneurs ; les données et le certificat sont conservés                              |
-| `make db`    | Démarre uniquement la base de données (pour le développement local)                              |
+| `make db`    | Démarre uniquement la base de données et applique les migrations (pour le développement local)   |
 | `make dev`   | `make db`, puis `pnpm dev` : le développement local en une commande                              |
 | `make seed`  | Remplit la base avec les données de démo (Ada, Bao, Chloé). Sans risque si on le lance deux fois |
 | `make clean` | Arrête tout et **supprime** les données de la base et le certificat                              |
