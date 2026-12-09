@@ -71,7 +71,22 @@ Toute erreur de l'API, en REST comme en WebSocket, a cette forme :
 | `rate_limited`           | 429    | Trop de requêtes                                                  |
 | `internal`               | 500    | Tout imprévu ; la vraie erreur reste dans les journaux du serveur |
 
-**Dans l'API :** lance les exceptions intégrées de NestJS (`NotFoundException`, `ConflictException`, `ForbiddenException`…). Le filtre d'exceptions global, qui arrive dans la prochaine pull request de la plateforme, transforme chaque exception en cette forme. Ne construis donc jamais une réponse d'erreur à la main.
+**Dans l'API :** lance les exceptions intégrées de NestJS (`NotFoundException`, `ConflictException`, `ForbiddenException`…). Le filtre d'exceptions global (`apps/api/src/common/errors/`) transforme chaque exception en cette forme et choisit le code qui va avec le statut. Quand le code lui-même compte, lance `new ApiException('conflict', 'Email already used')`. Ne construis jamais une réponse d'erreur à la main. Une erreur imprévue devient une 500 `internal` : ses détails vont uniquement dans les journaux du serveur, jamais au client.
+
+**Valider une requête :** mets ton schéma Zod dans `@ft/shared`, puis branche-le sur la route avec `ZodValidationPipe` (`apps/api/src/common/validation/`) :
+
+```ts
+@Post()
+create(@Body(new ZodValidationPipe(CreateContentSchema)) input: CreateContent) { … }
+
+@Get()
+list(@Query(new ZodValidationPipe(PageQuerySchema)) query: PageQuery) { … }
+
+@Get(':id')
+findOne(@Param('id', new ZodValidationPipe(UuidSchema)) id: Uuid) { … }
+```
+
+Ton handler reçoit la valeur analysée : valeurs par défaut appliquées, texte de la requête transformé en nombres. Une saisie invalide devient une erreur 400 `validation_failed`, avec une entrée `details` par champ invalide, que l'application web affiche à côté des champs du formulaire.
 
 **Dans l'application web :** vérifie les réponses en échec avec `ApiErrorSchema`, affiche `t('errors.' + error.code)`, et affiche chaque entrée de `details` à côté de son champ de formulaire.
 

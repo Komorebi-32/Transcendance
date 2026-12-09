@@ -71,7 +71,22 @@ Every error from the API, REST or WebSocket, has this shape:
 | `rate_limited`           | 429    | Too many requests                                           |
 | `internal`               | 500    | Anything unexpected; the real error stays in the server log |
 
-**In the API:** throw NestJS's built-in exceptions (`NotFoundException`, `ConflictException`, `ForbiddenException`…). The global exception filter, part of the next platform pull request, turns every exception into this shape, so never build error responses by hand.
+**In the API:** throw NestJS's built-in exceptions (`NotFoundException`, `ConflictException`, `ForbiddenException`…). The global exception filter (`apps/api/src/common/errors/`) turns every exception into this shape and picks the code that goes with the status. When the code itself matters, throw `new ApiException('conflict', 'Email already used')`. Never build error responses by hand. An unexpected error becomes a 500 `internal`: its details go to the server log only, never to the client.
+
+**Validating a request:** put your Zod schema in `@ft/shared`, then plug it into the route with `ZodValidationPipe` (`apps/api/src/common/validation/`):
+
+```ts
+@Post()
+create(@Body(new ZodValidationPipe(CreateContentSchema)) input: CreateContent) { … }
+
+@Get()
+list(@Query(new ZodValidationPipe(PageQuerySchema)) query: PageQuery) { … }
+
+@Get(':id')
+findOne(@Param('id', new ZodValidationPipe(UuidSchema)) id: Uuid) { … }
+```
+
+Your handler receives the parsed value: defaults applied, query text turned into numbers. Invalid input becomes a 400 `validation_failed` error with one `details` entry per invalid field, which the web app shows next to the form fields.
 
 **In the web app:** check failed responses with `ApiErrorSchema`, show `t('errors.' + error.code)`, and show each `details` entry next to its form field.
 
