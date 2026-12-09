@@ -4,7 +4,7 @@
 
 The modules we chose for the project and the estimated workload, for a team of 4. The analysis of every possible module (and why the others were not chosen) is in [modules_analysis.md](modules_analysis.md).
 
-Sources: `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.md](modules_analysis.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, Nov 10 2026). Last update: Nov 24 2026.
+Sources: `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.md](modules_analysis.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, Nov 10 2026). Last update: Dec 9 2026.
 
 # Modules and workload
 
@@ -55,6 +55,7 @@ The proposal planned an Advanced 3D room (2 pts). We build the room in 2D, so Ad
 |---|---|---|---|---|---|
 | Advanced 3D graphics: a 3D version of the room | Major | 2 | 15-25 (≈ 20) | Matthieu | Reuses the hotspot data of the 2D room. Start only once the core is demo-ready. See §3 for when it actually adds points. |
 | Galaxy menu | not a module | - | not estimated | - | Animated menu where the category icons orbit like planets. The MVP ships a simple text menu (see [front.md](front.md)). |
+| Treasure chest | not a module | - | not estimated | - | Members add their own categories. The MVP ships the 7 fixed categories (see [front.md](front.md)). |
 
 ## 3. Bonus rules and how we use the buffer
 
@@ -102,7 +103,7 @@ How the figures are built:
 - Full plan: 62 + 21 (all buffer modules) = 83 p-days.
 - Weeks: p-days × 6 h ÷ (4 people × hours per day × 5 days), then +30%. Example: 83 p-days at 6 h/day = 4.15 weeks, 5.4 with the margin.
 
-Not included: the room artwork, the galaxy menu, and learning time beyond what each module estimate already contains.
+Not included: the room artwork, the galaxy menu, the treasure chest, and learning time beyond what each module estimate already contains.
 
 ## 6. Workload split for 4 people
 
@@ -168,7 +169,7 @@ About **20.75 p-days (≈ 125 h) per person**, with groups between 20.5 and 21. 
 - **2D art cost.** The proposal says 2D needs good artwork to avoid looking like a plain gallery. Budget time for the room illustration (not in the estimates).
 - **A fixed room is thin on its own.** With no placeable objects, the depth of the product comes from the contents: well-modelled types and attributes, the media integration, search and tags. Invest there.
 - **Multi-user demo without a layout conflict story.** Show concurrency another way: unique constraints on sign-ups and friend requests, and two users adding contents or sending chat messages at the same time while a visitor sees live updates and notifications.
-- **The stretch must not eat the plan.** The 3D room and the galaxy menu only start once the core modules are demo-ready.
+- **The stretch must not eat the plan.** The 3D room, the galaxy menu and the treasure chest only start once the core modules are demo-ready.
 
 ## 8. Data model
 

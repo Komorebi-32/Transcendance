@@ -22,6 +22,7 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 - La v1 du site a 4 pages : accueil avec inscription et connexion, création et modification du profil, showcase room, ajout d'un contenu (§5).
 - Sur la page de la pièce, seuls le titre du site (en haut à gauche) et un menu d'icônes (en haut à droite) sont posés sur l'image de la pièce (§4).
 - Le design system n'a qu'un thème clair. On le choisit en comparant plusieurs prototypes (§6).
+- Le coffre au trésor (catégories personnalisées) vient après les modules. Le MVP a les 7 catégories fixes (§4).
 
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
@@ -129,7 +130,7 @@ Points d'attention :
 Décision : le menu des catégories est la navigation principale sur téléphone, et la pièce est une couche plus riche par-dessus sur les grands écrans. Les deux sont générés à partir de la même liste `objects` (hotspots), donc ils affichent toujours les mêmes catégories.
 
 **MVP : menu texte simple**
-- Un lien texte par catégorie (livres, films, musique, méditation, photographie, jeux vidéo, peintures, et le coffre au trésor pour les catégories personnalisées), généré à partir de la liste des hotspots.
+- Un lien texte par catégorie (livres, films, musique, méditation, photographie, jeux vidéo, peintures), généré à partir de la liste des hotspots. Le coffre au trésor n'est pas dans le MVP (voir plus bas).
 - Un simple `<nav>` avec une liste de liens : il marche au clavier et avec les lecteurs d'écran sans effort supplémentaire.
 - Sur grand écran, il reste accessible à côté de la pièce (par ex. un menu latéral repliable), pour qu'aucune page ne soit accessible uniquement en cliquant sur l'image.
 
@@ -139,6 +140,13 @@ Décision : le menu des catégories est la navigation principale sur téléphone
 - Chaque icône reste un vrai lien avec un label (affiché au survol et au focus, toujours affiché sur les écrans tactiles), donc elle reste accessible.
 - Respecter `prefers-reduced-motion` : les orbites s'arrêtent et les icônes restent en place.
 - S'il n'est pas prêt à temps, le menu texte part tel quel. Rien d'autre n'en dépend.
+
+**Après les modules : le coffre au trésor**
+- Le coffre permettrait aux membres d'ajouter leurs propres catégories (chant, théâtre...).
+- Il attend que les modules soient terminés. Chaque catégorie a ses propres champs, vérifiés par son propre schéma (voir [database_schema.fr.md](database_schema.fr.md)). Une catégorie personnalisée demanderait un formulaire conçu par le membre, une validation sans schéma fixe et ses propres filtres de recherche.
+- La base de données n'aurait pas besoin de changer pendant l'exécution : la colonne JSONB `details` peut contenir des champs libres. Le coût est dans les formulaires, la validation et la recherche.
+- Version la plus simple, le moment venu : un type « autre » qui n'utilise que les champs communs, plus un nom de catégorie choisi par le membre.
+- Le coffre reste dans le dessin de la pièce, pour que l'image ne change pas quand il arrivera. Il n'aura son hotspot qu'une fois construit.
 
 ## 5. Pages
 

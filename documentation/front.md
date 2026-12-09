@@ -22,6 +22,7 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 - The v1 of the site has 4 pages: welcome with sign-up and log-in, create and edit profile, showcase room, add a content (§5).
 - On the room page, only the site title (top left) and an icon menu (top right) sit on the room image (§4).
 - The design system has a light theme only. We choose it by comparing several prototypes (§6).
+- The treasure chest (custom categories) comes after the modules. The MVP has the 7 fixed categories (§4).
 
 ## 1. Why 2D is easier to explain than 3D
 
@@ -129,7 +130,7 @@ Things to watch:
 Decision: the category menu is the main navigation on phones, and the room is a richer layer on top of it on larger screens. Both are generated from the same `objects` (hotspot) list, so they always show the same categories.
 
 **MVP: simple text menu**
-- One text link per category (books, movies, music, meditation, photography, video games, paintings, and the treasure chest for custom categories), generated from the hotspot list.
+- One text link per category (books, movies, music, meditation, photography, video games, paintings), generated from the hotspot list. The treasure chest is not in the MVP (see below).
 - A plain `<nav>` with a list of links: it works with the keyboard and screen readers without extra effort.
 - On large screens it stays reachable next to the room (e.g. a collapsible side menu), so no page can only be reached by clicking the image.
 
@@ -139,6 +140,13 @@ Decision: the category menu is the main navigation on phones, and the room is a 
 - Each icon stays a real link with a label (shown on hover and focus, always shown on touch screens), so it stays accessible.
 - Respect `prefers-reduced-motion`: the orbits stop and the icons stay in place.
 - If it is not ready in time, the text menu ships as is. Nothing else depends on it.
+
+**After the modules: treasure chest**
+- The chest would let members add their own categories (singing, theatre...).
+- It waits until the modules are done. Each category has its own fields, checked by its own schema (see [database_schema.md](database_schema.md)). A custom category would need a form designed by the member, validation without a fixed schema, and its own search filters.
+- The database would not need to change at runtime: the `details` JSONB column can hold free fields. The cost is in the forms, the validation and the search.
+- Simplest version, when it comes: one "other" type that uses only the shared fields, plus a category name chosen by the member.
+- The chest stays in the room artwork, so the image does not change when it comes. It gets its hotspot only once it is built.
 
 ## 5. Pages
 

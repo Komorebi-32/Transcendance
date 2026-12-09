@@ -4,7 +4,7 @@
 
 Les modules que nous avons choisis pour le projet et l'estimation de la charge de travail, pour une équipe de 4. L'analyse de chaque module possible (et la raison pour laquelle les autres n'ont pas été choisis) est dans [modules_analysis.fr.md](modules_analysis.fr.md).
 
-Sources : `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.fr.md](modules_analysis.fr.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, 10 nov. 2026). Dernière mise à jour : 24 nov. 2026.
+Sources : `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.fr.md](modules_analysis.fr.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, 10 nov. 2026). Dernière mise à jour : 9 déc. 2026.
 
 # Modules et charge de travail
 
@@ -55,6 +55,7 @@ La proposition prévoyait une pièce en 3D avancée (2 pts). Nous construisons l
 |---|---|---|---|---|---|
 | Graphismes 3D avancés : une version 3D de la pièce | Majeur | 2 | 15-25 (≈ 20) | Matthieu | Réutilise les données des hotspots de la pièce 2D. À commencer seulement quand le core est prêt pour la démo. Voir le §3 pour savoir quand elle ajoute vraiment des points. |
 | Menu galaxie | pas un module | - | non estimé | - | Un menu animé où les icônes des catégories tournent en orbite comme des planètes. Le MVP livre un menu texte simple (voir [front.fr.md](front.fr.md)). |
+| Coffre au trésor | pas un module | - | non estimé | - | Les membres ajoutent leurs propres catégories. Le MVP livre les 7 catégories fixes (voir [front.fr.md](front.fr.md)). |
 
 ## 3. Règles du bonus et utilisation du buffer
 
@@ -102,7 +103,7 @@ Comment les chiffres sont construits :
 - Plan complet : 62 + 21 (tous les modules du buffer) = 83 j-p.
 - Semaines : j-p × 6 h ÷ (4 personnes × heures par jour × 5 jours), puis +30 %. Exemple : 83 j-p à 6 h/jour = 4,15 semaines, 5,4 avec la marge.
 
-Non inclus : le dessin de la pièce, le menu galaxie, et le temps d'apprentissage au-delà de ce que chaque estimation de module contient déjà.
+Non inclus : le dessin de la pièce, le menu galaxie, le coffre au trésor, et le temps d'apprentissage au-delà de ce que chaque estimation de module contient déjà.
 
 ## 6. Répartition du travail pour 4 personnes
 
@@ -168,7 +169,7 @@ Environ **20,75 j-p (≈ 125 h) par personne**, avec des groupes entre 20,5 et 2
 - **Coût du dessin 2D.** La proposition dit que la 2D demande un bon dessin pour ne pas ressembler à une simple galerie. Prévoir du temps pour l'illustration de la pièce (pas dans les estimations).
 - **Une pièce fixe, c'est peu en soi.** Sans objets à placer, la profondeur du produit vient des contenus : des types et des attributs bien modélisés, l'intégration des médias, la recherche et les tags. C'est là qu'il faut investir.
 - **Une démo multi-utilisateur sans histoire de conflit de disposition.** Montrer la concurrence autrement : des contraintes d'unicité sur les inscriptions et les demandes d'amis, et deux utilisateurs qui ajoutent des contenus ou envoient des messages en même temps, pendant qu'un visiteur voit les mises à jour et les notifications en direct.
-- **Le stretch ne doit pas manger le plan.** La pièce en 3D et le menu galaxie ne commencent qu'une fois les modules core prêts pour la démo.
+- **Le stretch ne doit pas manger le plan.** La pièce en 3D, le menu galaxie et le coffre au trésor ne commencent qu'une fois les modules core prêts pour la démo.
 
 ## 8. Modèle de données
 
