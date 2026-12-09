@@ -1,7 +1,7 @@
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { Inject, Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../../generated/prisma/client';
-import { databaseUrl } from '../env';
+import { APP_CONFIG, type AppConfig } from '../config/app-config';
 
 /**
  * The database client for every module. Owner: A (platform).
@@ -9,9 +9,9 @@ import { databaseUrl } from '../env';
  */
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
-  constructor() {
+  constructor(@Inject(APP_CONFIG) config: AppConfig) {
     // Prisma 7 talks to Postgres through a driver adapter
-    super({ adapter: new PrismaPg({ connectionString: databaseUrl() }) });
+    super({ adapter: new PrismaPg({ connectionString: config.databaseUrl }) });
   }
 
   // Connect at startup, so a wrong DATABASE_URL fails immediately, not on the first request
