@@ -19,6 +19,7 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 
 **Decisions (Dec 9)**
 
+- The v1 of the site has 4 pages: welcome with sign-up and log-in, create and edit profile, showcase room, add a content (§5).
 - On the room page, only the site title (top left) and an icon menu (top right) sit on the room image (§4).
 
 ## 1. Why 2D is easier to explain than 3D
@@ -119,7 +120,7 @@ Things to watch:
 
 **Room page layout**
 - The page shows the room image, with only two things on top of it: the site title in the top left corner, and an icon menu in the top right corner.
-- The icon menu leads to the pages that have no object in the room, such as the profile page and the friends and chat page. Categories are never in it: they stay in the room and in the category menu below.
+- The icon menu leads to the pages that have no object in the room: search, notifications, friends and chat, and the member's avatar, which opens their profile, the account settings and log out (§5). Categories are never in it: they stay in the room and in the category menu below.
 - Each icon is a real link with a label, shown on hover and focus, so the menu works with the keyboard and screen readers.
 
 **Category menu**
@@ -138,7 +139,42 @@ Decision: the category menu is the main navigation on phones, and the room is a 
 - Respect `prefers-reduced-motion`: the orbits stop and the icons stay in place.
 - If it is not ready in time, the text menu ships as is. Nothing else depends on it.
 
-## 5. Evaluation talking points
+## 5. Pages
+
+Pages identified on Dec 9. The v1 is the first version of the site we build: 4 pages. The other pages come from the mandatory part and the chosen modules ([modules_and_workload.md](modules_and_workload.md)): without them, the module cannot be validated.
+
+Every page ends with a footer: links to the Privacy Policy and the Terms of Service, and the language switcher.
+
+### 5.1 Main pages
+
+| Page | What it does | Needed by | v1 |
+|---|---|---|---|
+| Welcome | Presents the site and holds the sign-up and log-in forms | Mandatory part (auth), OAuth 2.0 | Yes |
+| Create and edit profile | One page: empty when the member creates their profile, filled with their current info to edit it. Includes the avatar upload | Standard user management | Yes |
+| Showcase room | The room image, with the site title and the icon menu (§4). Visitors see the same page in read-only mode: the owner's name, no add buttons, and only if the room's visibility allows it (public, friends only or private) | The product (not a module) | Yes, own room only. Visitor mode comes later |
+| Add and edit a content | A form to add a content to one category (art medium): the shared fields, then the fields of its category. Shows the upload progress, a preview, a delete button and the tags suggested by image recognition. The same page, filled in, edits a content | File upload, Image recognition | Yes, add only. Edit comes later |
+| Content list | One page per category: its contents, each with a short description. One page template serves every category. A content held back by moderation is shown to its owner only, as pending or hidden with the reason | The product, Content moderation AI | No |
+| Content detail | A long description of one content. Maybe not in the MVP, but the add form already collects the detailed info, so the page can come later | The product | No |
+| Profile | Any member's info: avatar, name, online status, a button to add or remove them as a friend, and a link to their room. On your own profile, an Edit button leads to the edit page | Standard user management, User interaction | No |
+| Friends and chat | The member's friends with their online status, the friend requests (received and sent), and the chat | User interaction, Real-time | No |
+| Search | Finds rooms, members and contents by category or tag, with filters, sorting and pagination. It is also how members find other rooms | Advanced search | No |
+| Account settings | The private settings, apart from the public profile: password, room visibility, 2FA setup, and the GDPR actions (request, export and delete your data) | 2FA, GDPR | No |
+| Privacy Policy | Real content, not a placeholder. Linked from the footer of every page | Mandatory part: the project is rejected without it | No |
+| Terms of Service | Same rules as the Privacy Policy | Mandatory part: the project is rejected without it | No |
+
+### 5.2 Small screens
+
+These are states or panels rather than full pages, but each one needs a design. None of them is in the v1.
+
+| Screen | What it does | Needed by |
+|---|---|---|
+| 2FA code | Asks for the code from the authenticator app after the password, at login | 2FA |
+| Return from 42 | Shown while the 42 login finishes, with an error message if the member refused access | OAuth 2.0 |
+| GDPR confirmation | Where the link in the confirmation email leads: confirms the export (and gives the download) or the deletion | GDPR |
+| Notifications | A dropdown under the bell icon of the icon menu, updated live | Notifications |
+| Errors | Page not found, room not accessible (private or friends only), and an offline page for the installed app | The product, PWA |
+
+## 6. Evaluation talking points
 
 - "The room is a picture, and each clickable object is a rectangle or polygon stored in a list."
 - Accessibility (WCAG 2.1 AA Major module) is satisfied by real buttons / links with labels, not by canvas.

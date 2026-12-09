@@ -19,6 +19,7 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 
 **Décisions (9 déc.)**
 
+- La v1 du site a 4 pages : accueil avec inscription et connexion, création et modification du profil, showcase room, ajout d'un contenu (§5).
 - Sur la page de la pièce, seuls le titre du site (en haut à gauche) et un menu d'icônes (en haut à droite) sont posés sur l'image de la pièce (§4).
 
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
@@ -119,7 +120,7 @@ Points d'attention :
 
 **Mise en page de la pièce**
 - La page montre l'image de la pièce, avec seulement deux éléments par-dessus : le titre du site en haut à gauche, et un menu d'icônes en haut à droite.
-- Le menu d'icônes mène aux pages qui n'ont pas d'objet dans la pièce, comme la page de profil et la page amis et chat. Les catégories n'y sont jamais : elles restent dans la pièce et dans le menu des catégories ci-dessous.
+- Le menu d'icônes mène aux pages qui n'ont pas d'objet dans la pièce : la recherche, les notifications, amis et chat, et l'avatar du membre, qui ouvre son profil, les paramètres du compte et la déconnexion (§5). Les catégories n'y sont jamais : elles restent dans la pièce et dans le menu des catégories ci-dessous.
 - Chaque icône est un vrai lien avec un label, affiché au survol et au focus, pour que le menu marche au clavier et avec les lecteurs d'écran.
 
 **Menu des catégories**
@@ -138,7 +139,42 @@ Décision : le menu des catégories est la navigation principale sur téléphone
 - Respecter `prefers-reduced-motion` : les orbites s'arrêtent et les icônes restent en place.
 - S'il n'est pas prêt à temps, le menu texte part tel quel. Rien d'autre n'en dépend.
 
-## 5. Arguments pour l'évaluation
+## 5. Pages
+
+Pages identifiées le 9 déc. La v1 est la première version du site que l'on construit : 4 pages. Les autres pages viennent de la partie obligatoire et des modules choisis ([modules_and_workload.fr.md](modules_and_workload.fr.md)) : sans elles, le module ne peut pas être validé.
+
+Chaque page se termine par un pied de page : les liens vers la Politique de confidentialité et les Conditions d'utilisation, et le sélecteur de langue.
+
+### 5.1 Pages principales
+
+| Page | Ce qu'elle fait | Demandée par | v1 |
+|---|---|---|---|
+| Accueil | Présente le site et contient les formulaires d'inscription et de connexion | Partie obligatoire (authentification), OAuth 2.0 | Oui |
+| Création et modification du profil | Une seule page : vide quand le membre crée son profil, remplie avec ses infos actuelles pour les modifier. Contient l'upload de l'avatar | Gestion utilisateur standard | Oui |
+| Showcase room | L'image de la pièce, avec le titre du site et le menu d'icônes (§4). Les visiteurs voient la même page en lecture seule : le nom du propriétaire, pas de boutons d'ajout, et seulement si la visibilité de la pièce le permet (publique, amis seulement ou privée) | Le produit (pas un module) | Oui, sa propre pièce seulement. Le mode visiteur vient plus tard |
+| Ajout et modification d'un contenu | Un formulaire pour ajouter un contenu à une catégorie (médium artistique) : les champs communs, puis les champs de sa catégorie. Montre la progression de l'upload, un aperçu, un bouton de suppression et les tags proposés par la reconnaissance d'images. La même page, pré-remplie, modifie un contenu | Upload et gestion de fichiers, Reconnaissance et tagging d'images | Oui, ajout seulement. La modification vient plus tard |
+| Liste des contenus | Une page par catégorie : ses contenus, chacun avec une courte description. Un seul modèle de page sert pour toutes les catégories. Un contenu retenu par la modération n'est montré qu'à son propriétaire, en attente ou masqué avec la raison | Le produit, IA de modération de contenu | Non |
+| Détail d'un contenu | Une longue description d'un contenu. Peut-être pas dans le MVP, mais le formulaire d'ajout collecte déjà les infos détaillées, pour que la page puisse venir plus tard | Le produit | Non |
+| Profil | Les infos de n'importe quel membre : avatar, nom, statut en ligne, un bouton pour l'ajouter ou le retirer des amis, et un lien vers sa pièce. Sur son propre profil, un bouton Modifier mène à la page de modification | Gestion utilisateur standard, Interaction utilisateur | Non |
+| Amis et chat | Les amis du membre avec leur statut en ligne, les demandes d'amis (reçues et envoyées), et le chat | Interaction utilisateur, Fonctionnalités temps réel | Non |
+| Recherche | Trouve des pièces, des membres et des contenus par catégorie ou par tag, avec des filtres, du tri et de la pagination. C'est aussi comme ça que les membres trouvent les autres pièces | Recherche avancée | Non |
+| Paramètres du compte | Les réglages privés, à part du profil public : mot de passe, visibilité de la pièce, activation de la 2FA, et les actions RGPD (demander, exporter et supprimer ses données) | 2FA, Conformité RGPD | Non |
+| Politique de confidentialité | Un vrai contenu, pas un texte provisoire. Liée depuis le pied de page de chaque page | Partie obligatoire : le projet est refusé sans elle | Non |
+| Conditions d'utilisation | Mêmes règles que la Politique de confidentialité | Partie obligatoire : le projet est refusé sans elles | Non |
+
+### 5.2 Petits écrans
+
+Ce sont des états ou des panneaux plutôt que des pages entières, mais chacun demande un design. Aucun n'est dans la v1.
+
+| Écran | Ce qu'il fait | Demandé par |
+|---|---|---|
+| Code 2FA | Demande le code de l'application d'authentification après le mot de passe, à la connexion | 2FA |
+| Retour de 42 | Affiché pendant que la connexion 42 se termine, avec un message d'erreur si le membre a refusé l'accès | OAuth 2.0 |
+| Confirmation RGPD | Là où mène le lien de l'email de confirmation : confirme l'export (et donne le téléchargement) ou la suppression | Conformité RGPD |
+| Notifications | Une liste déroulante sous l'icône cloche du menu d'icônes, mise à jour en direct | Système de notifications |
+| Erreurs | Page introuvable, pièce non accessible (privée ou amis seulement), et une page hors ligne pour l'app installée | Le produit, PWA |
+
+## 6. Arguments pour l'évaluation
 
 - « La pièce est une image, et chaque objet cliquable est un rectangle ou un polygone stocké dans une liste. »
 - L'accessibilité (module majeur WCAG 2.1 AA) est assurée par de vrais boutons / liens avec des labels, pas par un canvas.
