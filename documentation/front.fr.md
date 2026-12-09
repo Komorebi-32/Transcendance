@@ -187,12 +187,30 @@ Ce sont des états ou des panneaux plutôt que des pages entières, mais chacun 
 
 Le module Custom design system (mineur, sujet p. 12) demande au moins 10 composants réutilisables, une palette de couleurs, une typographie et des icônes. Avant de le construire, on compare plusieurs prototypes.
 
-- Chaque prototype part d'une image d'inspiration tirée d'un site web.
+- Chaque prototype part d'une image de `design/inspirations/design_system_inspirations/` (§6.1).
 - Chacun montre les 4 pages de la v1 (§5), construites uniquement avec ses propres composants, pour juger le style sur de vraies pages et pas sur une liste de composants.
+- Tous les prototypes partagent les mêmes mises en page, tirées de `design/inspirations/elements_layout/` (§6.1). Seul le style change d'un prototype à l'autre.
 - Thème clair uniquement : pas de mode sombre.
 - Le dessin de la pièce n'est pas prêt, donc les prototypes utilisent une image de pièce provisoire. La pièce en pixel art la remplace plus tard.
 - Les prototypes sont rangés dans le dépôt, dans `design/prototypes/`, un dossier par prototype.
 - L'équipe en choisit un (ou en mélange plusieurs), puis le construit en composants React dans `apps/web`.
+
+### 6.1 Images d'inspiration
+
+Les images sont dans `design/inspirations/`, dans deux dossiers aux rôles différents. Ce ne sont que des références : leurs logos, photos et textes n'entrent jamais dans le site.
+
+**`design_system_inspirations/` : le style.** Chaque image inspire un prototype : sa palette de couleurs, sa typographie, ses icônes et le style de ses composants, pas sa mise en page. Il y a 6 images, toutes des captures de sites web de 2003 à 2008 : trois designs du CSS Zen Garden (`CSS_Zen_Garden_2003.png`, `CSS_Zen_Garden_2003_blue.png`, `CSS_Zen_Garden_2003_orange.png`), deux versions de cubadust (`cubadust_2004.png`, `cubadust_2007.png`) et Twitter (`twitter_2008.png`).
+
+**`elements_layout/` : la place des éléments.** Chaque image montre où vont les éléments à l'écran pour un type de page. Elle guide la mise en page de tous les prototypes, jamais leurs couleurs, leur typographie ou le style de leurs contenus.
+
+| Image | Sert pour | Mise en page montrée |
+|---|---|---|
+| `welcome.png` | Accueil | Logo en haut à gauche, sélecteur de langue en haut à droite. Une carte : la présentation et un grand bouton d'inscription à gauche, le formulaire de connexion à droite. Liens de pied de page en bas. Même image que `twitter_2008.png` |
+| `forms.png` | Création et modification du profil, ajout d'un contenu | Une colonne latérale avec la navigation à gauche, le formulaire dans une carte à droite : un champ avec son label par ligne, les champs obligatoires signalés, un compteur de caractères, le bouton en bas |
+| `content_list.png` | Liste des contenus | Une barre en haut avec les sections, les liens profil et connexion à droite, et un champ de recherche. Les catégories dans une colonne à gauche, un contenu mis en avant, puis les contenus en listes, chacun avec une image, un titre et son créateur |
+| `responsive_menu.png` | Menu des catégories, version galaxie (§4) | Les éléments tournent en orbite autour d'un logo central, chacun avec son label. Liens légaux en bas |
+
+La page de la pièce n'a pas d'image de mise en page : sa mise en page est au §4.
 
 ## 7. Arguments pour l'évaluation
 

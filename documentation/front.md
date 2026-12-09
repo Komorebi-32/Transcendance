@@ -187,12 +187,30 @@ These are states or panels rather than full pages, but each one needs a design. 
 
 The Custom design system module (Minor, subject p. 12) asks for at least 10 reusable components, a color palette, typography and icons. Before building it, we compare several prototypes.
 
-- Each prototype starts from an inspiration picture taken from a website.
+- Each prototype starts from one picture of `design/inspirations/design_system_inspirations/` (§6.1).
 - Each one shows the 4 v1 pages (§5), built only from its own components, so we judge the style on real pages and not on a list of components.
+- All prototypes share the same page layouts, taken from `design/inspirations/elements_layout/` (§6.1). Only the look changes from one prototype to the next.
 - Light theme only: no dark mode.
 - The room artwork is not ready, so the prototypes use a mockup room image. The pixel-art room replaces it later.
 - Prototypes are stored in the repository, in `design/prototypes/`, one folder per prototype.
 - The team picks one (or mixes several), then builds it as React components in `apps/web`.
+
+### 6.1 Inspiration pictures
+
+The pictures are in `design/inspirations/`, in two folders with different roles. They are references only: their logos, photos and texts never go into the site.
+
+**`design_system_inspirations/`: the look.** Each picture inspires one prototype: its color palette, typography, icons and component style, not its layout. There are 6 pictures, all screenshots of websites from 2003 to 2008: three CSS Zen Garden designs (`CSS_Zen_Garden_2003.png`, `CSS_Zen_Garden_2003_blue.png`, `CSS_Zen_Garden_2003_orange.png`), two versions of cubadust (`cubadust_2004.png`, `cubadust_2007.png`) and Twitter (`twitter_2008.png`).
+
+**`elements_layout/`: where the elements sit.** Each picture shows where the elements go on the screen for one kind of page. It guides the layout of every prototype, never its colors, typography or content style.
+
+| Picture | Used for | Layout shown |
+|---|---|---|
+| `welcome.png` | Welcome | Logo top left, language switcher top right. One card: the presentation and a big sign-up button on the left, the log-in form on the right. Footer links at the bottom. Same picture as `twitter_2008.png` |
+| `forms.png` | Create and edit profile, add a content | A side column with the navigation on the left, the form in a card on the right: one labeled field per line, required fields marked, a character counter, the button at the bottom |
+| `content_list.png` | Content list | A top bar with the sections, the profile and log-in links on the right, and a search field. The categories in a left column, one featured content, then the contents in lists, each with a picture, a title and its creator |
+| `responsive_menu.png` | Category menu, galaxy version (§4) | The items orbit around a central logo, each with its label. Legal links at the bottom |
+
+The room page has no layout picture: its layout is in §4.
 
 ## 7. Evaluation talking points
 
