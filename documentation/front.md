@@ -21,6 +21,7 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 
 - The v1 of the site has 4 pages: welcome with sign-up and log-in, create and edit profile, showcase room, add a content (§5).
 - On the room page, only the site title (top left) and an icon menu (top right) sit on the room image (§4).
+- The design system has a light theme only. We choose it by comparing several prototypes (§6).
 
 ## 1. Why 2D is easier to explain than 3D
 
@@ -174,7 +175,18 @@ These are states or panels rather than full pages, but each one needs a design. 
 | Notifications | A dropdown under the bell icon of the icon menu, updated live | Notifications |
 | Errors | Page not found, room not accessible (private or friends only), and an offline page for the installed app | The product, PWA |
 
-## 6. Evaluation talking points
+## 6. Design system prototypes
+
+The Custom design system module (Minor, subject p. 12) asks for at least 10 reusable components, a color palette, typography and icons. Before building it, we compare several prototypes.
+
+- Each prototype starts from an inspiration picture taken from a website.
+- Each one shows the 4 v1 pages (§5), built only from its own components, so we judge the style on real pages and not on a list of components.
+- Light theme only: no dark mode.
+- The room artwork is not ready, so the prototypes use a mockup room image. The pixel-art room replaces it later.
+- Prototypes are stored in the repository, in `design/prototypes/`, one folder per prototype.
+- The team picks one (or mixes several), then builds it as React components in `apps/web`.
+
+## 7. Evaluation talking points
 
 - "The room is a picture, and each clickable object is a rectangle or polygon stored in a list."
 - Accessibility (WCAG 2.1 AA Major module) is satisfied by real buttons / links with labels, not by canvas.

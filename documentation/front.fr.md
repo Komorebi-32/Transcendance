@@ -21,6 +21,7 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 
 - La v1 du site a 4 pages : accueil avec inscription et connexion, création et modification du profil, showcase room, ajout d'un contenu (§5).
 - Sur la page de la pièce, seuls le titre du site (en haut à gauche) et un menu d'icônes (en haut à droite) sont posés sur l'image de la pièce (§4).
+- Le design system n'a qu'un thème clair. On le choisit en comparant plusieurs prototypes (§6).
 
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
@@ -174,7 +175,18 @@ Ce sont des états ou des panneaux plutôt que des pages entières, mais chacun 
 | Notifications | Une liste déroulante sous l'icône cloche du menu d'icônes, mise à jour en direct | Système de notifications |
 | Erreurs | Page introuvable, pièce non accessible (privée ou amis seulement), et une page hors ligne pour l'app installée | Le produit, PWA |
 
-## 6. Arguments pour l'évaluation
+## 6. Prototypes du design system
+
+Le module Custom design system (mineur, sujet p. 12) demande au moins 10 composants réutilisables, une palette de couleurs, une typographie et des icônes. Avant de le construire, on compare plusieurs prototypes.
+
+- Chaque prototype part d'une image d'inspiration tirée d'un site web.
+- Chacun montre les 4 pages de la v1 (§5), construites uniquement avec ses propres composants, pour juger le style sur de vraies pages et pas sur une liste de composants.
+- Thème clair uniquement : pas de mode sombre.
+- Le dessin de la pièce n'est pas prêt, donc les prototypes utilisent une image de pièce provisoire. La pièce en pixel art la remplace plus tard.
+- Les prototypes sont rangés dans le dépôt, dans `design/prototypes/`, un dossier par prototype.
+- L'équipe en choisit un (ou en mélange plusieurs), puis le construit en composants React dans `apps/web`.
+
+## 7. Arguments pour l'évaluation
 
 - « La pièce est une image, et chaque objet cliquable est un rectangle ou un polygone stocké dans une liste. »
 - L'accessibilité (module majeur WCAG 2.1 AA) est assurée par de vrais boutons / liens avec des labels, pas par un canvas.
