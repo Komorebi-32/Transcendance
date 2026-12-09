@@ -17,6 +17,10 @@ Contexte : le sujet (p. 9) exige un « frontend clair, responsive et accessible 
 
 Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le bloquent jamais.
 
+**Décisions (9 déc.)**
+
+- Sur la page de la pièce, seuls le titre du site (en haut à gauche) et un menu d'icônes (en haut à droite) sont posés sur l'image de la pièce (§4).
+
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
 **2D (pixel art)**
@@ -111,9 +115,16 @@ Points d'attention :
 - **Mobile :** une image large devient petite sur un téléphone, donc garde le menu mobile en solution de repli.
 - **Trouver les coordonnées des polygones :** ouvre l'image dans un éditeur, ou utilise un petit outil qui affiche les positions des clics en pourcentages.
 
-## 4. Menu responsive
+## 4. Page de la pièce et menus
 
-Décision : le menu est la navigation principale sur téléphone, et la pièce est une couche plus riche par-dessus sur les grands écrans. Les deux sont générés à partir de la même liste `objects` (hotspots), donc ils affichent toujours les mêmes catégories.
+**Mise en page de la pièce**
+- La page montre l'image de la pièce, avec seulement deux éléments par-dessus : le titre du site en haut à gauche, et un menu d'icônes en haut à droite.
+- Le menu d'icônes mène aux pages qui n'ont pas d'objet dans la pièce, comme la page de profil et la page amis et chat. Les catégories n'y sont jamais : elles restent dans la pièce et dans le menu des catégories ci-dessous.
+- Chaque icône est un vrai lien avec un label, affiché au survol et au focus, pour que le menu marche au clavier et avec les lecteurs d'écran.
+
+**Menu des catégories**
+
+Décision : le menu des catégories est la navigation principale sur téléphone, et la pièce est une couche plus riche par-dessus sur les grands écrans. Les deux sont générés à partir de la même liste `objects` (hotspots), donc ils affichent toujours les mêmes catégories.
 
 **MVP : menu texte simple**
 - Un lien texte par catégorie (livres, films, musique, méditation, photographie, jeux vidéo, peintures, et le coffre au trésor pour les catégories personnalisées), généré à partir de la liste des hotspots.

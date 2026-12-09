@@ -17,6 +17,10 @@ Context: subject p. 9 requires a "frontend that is clear, responsive, and access
 
 Both extras read the same hotspot list as the MVP, so they never block it.
 
+**Decisions (Dec 9)**
+
+- On the room page, only the site title (top left) and an icon menu (top right) sit on the room image (§4).
+
 ## 1. Why 2D is easier to explain than 3D
 
 **2D (pixel art)**
@@ -111,9 +115,16 @@ Things to watch:
 - **Mobile:** a wide image becomes small on a phone, so keep the mobile menu fallback.
 - **Finding polygon coordinates:** open the image in an editor, or use a small helper that logs click positions as percentages.
 
-## 4. Responsive menu
+## 4. Room page and menus
 
-Decision: the menu is the main navigation on phones, and the room is a richer layer on top of it on larger screens. Both are generated from the same `objects` (hotspot) list, so they always show the same categories.
+**Room page layout**
+- The page shows the room image, with only two things on top of it: the site title in the top left corner, and an icon menu in the top right corner.
+- The icon menu leads to the pages that have no object in the room, such as the profile page and the friends and chat page. Categories are never in it: they stay in the room and in the category menu below.
+- Each icon is a real link with a label, shown on hover and focus, so the menu works with the keyboard and screen readers.
+
+**Category menu**
+
+Decision: the category menu is the main navigation on phones, and the room is a richer layer on top of it on larger screens. Both are generated from the same `objects` (hotspot) list, so they always show the same categories.
 
 **MVP: simple text menu**
 - One text link per category (books, movies, music, meditation, photography, video games, paintings, and the treasure chest for custom categories), generated from the hotspot list.
