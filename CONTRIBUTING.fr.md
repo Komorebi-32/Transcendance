@@ -8,7 +8,7 @@ Les notes qui changent souvent et n'ont pas besoin de review (comptes rendus de 
 
 La plupart des docs ont une version française à côté d'eux, nommée `<nom>.fr.md`, avec un lien en haut pour changer de langue. La version anglaise fait foi. Si tu modifies un doc qui a une version française, mets les deux à jour dans la même pull request.
 
-Sources : `documentation/en.subject.transcenDANCE.pdf` (v21.1), [Conventional Commits 1.0.0](https://www.conventionalcommits.org/fr/v1.0.0/), [modules_and_workload.fr.md](documentation/modules_and_workload.fr.md) pour les groupes. Dernière mise à jour : 3 déc. 2026.
+Sources : `documentation/en.subject.transcenDANCE.pdf` (v21.1), [Conventional Commits 1.0.0](https://www.conventionalcommits.org/fr/v1.0.0/), [modules_and_workload.fr.md](documentation/modules_and_workload.fr.md) pour les groupes. Dernière mise à jour : 10 déc. 2026.
 
 ## Pourquoi ces règles
 
@@ -123,7 +123,7 @@ Les groupes viennent de [modules_and_workload.fr.md](documentation/modules_and_w
 | `2fa` | Deuxième étape de connexion avec un code TOTP | B |
 | `profile` | Page de profil, modification du profil, avatar | C |
 | `ui` | Design system : composants, palette, typographie, icônes | B |
-| `room` | Page de la pièce, hotspots, menu texte | B |
+| `room` | Page de la pièce, hotspots, menu latéral | B |
 | `ws` | Hub WebSocket, présence, mises à jour en direct | C |
 | `chat` | Chat | C |
 | `friends` | Amis et statut en ligne | C |

@@ -50,7 +50,7 @@ Notre idée : une **showcase room** (une vitrine) où chaque utilisateur partage
 
 | Module | Pts | Pertinence | Temps (j-p) | Complexité | Dans la proposition | Notre plan | Notes |
 |---|---|---|---|---|---|---|---|
-| WCAG 2.1 AA, lecteurs d'écran, clavier | 2 | Moyenne à élevée | 6-10 | Moy.-Élevée | absent | Non | La pièce 2D avec de vrais boutons et un menu texte de repli rend ça plausible. Le coût, c'est un audit complet. |
+| WCAG 2.1 AA, lecteurs d'écran, clavier | 2 | Moyenne à élevée | 6-10 | Moy.-Élevée | absent | Non | La pièce 2D avec de vrais boutons et un menu latéral de repli rend ça plausible. Le coût, c'est un audit complet. |
 | Plusieurs langues (3) | 1 | Élevée | 2-3 | Faible | Buffer | Buffer | Peu coûteux si tout le texte passe par l'i18n dès le premier jour. Les notes sont déjà en FR/EN. |
 | Langue RTL | 1 | Moyenne | 2-4 | Moy. | absent | Non | Il faut inverser la mise en page, et une pièce en pixel art inversée est bizarre. |
 | Navigateurs supplémentaires (2) | 1 | Moyenne | 2-3 | Faible | Buffer | Buffer | Moins risqué en 2D qu'en WebGL. |

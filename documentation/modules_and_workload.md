@@ -54,7 +54,7 @@ The proposal planned an Advanced 3D room (2 pts). We build the room in 2D, so Ad
 | Item | Type | Pts | p-days (range) | Who | Notes |
 |---|---|---|---|---|---|
 | Advanced 3D graphics: a 3D version of the room | Major | 2 | 15-25 (≈ 20) | Matthieu | Reuses the hotspot data of the 2D room. Start only once the core is demo-ready. See §3 for when it actually adds points. |
-| Galaxy menu | not a module | - | not estimated | - | Animated menu where the category icons orbit like planets. The MVP ships a simple text menu (see [front.md](front.md)). |
+| Galaxy menu | not a module | - | not estimated | - | Animated menu where the category icons orbit like planets. The MVP lists the categories in the side menu (see [front.md](front.md)). |
 | Treasure chest | not a module | - | not estimated | - | Members add their own categories. The MVP ships the 7 fixed categories (see [front.md](front.md)). |
 
 ## 3. Bonus rules and how we use the buffer
@@ -86,7 +86,7 @@ The mandatory part applies whatever modules are chosen.
 | README with all required sections | 1-2 | 1.5 |
 | **Total** | **11-14** | **12.5** |
 
-Product work that is neither a module nor mandatory, but needed: **room page, hotspots and text menu ≈ 3.5 p-days** (a rough guess). The room artwork is not estimated.
+Product work that is neither a module nor mandatory, but needed: **room page, hotspots and side menu ≈ 3.5 p-days** (a rough guess). The room artwork is not estimated.
 
 ## 5. Total workload for 4 people
 
@@ -127,7 +127,7 @@ Buffer modules go to the group whose core work they extend, then move if a group
 | Group | Owner | Theme | Core modules (p-days) | Buffer modules (p-days) | Mandatory items (p-days) | Total |
 |---|---|---|---|---|---|---|
 | **A. Platform and data** | Merve | Foundations everyone builds on | Frameworks front + back (8), ORM (1.5) | Multiple languages (2.5), PWA (2.5) | Docker Compose + HTTPS + CI (3.5), database schema and migrations (2), validation of its own forms (0.5) | **20.5** |
-| **B. Identity, UI kit and room** | Benjamin | Accounts, the visual identity and the room | OAuth 2.0 (2), Custom design system (5), room page + hotspots + text menu (3.5, not a module) | 2FA (2.5) | Email + password auth (2.5), validation of its own forms (0.5) | **16** |
+| **B. Identity, UI kit and room** | Benjamin | Accounts, the visual identity and the room | OAuth 2.0 (2), Custom design system (5), room page + hotspots + side menu (3.5, not a module) | 2FA (2.5) | Email + password auth (2.5), validation of its own forms (0.5) | **16** |
 | **C. Social and docs** | Amandine | Profiles, and everything live between users | Real-time features (5), User interaction: chat, friends (7), Standard user management: profile, avatar, online status (5) | Notifications (3.5), Additional browsers (2.5) | README (1.5), Privacy Policy and Terms of Service (1), validation of its own forms (0.5) | **26** |
 | **D. Content** | Samira | What users share and how it is browsed | File upload (5), Image recognition (4), Advanced search (3.5) | GDPR (3.5), Content moderation AI (4) | Validation of its own forms (0.5) | **20.5** |
 | | | | | | **Total** | **83** |
@@ -144,7 +144,7 @@ About **20.75 p-days (≈ 125 h) per person** on average, but the groups are not
 | every group | Social (C) | One event for each create, update and delete (who, what, which item). Social broadcasts it live and turns it into notifications. |
 | every group | GDPR owner (D) | For one user: export the data of its own tables, and delete it. The GDPR owner only orchestrates and sends the confirmation emails. |
 | i18n owner (A) | everyone with pages | The translation setup, ready before UI text is written. Each group adds its own keys. |
-| Content (D) | Room (B) | The list of content types and the routes of their pages. The room group owns the hotspot-to-type mapping, and the same data feeds the room and the text menu. |
+| Content (D) | Room (B) | The list of content types and the routes of their pages. The room group owns the hotspot-to-type mapping, and the same data feeds the room and the categories of the side menu. |
 
 ### 6.4 Ownership of tables and demos
 
