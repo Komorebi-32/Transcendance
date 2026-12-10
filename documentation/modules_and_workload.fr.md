@@ -4,7 +4,7 @@
 
 Les modules que nous avons choisis pour le projet et l'estimation de la charge de travail, pour une équipe de 4. L'analyse de chaque module possible (et la raison pour laquelle les autres n'ont pas été choisis) est dans [modules_analysis.fr.md](modules_analysis.fr.md).
 
-Sources : `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.fr.md](modules_analysis.fr.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, 10 nov. 2026). Dernière mise à jour : 9 déc. 2026.
+Sources : `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.fr.md](modules_analysis.fr.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, 10 nov. 2026). Dernière mise à jour : 10 déc. 2026.
 
 # Modules et charge de travail
 
@@ -128,7 +128,7 @@ Les modules du buffer vont au groupe dont ils prolongent le travail core, puis c
 |---|---|---|---|---|---|---|
 | **A. Plateforme et données** | Merve | Les fondations sur lesquelles tout le monde construit | Frameworks front + back (8), ORM (1,5) | Plusieurs langues (2,5), PWA (2,5) | Docker Compose + HTTPS + CI (3,5), schéma de base de données et migrations (2), validation de ses propres formulaires (0,5) | **20,5** |
 | **B. Identité, kit UI et pièce** | Benjamin | Les comptes, l'identité visuelle et la pièce | Gestion utilisateur standard (5), OAuth 2.0 (2), Design system personnalisé (5), page de la pièce + hotspots + menu texte (3,5, pas un module) | 2FA (2,5) | Auth email + mot de passe (2,5), validation de ses propres formulaires (0,5) | **21** |
-| **C. Social et docs** | à décider | Tout ce qui se passe en direct entre utilisateurs | Fonctionnalités temps réel (5), Interaction utilisateur : chat, amis (7) | Notifications (3,5), Navigateurs supplémentaires (2,5) | README (1,5), Politique de confidentialité et Conditions d'utilisation (1), validation de ses propres formulaires (0,5) | **21** |
+| **C. Social et docs** | Amandine | Tout ce qui se passe en direct entre utilisateurs | Fonctionnalités temps réel (5), Interaction utilisateur : chat, amis (7) | Notifications (3,5), Navigateurs supplémentaires (2,5) | README (1,5), Politique de confidentialité et Conditions d'utilisation (1), validation de ses propres formulaires (0,5) | **21** |
 | **D. Contenu** | Samira | Ce que les utilisateurs partagent et comment on le parcourt | Upload de fichiers (5), Reconnaissance d'images (4), Recherche avancée (3,5) | RGPD (3,5), IA de modération de contenu (4) | Validation de ses propres formulaires (0,5) | **20,5** |
 | | | | | | **Total** | **83** |
 

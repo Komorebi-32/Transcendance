@@ -4,7 +4,7 @@
 
 The modules we chose for the project and the estimated workload, for a team of 4. The analysis of every possible module (and why the others were not chosen) is in [modules_analysis.md](modules_analysis.md).
 
-Sources: `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.md](modules_analysis.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, Nov 10 2026). Last update: Dec 9 2026.
+Sources: `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.md](modules_analysis.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, Nov 10 2026). Last update: Dec 10 2026.
 
 # Modules and workload
 
@@ -128,7 +128,7 @@ Buffer modules go to the group whose core work they extend, then move if a group
 |---|---|---|---|---|---|---|
 | **A. Platform and data** | Merve | Foundations everyone builds on | Frameworks front + back (8), ORM (1.5) | Multiple languages (2.5), PWA (2.5) | Docker Compose + HTTPS + CI (3.5), database schema and migrations (2), validation of its own forms (0.5) | **20.5** |
 | **B. Identity, UI kit and room** | Benjamin | Accounts, the visual identity and the room | Standard user management (5), OAuth 2.0 (2), Custom design system (5), room page + hotspots + text menu (3.5, not a module) | 2FA (2.5) | Email + password auth (2.5), validation of its own forms (0.5) | **21** |
-| **C. Social and docs** | to be decided | Everything live between users | Real-time features (5), User interaction: chat, friends (7) | Notifications (3.5), Additional browsers (2.5) | README (1.5), Privacy Policy and Terms of Service (1), validation of its own forms (0.5) | **21** |
+| **C. Social and docs** | Amandine | Everything live between users | Real-time features (5), User interaction: chat, friends (7) | Notifications (3.5), Additional browsers (2.5) | README (1.5), Privacy Policy and Terms of Service (1), validation of its own forms (0.5) | **21** |
 | **D. Content** | Samira | What users share and how it is browsed | File upload (5), Image recognition (4), Advanced search (3.5) | GDPR (3.5), Content moderation AI (4) | Validation of its own forms (0.5) | **20.5** |
 | | | | | | **Total** | **83** |
 
