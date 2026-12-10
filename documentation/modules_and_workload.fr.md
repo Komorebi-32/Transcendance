@@ -54,7 +54,7 @@ La proposition prévoyait une pièce en 3D avancée (2 pts). Nous construisons l
 | Élément | Type | Pts | j-p (fourchette) | Qui | Notes |
 |---|---|---|---|---|---|
 | Graphismes 3D avancés : une version 3D de la pièce | Majeur | 2 | 15-25 (≈ 20) | Matthieu | Réutilise les données des hotspots de la pièce 2D. À commencer seulement quand le core est prêt pour la démo. Voir le §3 pour savoir quand elle ajoute vraiment des points. |
-| Menu galaxie | pas un module | - | non estimé | - | Un menu animé où les icônes des catégories tournent en orbite comme des planètes. Le MVP livre un menu texte simple (voir [front.fr.md](front.fr.md)). |
+| Menu galaxie | pas un module | - | non estimé | - | Un menu animé où les icônes des catégories tournent en orbite comme des planètes. Le MVP liste les catégories dans le menu latéral (voir [front.fr.md](front.fr.md)). |
 | Coffre au trésor | pas un module | - | non estimé | - | Les membres ajoutent leurs propres catégories. Le MVP livre les 7 catégories fixes (voir [front.fr.md](front.fr.md)). |
 
 ## 3. Règles du bonus et utilisation du buffer
@@ -86,7 +86,7 @@ La partie obligatoire s'applique quels que soient les modules choisis.
 | README avec toutes les sections requises | 1-2 | 1,5 |
 | **Total** | **11-14** | **12,5** |
 
-Du travail produit qui n'est ni un module ni obligatoire, mais qui est nécessaire : **page de la pièce, hotspots et menu texte ≈ 3,5 j-p** (une estimation grossière). Le dessin de la pièce n'est pas estimé.
+Du travail produit qui n'est ni un module ni obligatoire, mais qui est nécessaire : **page de la pièce, hotspots et menu latéral ≈ 3,5 j-p** (une estimation grossière). Le dessin de la pièce n'est pas estimé.
 
 ## 5. Charge totale pour 4 personnes
 
@@ -127,7 +127,7 @@ Les modules du buffer vont au groupe dont ils prolongent le travail core, puis c
 | Groupe | Responsable | Thème | Modules core (j-p) | Modules du buffer (j-p) | Éléments obligatoires (j-p) | Total |
 |---|---|---|---|---|---|---|
 | **A. Plateforme et données** | Merve | Les fondations sur lesquelles tout le monde construit | Frameworks front + back (8), ORM (1,5) | Plusieurs langues (2,5), PWA (2,5) | Docker Compose + HTTPS + CI (3,5), schéma de base de données et migrations (2), validation de ses propres formulaires (0,5) | **20,5** |
-| **B. Identité, kit UI et pièce** | Benjamin | Les comptes, l'identité visuelle et la pièce | OAuth 2.0 (2), Design system personnalisé (5), page de la pièce + hotspots + menu texte (3,5, pas un module) | 2FA (2,5) | Auth email + mot de passe (2,5), validation de ses propres formulaires (0,5) | **16** |
+| **B. Identité, kit UI et pièce** | Benjamin | Les comptes, l'identité visuelle et la pièce | OAuth 2.0 (2), Design system personnalisé (5), page de la pièce + hotspots + menu latéral (3,5, pas un module) | 2FA (2,5) | Auth email + mot de passe (2,5), validation de ses propres formulaires (0,5) | **16** |
 | **C. Social et docs** | Amandine | Les profils, et tout ce qui se passe en direct entre utilisateurs | Fonctionnalités temps réel (5), Interaction utilisateur : chat, amis (7), Gestion utilisateur standard : profil, avatar, statut en ligne (5) | Notifications (3,5), Navigateurs supplémentaires (2,5) | README (1,5), Politique de confidentialité et Conditions d'utilisation (1), validation de ses propres formulaires (0,5) | **26** |
 | **D. Contenu** | Samira | Ce que les utilisateurs partagent et comment on le parcourt | Upload de fichiers (5), Reconnaissance d'images (4), Recherche avancée (3,5) | RGPD (3,5), IA de modération de contenu (4) | Validation de ses propres formulaires (0,5) | **20,5** |
 | | | | | | **Total** | **83** |
@@ -144,7 +144,7 @@ Environ **20,75 j-p (≈ 125 h) par personne** en moyenne, mais les groupes ne s
 | chaque groupe | Social (C) | Un événement pour chaque création, modification et suppression (qui, quoi, quel élément). Social le diffuse en direct et le transforme en notifications. |
 | chaque groupe | Responsable RGPD (D) | Pour un utilisateur : exporter les données de ses propres tables, et les supprimer. Le responsable RGPD ne fait qu'orchestrer et envoyer les emails de confirmation. |
 | Responsable i18n (A) | tous ceux qui ont des pages | La configuration des traductions, prête avant l'écriture du texte d'interface. Chaque groupe ajoute ses propres clés. |
-| Contenu (D) | Pièce (B) | La liste des types de contenus et les routes de leurs pages. Le groupe de la pièce possède la correspondance hotspot → type, et les mêmes données alimentent la pièce et le menu texte. |
+| Contenu (D) | Pièce (B) | La liste des types de contenus et les routes de leurs pages. Le groupe de la pièce possède la correspondance hotspot → type, et les mêmes données alimentent la pièce et les catégories du menu latéral. |
 
 ### 6.4 Propriété des tables et des démos
 

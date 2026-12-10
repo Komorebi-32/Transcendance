@@ -50,7 +50,7 @@ Our idea: a **showcase room** where each user shares books, films, music, photos
 
 | Module | Pts | Relevance | Time (p-days) | Complexity | In proposal | Our plan | Notes |
 |---|---|---|---|---|---|---|---|
-| WCAG 2.1 AA, screen readers, keyboard | 2 | Medium-High | 6-10 | Med-High | not listed | No | The 2D room with real buttons and a text-menu fallback makes this plausible. A full audit is the cost. |
+| WCAG 2.1 AA, screen readers, keyboard | 2 | Medium-High | 6-10 | Med-High | not listed | No | The 2D room with real buttons and a side menu as a fallback makes this plausible. A full audit is the cost. |
 | Multiple languages (3) | 1 | High | 2-3 | Low | Buffer | Buffer | Cheap if all text goes through i18n from day one. The notes are already FR/EN. |
 | RTL language | 1 | Medium | 2-4 | Med | not listed | No | Layout mirroring is needed, and a mirrored pixel-art room is awkward. |
 | Additional browsers (2) | 1 | Medium | 2-3 | Low | Buffer | Buffer | Lower risk in 2D than in WebGL. |
