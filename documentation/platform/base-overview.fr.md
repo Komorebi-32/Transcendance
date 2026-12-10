@@ -31,7 +31,7 @@ Les deux affichent « Showcase Room » et « API: ok ».
 | -------------------------------------------- | ----------------------------------------- | --------------------------------------------------- |
 | A · Plateforme et données (Merve)            | `apps/api/src/common/`, `modules/system/` | `apps/web/src/app/`, `src/i18n/`                    |
 | B · Identité, kit UI et pièce (Benjamin)     | `apps/api/src/modules/identity/`          | `apps/web/src/features/identity/`, `features/room/` |
-| C · Social et docs (responsable à confirmer) | `apps/api/src/modules/social/`            | `apps/web/src/features/social/`                     |
+| C · Social et docs (Amandine)                | `apps/api/src/modules/social/`            | `apps/web/src/features/social/`                     |
 | D · Contenu (Samira)                         | `apps/api/src/modules/content/`           | `apps/web/src/features/content/`                    |
 
 Les types et schémas Zod dont les deux côtés ont besoin vont dans `packages/shared/src/`, mais ce dossier est un **contrat** : mets-toi d'abord d'accord sur un changement avec les groupes qui l'utilisent (le formulaire d'issue **Contract change** aide), puis suis le §3.2 de CONTRIBUTING pour les breaking changes.
