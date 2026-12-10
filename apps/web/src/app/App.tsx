@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { APP_NAME, HealthResponseSchema, type HealthResponse } from '@ft/shared';
+import { LanguageSwitcher } from '../i18n/LanguageSwitcher';
 
 /**
  * Temporary shell (Day 1). The next PR replaces it with the router and the layout.
@@ -32,6 +33,7 @@ export function App() {
             ? t('apiStatus.unreachable')
             : t('apiStatus.checking')}
       </p>
+      <LanguageSwitcher />
     </main>
   );
 }
