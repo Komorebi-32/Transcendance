@@ -11,5 +11,17 @@
     "label": "Legal information",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service"
+  },
+  "loading": "Loading…",
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist, or it has moved."
+  },
+  "errorPage": {
+    "title": "Something went wrong"
+  },
+  "actions": {
+    "backHome": "Back to the home page",
+    "retry": "Try again"
   }
 }

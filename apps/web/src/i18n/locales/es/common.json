@@ -11,5 +11,17 @@
     "label": "Información legal",
     "privacy": "Política de privacidad",
     "terms": "Términos del servicio"
+  },
+  "loading": "Cargando…",
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "Esta página no existe, o se ha movido."
+  },
+  "errorPage": {
+    "title": "Algo ha fallado"
+  },
+  "actions": {
+    "backHome": "Volver al inicio",
+    "retry": "Reintentar"
   }
 }
