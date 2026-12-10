@@ -3,7 +3,7 @@
 # 0005 — Socket.IO pour la communication en temps réel
 
 - **Statut :** Acceptée
-- **Date :** 2026-03-12
+- **Date :** 2026-12-03
 - **Responsable :** Groupe C, Social et Documentation (Amandine)
 
 ## Contexte

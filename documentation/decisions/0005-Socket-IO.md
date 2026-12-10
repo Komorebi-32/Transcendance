@@ -3,7 +3,7 @@
 # 0005 — Socket.IO for real-time communication
 
 - Status: Accepted
-- Date: 2026-03-12
+- Date: 2026-12-03
 - Owner: Group C, Social and Docs (Amandine)
 
 ## Context
