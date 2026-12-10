@@ -6,5 +6,10 @@
     "checking": "Vérification de l'API…",
     "ok": "API : en marche (version {{version}})",
     "unreachable": "API : injoignable"
+  },
+  "footer": {
+    "label": "Informations légales",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation"
   }
 }

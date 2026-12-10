@@ -6,5 +6,10 @@
     "checking": "Checking the API…",
     "ok": "API: running (version {{version}})",
     "unreachable": "API: unreachable"
+  },
+  "footer": {
+    "label": "Legal information",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
   }
 }
