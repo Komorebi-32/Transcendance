@@ -249,11 +249,11 @@ La diapositive 18 de la présentation et la section §6.3 de [modules_and_worklo
 
 Ce fichier contient la vue d'ensemble, les règles et les contrats de la plateforme (erreurs, identifiants, pagination, événements internes). Chaque groupe documente les contrats qu'il possède dans son propre fichier, à côté de son travail, et le relie ici :
 
-| Fichier                               | Propriétaire | Contient                                                                    |
-| ------------------------------------- | ------------ | --------------------------------------------------------------------------- |
-| `documentation/contracts/identity.md` | Benjamin     | Le garde d'authentification et l'utilisateur connecté                       |
-| `documentation/contracts/realtime.md` | Amandine     | Chaque événement WebSocket : son contenu et qui le reçoit                   |
-| `documentation/contracts/social.md`   | Amandine     | Les routes du profil et des amis                                            |
-| `documentation/contracts/content.md`  | Samira       | Les schémas des contenus, les routes et les limites d'envoi                 |
+| Fichier                               | Propriétaire | Contient                                                    |
+| ------------------------------------- | ------------ | ----------------------------------------------------------- |
+| `documentation/contracts/identity.md` | Benjamin     | Le garde d'authentification et l'utilisateur connecté       |
+| `documentation/contracts/realtime.md` | Amandine     | Chaque événement WebSocket : son contenu et qui le reçoit   |
+| `documentation/contracts/social.md`   | Amandine     | Les routes du profil et des amis                            |
+| `documentation/contracts/content.md`  | Samira       | Les schémas des contenus, les routes et les limites d'envoi |
 
 Crée ton fichier quand tu écris ton premier contrat, et mets-le à jour dans la même pull request que le code qu'il décrit.
