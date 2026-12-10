@@ -52,12 +52,12 @@ Every error from the API, REST or WebSocket, has this shape:
 }
 ```
 
-| Field        | Meaning                                                                   |
-| ------------ | ------------------------------------------------------------------------- |
-| `statusCode` | The HTTP status                                                           |
-| `code`       | One of the codes below. The web app shows the translation `errors.<code>` |
-| `message`    | English, for developers and logs. **Never shown to users as is**          |
-| `details`    | Validation errors only: one entry per invalid field, for forms            |
+| Field        | Meaning                                                                                            |
+| ------------ | -------------------------------------------------------------------------------------------------- |
+| `statusCode` | The HTTP status                                                                                    |
+| `code`       | One of the codes below. The web app shows `t('errors:<code>')` ([i18n.md](i18n.md#error-messages)) |
+| `message`    | English, for developers and logs. **Never shown to users as is**                                   |
+| `details`    | Validation errors only: one entry per invalid field, for forms                                     |
 
 | Code                     | Status | When                                                        |
 | ------------------------ | ------ | ----------------------------------------------------------- |
@@ -90,7 +90,7 @@ Your handler receives the parsed value: defaults applied, query text turned into
 
 **In the web app:** check failed responses with `ApiErrorSchema`, show `t('errors.' + error.code)`, and show each `details` entry next to its form field.
 
-**Need a new code?** Add it to `ErrorCodeSchema` **and** `ERROR_STATUS` in `errors.ts` (the build fails if one is missing), plus its translation. Adding a code breaks nobody, so a small pull request is enough.
+**Need a new code?** Add it to `ErrorCodeSchema` **and** `ERROR_STATUS` in `errors.ts` (the build fails if one is missing), plus its message in `errors.json` in the 3 languages (`pnpm test` fails if one is missing). Adding a code breaks nobody, so a small pull request is enough.
 
 ---
 
@@ -223,16 +223,16 @@ The other variables in `.env.example` (`HTTPS_PORT`, `HTTP_PORT`) are for Docker
 
 ## Other contracts
 
-| Contract                                                               | Where                                                                                                                                                        | Owner                  | Used by                                     |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------- | ------------------------------------------- |
-| Routes through the proxy: `/` web, `/api` REST, `/socket.io` WebSocket | `infra/proxy/default.conf.template`                                                                                                                          | Merve                  | Everyone                                    |
-| Services, ports, volumes                                               | `docker-compose.yml`                                                                                                                                         | Merve                  | Everyone (Samira adds the `uploads` volume) |
-| Environment variables                                                  | `.env.example` and `EnvSchema` ([Environment variables](#environment-variables))                                                                             | Each group for its own | Everyone                                    |
-| Database schema _(Day 4)_                                              | Prisma schema; each group changes only its own tables, through migrations                                                                                    | Merve reviews          | Everyone                                    |
-| Translations _(Day 5)_                                                 | One file per group and language                                                                                                                              | Each group for its own | —                                           |
-| The logged-in user on a request                                        | Auth guard                                                                                                                                                   | Benjamin               | Amandine, Samira                            |
-| Internal events between modules                                        | `AppEvents` in `apps/api/src/common/events/app-events.ts`                                                                                                    | Merve                  | Everyone                                    |
-| A live update and a notification for each create, update and delete    | Each group announces its changes through `AppEventsService`; only Amandine's module sends them over Socket.IO ([Live updates](#live-updates-who-sends-what)) | Amandine               | Everyone                                    |
+| Contract                                                               | Where                                                                                                                                                        | Owner                                                | Used by                                     |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- | ------------------------------------------- |
+| Routes through the proxy: `/` web, `/api` REST, `/socket.io` WebSocket | `infra/proxy/default.conf.template`                                                                                                                          | Merve                                                | Everyone                                    |
+| Services, ports, volumes                                               | `docker-compose.yml`                                                                                                                                         | Merve                                                | Everyone (Samira adds the `uploads` volume) |
+| Environment variables                                                  | `.env.example` and `EnvSchema` ([Environment variables](#environment-variables))                                                                             | Each group for its own                               | Everyone                                    |
+| Database schema _(Day 4)_                                              | Prisma schema; each group changes only its own tables, through migrations                                                                                    | Merve reviews                                        | Everyone                                    |
+| Translations                                                           | `apps/web/src/i18n/locales/<language>/<namespace>.json`, one namespace per group ([i18n.md](i18n.md))                                                        | Each group for its own; `common` and `errors`: Merve | Everyone                                    | —   |
+| The logged-in user on a request                                        | Auth guard                                                                                                                                                   | Benjamin                                             | Amandine, Samira                            |
+| Internal events between modules                                        | `AppEvents` in `apps/api/src/common/events/app-events.ts`                                                                                                    | Merve                                                | Everyone                                    |
+| A live update and a notification for each create, update and delete    | Each group announces its changes through `AppEventsService`; only Amandine's module sends them over Socket.IO ([Live updates](#live-updates-who-sends-what)) | Amandine                                             | Everyone                                    |
 
 Overview slide 18 and [modules_and_workload.md](../modules_and_workload.md) §6.3 list the same contracts from the team's point of view.
 
