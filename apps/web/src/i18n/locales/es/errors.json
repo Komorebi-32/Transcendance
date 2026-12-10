@@ -1,0 +1,11 @@
+{
+  "validation_failed": "Algunos campos no son válidos. Revísalos e inténtalo de nuevo.",
+  "unauthenticated": "Inicia sesión para continuar.",
+  "forbidden": "No tienes permiso para hacer esto.",
+  "not_found": "No hemos encontrado lo que buscas.",
+  "conflict": "Esto ya existe, o alguien lo ha modificado.",
+  "payload_too_large": "Este archivo es demasiado grande.",
+  "unsupported_media_type": "Este tipo de archivo no es compatible.",
+  "rate_limited": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
+  "internal": "Algo ha fallado por nuestra parte. Inténtalo más tarde."
+}

@@ -1,0 +1,11 @@
+{
+  "validation_failed": "Some fields are not valid. Check them and try again.",
+  "unauthenticated": "Please log in to continue.",
+  "forbidden": "You are not allowed to do this.",
+  "not_found": "We couldn't find what you were looking for.",
+  "conflict": "This already exists, or someone else changed it.",
+  "payload_too_large": "This file is too large.",
+  "unsupported_media_type": "This file type is not supported.",
+  "rate_limited": "Too many attempts. Wait a moment and try again.",
+  "internal": "Something went wrong on our side. Try again later."
+}
