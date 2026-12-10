@@ -2,10 +2,8 @@
   "language": {
     "label": "Langue"
   },
-  "apiStatus": {
-    "checking": "Vérification de l'API…",
-    "ok": "API : en marche (version {{version}})",
-    "unreachable": "API : injoignable"
+  "home": {
+    "apiRunning": "API : en marche (version {{version}})"
   },
   "footer": {
     "label": "Informations légales",
