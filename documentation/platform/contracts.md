@@ -106,6 +106,30 @@ Your handler receives the parsed value: defaults applied, query text turned into
 
 The web app computes the number of pages from `total`. Describe the response with `paginatedSchema(YourItemSchema)`. A feed that changes all the time, such as chat history, may use its own cursor instead.
 
+## The web app: pages and API calls
+
+**Pages.** Each group adds its pages to its own `apps/web/src/features/<area>/routes.tsx`. `apps/web/src/app/router.tsx` includes the four lists inside the shared layout (the page, then the footer), so nobody edits it to add a page.
+
+```tsx
+// apps/web/src/features/social/routes.tsx
+export const socialRoutes: RouteObject[] = [{ path: 'privacy', element: <PrivacyPage /> }];
+```
+
+Paths already taken: `/` (a temporary home page, until Benjamin's welcome page replaces it), `/privacy` and `/terms` (linked from the footer of every page: Amandine's legal pages use them). Any unknown path shows the not-found page.
+
+**API calls.** Use `api` from `apps/web/src/app/api/client.ts`, never `fetch` directly. Give it the shared schema of the response: the data is checked before the page uses it.
+
+```tsx
+export function roomLoader({ params, request }: LoaderFunctionArgs) {
+  return api.get(`/rooms/${params.id}`, RoomSchema, { signal: request.signal });
+}
+```
+
+- `api.get(path, schema)`, `api.post(path, body, schema?)`, and the same for `patch`, `put` and `delete`. The path has no `/api` prefix. A `FormData` body is sent as is, for uploads.
+- Load a page's data in its route's `loader`. If the call fails, the error page shows the translated message inside the layout. Passing `request.signal` cancels the call when the member leaves the page.
+- Every failure throws an `ApiRequestError`, with the fields of the [error format](#errors): `statusCode`, `code`, `message`, `details`. Show `t(errorMessageKey(error))`, with `'errors'` listed in `useTranslation`. For `validation_failed`, show each `details` message next to its field.
+- The web app adds one code of its own: `network`, when the browser never reached the API (`statusCode` 0). An error body that is not an `ApiError`, such as a proxy error page, becomes `internal`.
+
 ---
 
 ## WebSocket events (Socket.IO)
@@ -229,6 +253,7 @@ The other variables in `.env.example` (`HTTPS_PORT`, `HTTP_PORT`) are for Docker
 | Services, ports, volumes                                               | `docker-compose.yml`                                                                                                                                         | Merve                                                | Everyone (Samira adds the `uploads` volume) |
 | Environment variables                                                  | `.env.example` and `EnvSchema` ([Environment variables](#environment-variables))                                                                             | Each group for its own                               | Everyone                                    |
 | Database schema _(Day 4)_                                              | Prisma schema; each group changes only its own tables, through migrations                                                                                    | Merve reviews                                        | Everyone                                    |
+| Page URLs                                                              | Each group's `apps/web/src/features/<area>/routes.tsx`; the footer links to `/privacy` and `/terms` ([The web app](#the-web-app-pages-and-api-calls))        | Each group for its own pages                         | Everyone                                    |
 | Translations                                                           | `apps/web/src/i18n/locales/<language>/<namespace>.json`, one namespace per group ([i18n.md](i18n.md))                                                        | Each group for its own; `common` and `errors`: Merve | Everyone                                    | —   |
 | The logged-in user on a request                                        | Auth guard                                                                                                                                                   | Benjamin                                             | Amandine, Samira                            |
 | Internal events between modules                                        | `AppEvents` in `apps/api/src/common/events/app-events.ts`                                                                                                    | Merve                                                | Everyone                                    |
