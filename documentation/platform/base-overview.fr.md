@@ -40,7 +40,7 @@ Les types et schémas Zod dont les deux côtés ont besoin vont dans `packages/s
 
 - Utilise `pnpm`, jamais `npm install`.
 - Ne pousse jamais sur `main` : crée une branche, puis ouvre une PR (pull request), comme au §1 de CONTRIBUTING.
-- Pas de texte d'interface en dur (l'i18n arrive au jour 5) et pas de secrets dans git.
+- Pas de texte d'interface en dur (chaque texte passe par l'i18n : [i18n.fr.md](i18n.fr.md)) et pas de secrets dans git.
 
 ---
 
@@ -70,7 +70,7 @@ Les dossiers vides contiennent un fichier `.gitkeep` : git ne suit pas les dossi
 
 **`pnpm-workspace.yaml`** : indique à pnpm que ce dépôt contient plusieurs packages (`apps/*`, `packages/*`) et les relie entre eux, pour que l'API puisse faire `import … from '@ft/shared'` comme s'il s'agissait d'une bibliothèque npm. Il liste aussi les dépendances qui ont le droit de lancer des scripts d'installation (pnpm 10 les bloque par défaut, par sécurité ; esbuild en a besoin d'un).
 
-**`package.json` racine** : les commandes communes de l'équipe : `pnpm build`, `dev`, `lint`, `typecheck`, `test`, `format`. `build` compile `@ft/shared` en premier parce que les deux autres en dépendent. `packageManager` fixe la version exacte de pnpm et `engines` exige Node 22.12+.
+**`package.json` racine** : les commandes communes de l'équipe : `pnpm build`, `dev`, `lint`, `typecheck`, `test`, `format`. `build` compile `@ft/shared` en premier parce que les deux autres en dépendent. `packageManager` fixe la version exacte de pnpm et `engines` exige Node 22.22+ (React Router 8 en a besoin).
 
 **`pnpm-lock.yaml`** : généré, jamais modifié à la main. Il enregistre la version exacte de chaque dépendance pour que tout le monde et la CI installent la même chose.
 
@@ -171,12 +171,17 @@ Ce modèle arrive avec un exemple complet aux jours 3 à 6.
 
 ## 5. `apps/web` : React + Vite
 
-| Fichier           | Rôle                                                                                                                                                                          |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index.html`      | L'unique page ; charge `src/main.tsx`.                                                                                                                                        |
-| `src/main.tsx`    | Monte React dans la div `#root`.                                                                                                                                              |
-| `src/app/App.tsx` | Page temporaire (remplacée au jour 5 par le router + le layout). Appelle `/api/health` et vérifie la réponse avec `HealthResponseSchema.parse()` : l'autre moitié du contrat. |
-| `vite.config.ts`  | Plugin React ; en dev local, transmet `/api` à `localhost:3000` pour que le navigateur ne parle qu'à une seule adresse.                                                       |
+| Fichier                             | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`                        | L'unique page ; charge `src/main.tsx`.                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `src/main.tsx`                      | Démarre l'i18n en premier, puis monte le router dans la div `#root`.                                                                                                                                                                                                                                                                                                                                                                     |
+| `src/app/router.tsx`                | Toutes les pages, dans le layout commun. Les groupes ne le modifient pas : il inclut chaque `features/<domaine>/routes.tsx`.                                                                                                                                                                                                                                                                                                             |
+| `src/app/layout/RootLayout.tsx`     | Le cadre de chaque page : `<main>`, puis le pied de page (Politique de confidentialité, CGU, choix de la langue). Pas d'en-tête commun : chaque type de page a son propre haut de page. Son `layout.css` ne contient que la structure (le pied de page reste en bas des pages courtes, ses liens sont sur une ligne) : ni couleurs, ni polices, ni espacements, pour que le design system (Benjamin) puisse le restyler ou le remplacer. |
+| `src/app/pages/`                    | La page d'accueil temporaire (son loader appelle `/api/health`), et les pages de chargement, introuvable et d'erreur.                                                                                                                                                                                                                                                                                                                    |
+| `src/app/api/client.ts`             | `api.get/post/patch/put/delete` : appelle `/api`, vérifie la réponse avec le schéma partagé, lève une `ApiRequestError` à chaque échec ([contracts.fr.md](contracts.fr.md#lapplication-web--pages-et-appels-à-lapi)).                                                                                                                                                                                                                    |
+| `src/features/<domaine>/routes.tsx` | Les pages de chaque groupe.                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `src/i18n/`                         | Les traductions en anglais, français et espagnol ([i18n.fr.md](i18n.fr.md)).                                                                                                                                                                                                                                                                                                                                                             |
+| `vite.config.ts`                    | Plugin React ; en dev local, transmet `/api` et `/socket.io` à `localhost:3000` pour que le navigateur ne parle qu'à une seule adresse ; lance les tests avec Vitest.                                                                                                                                                                                                                                                                    |
 
 **Alors comment le front sait-il que l'API renvoie les bonnes données ?** Le type de retour de l'API est vérifié par rapport au type partagé à la compilation, et l'app web valide la vraie réponse avec le même schéma pendant l'exécution.
 
@@ -215,17 +220,17 @@ Ce modèle arrive avec un exemple complet aux jours 3 à 6.
 
 Une commande (`make`) démarre trois services. Seul le proxy est publié sur l'hôte ; les raisons sont dans la [décision 0004](../decisions/0004-docker-stack.fr.md).
 
-| Fichier                             | Rôle                                                                                                                                                           |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `docker-compose.yml`                | Les services `db` (Postgres 18), `api` et `proxy`, leurs volumes, et l'ordre de démarrage par healthchecks : db → api → proxy.                                 |
-| `apps/api/Dockerfile`               | Deux étapes : builder l'API avec pnpm, puis n'exécuter que `dist/` et les dépendances de production (`pnpm deploy`) avec l'utilisateur non root `node`.        |
-| `infra/proxy/Dockerfile`            | Deux étapes : builder l'app React, puis nginx sert `dist/`.                                                                                                    |
-| `infra/proxy/default.conf.template` | Config nginx : redirection HTTP → HTTPS, `/api` et `/socket.io` vers l'API, `index.html` pour les routes côté client. `${HTTPS_PORT}` est rempli au démarrage. |
-| `infra/proxy/30-generate-cert.sh`   | Crée un certificat auto-signé au premier démarrage, conservé dans le volume `certs`.                                                                           |
-| `infra/proxy/31-ipv6-fallback.sh`   | Retire les lignes `listen` IPv6 sur les noyaux sans IPv6.                                                                                                      |
-| `.env.example`                      | Toutes les variables dont la stack a besoin ; `make` le copie en `.env` au premier lancement.                                                                  |
-| `.dockerignore`                     | Garde `node_modules`, les builds, les docs et les secrets hors des images.                                                                                     |
-| `Makefile`                          | Raccourcis : `make`, `make ps`, `make logs`, `make down`, `make db`, `make clean`, `make re`.                                                                  |
+| Fichier                             | Rôle                                                                                                                                                                                                                                                                                                                                                |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docker-compose.yml`                | Les services `db` (Postgres 18), `api` et `proxy`, leurs volumes, et l'ordre de démarrage par healthchecks : db → api → proxy.                                                                                                                                                                                                                      |
+| `apps/api/Dockerfile`               | Deux étapes : builder l'API avec pnpm, puis n'exécuter que `dist/` et les dépendances de production (`pnpm deploy`) avec l'utilisateur non root `node`.                                                                                                                                                                                             |
+| `infra/proxy/Dockerfile`            | Deux étapes : builder l'app React, puis nginx sert `dist/`.                                                                                                                                                                                                                                                                                         |
+| `infra/proxy/default.conf.template` | Config nginx : redirection HTTP → HTTPS, `/api` et `/socket.io` vers l'API, `index.html` pour les routes côté client, en-têtes de cache (les navigateurs revérifient `index.html` à chaque visite, pour que personne ne garde un ancien build ; les fichiers à empreinte de `/assets/` sont gardés un an). `${HTTPS_PORT}` est rempli au démarrage. |
+| `infra/proxy/30-generate-cert.sh`   | Crée un certificat auto-signé au premier démarrage, conservé dans le volume `certs`.                                                                                                                                                                                                                                                                |
+| `infra/proxy/31-ipv6-fallback.sh`   | Retire les lignes `listen` IPv6 sur les noyaux sans IPv6.                                                                                                                                                                                                                                                                                           |
+| `.env.example`                      | Toutes les variables dont la stack a besoin ; `make` le copie en `.env` au premier lancement.                                                                                                                                                                                                                                                       |
+| `.dockerignore`                     | Garde `node_modules`, les builds, les docs et les secrets hors des images.                                                                                                                                                                                                                                                                          |
+| `Makefile`                          | Raccourcis : `make`, `make ps`, `make logs`, `make down`, `make db`, `make clean`, `make re`.                                                                                                                                                                                                                                                       |
 
 ---
 
@@ -242,7 +247,7 @@ Une commande (`make`) démarre trois services. Seul le proxy est publié sur l'h
 
 ## À venir du groupe A (Merve)
 
-Fait : jour 1 (monorepo, package partagé, CI) et jour 2 (stack Docker avec HTTPS).
+Fait : jour 1 (monorepo, package partagé, CI), jour 2 (stack Docker avec HTTPS), jours 3–4 (base NestJS, base de données) et jour 5 (i18n, router, client de l'API, layout).
 
 | Jour | Livre                                                                                                   | Débloque                                           |
 | ---- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
