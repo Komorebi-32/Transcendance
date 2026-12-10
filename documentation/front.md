@@ -17,6 +17,13 @@ Context: subject p. 9 requires a "frontend that is clear, responsive, and access
 
 Both extras read the same hotspot list as the MVP, so they never block it.
 
+**Decisions (Dec 9)**
+
+- The v1 of the site has 4 pages: welcome with sign-up and log-in, create and edit profile, showcase room, add a content (§5).
+- On the room page, only the site title (top left) and an icon menu (top right) sit on the room image (§4).
+- The design system has a light theme only. We choose it by comparing several prototypes (§6).
+- The treasure chest (custom categories) comes after the modules. The MVP has the 7 fixed categories (§4).
+
 ## 1. Why 2D is easier to explain than 3D
 
 **2D (pixel art)**
@@ -111,12 +118,19 @@ Things to watch:
 - **Mobile:** a wide image becomes small on a phone, so keep the mobile menu fallback.
 - **Finding polygon coordinates:** open the image in an editor, or use a small helper that logs click positions as percentages.
 
-## 4. Responsive menu
+## 4. Room page and menus
 
-Decision: the menu is the main navigation on phones, and the room is a richer layer on top of it on larger screens. Both are generated from the same `objects` (hotspot) list, so they always show the same categories.
+**Room page layout**
+- The page shows the room image, with only two things on top of it: the site title in the top left corner, and an icon menu in the top right corner.
+- The icon menu leads to the pages that have no object in the room: search, notifications, friends and chat, and the member's avatar, which opens their profile, the account settings and log out (§5). Categories are never in it: they stay in the room and in the category menu below.
+- Each icon is a real link with a label, shown on hover and focus, so the menu works with the keyboard and screen readers.
+
+**Category menu**
+
+Decision: the category menu is the main navigation on phones, and the room is a richer layer on top of it on larger screens. Both are generated from the same `objects` (hotspot) list, so they always show the same categories.
 
 **MVP: simple text menu**
-- One text link per category (books, movies, music, meditation, photography, video games, paintings, and the treasure chest for custom categories), generated from the hotspot list.
+- One text link per category (books, movies, music, meditation, photography, video games, paintings), generated from the hotspot list. The treasure chest is not in the MVP (see below).
 - A plain `<nav>` with a list of links: it works with the keyboard and screen readers without extra effort.
 - On large screens it stays reachable next to the room (e.g. a collapsible side menu), so no page can only be reached by clicking the image.
 
@@ -127,7 +141,78 @@ Decision: the menu is the main navigation on phones, and the room is a richer la
 - Respect `prefers-reduced-motion`: the orbits stop and the icons stay in place.
 - If it is not ready in time, the text menu ships as is. Nothing else depends on it.
 
-## 5. Evaluation talking points
+**After the modules: treasure chest**
+- The chest would let members add their own categories (singing, theatre...).
+- It waits until the modules are done. Each category has its own fields, checked by its own schema (see [database_schema.md](database_schema.md)). A custom category would need a form designed by the member, validation without a fixed schema, and its own search filters.
+- The database would not need to change at runtime: the `details` JSONB column can hold free fields. The cost is in the forms, the validation and the search.
+- Simplest version, when it comes: one "other" type that uses only the shared fields, plus a category name chosen by the member.
+- The chest stays in the room artwork, so the image does not change when it comes. It gets its hotspot only once it is built.
+
+## 5. Pages
+
+Pages identified on Dec 9. The v1 is the first version of the site we build: 4 pages. The other pages come from the mandatory part and the chosen modules ([modules_and_workload.md](modules_and_workload.md)): without them, the module cannot be validated.
+
+Every page ends with a footer: links to the Privacy Policy and the Terms of Service, and the language switcher.
+
+### 5.1 Main pages
+
+| Page | What it does | Needed by | v1 |
+|---|---|---|---|
+| Welcome | Presents the site and holds the sign-up and log-in forms | Mandatory part (auth), OAuth 2.0 | Yes |
+| Create and edit profile | One page: empty when the member creates their profile, filled with their current info to edit it. Includes the avatar upload | Standard user management | Yes |
+| Showcase room | The room image, with the site title and the icon menu (§4). Visitors see the same page in read-only mode: the owner's name, no add buttons, and only if the room's visibility allows it (public, friends only or private) | The product (not a module) | Yes, own room only. Visitor mode comes later |
+| Add and edit a content | A form to add a content to one category (art medium): the shared fields, then the fields of its category. Shows the upload progress, a preview, a delete button and the tags suggested by image recognition. The same page, filled in, edits a content | File upload, Image recognition | Yes, add only. Edit comes later |
+| Content list | One page per category: its contents, each with a short description. One page template serves every category. A content held back by moderation is shown to its owner only, as pending or hidden with the reason | The product, Content moderation AI | No |
+| Content detail | A long description of one content. Maybe not in the MVP, but the add form already collects the detailed info, so the page can come later | The product | No |
+| Profile | Any member's info: avatar, name, online status, a button to add or remove them as a friend, and a link to their room. On your own profile, an Edit button leads to the edit page | Standard user management, User interaction | No |
+| Friends and chat | The member's friends with their online status, the friend requests (received and sent), and the chat | User interaction, Real-time | No |
+| Search | Finds rooms, members and contents by category or tag, with filters, sorting and pagination. It is also how members find other rooms | Advanced search | No |
+| Account settings | The private settings, apart from the public profile: password, room visibility, 2FA setup, and the GDPR actions (request, export and delete your data) | 2FA, GDPR | No |
+| Privacy Policy | Real content, not a placeholder. Linked from the footer of every page | Mandatory part: the project is rejected without it | No |
+| Terms of Service | Same rules as the Privacy Policy | Mandatory part: the project is rejected without it | No |
+
+### 5.2 Small screens
+
+These are states or panels rather than full pages, but each one needs a design. None of them is in the v1.
+
+| Screen | What it does | Needed by |
+|---|---|---|
+| 2FA code | Asks for the code from the authenticator app after the password, at login | 2FA |
+| Return from 42 | Shown while the 42 login finishes, with an error message if the member refused access | OAuth 2.0 |
+| GDPR confirmation | Where the link in the confirmation email leads: confirms the export (and gives the download) or the deletion | GDPR |
+| Notifications | A dropdown under the bell icon of the icon menu, updated live | Notifications |
+| Errors | Page not found, room not accessible (private or friends only), and an offline page for the installed app | The product, PWA |
+
+## 6. Design system prototypes
+
+The Custom design system module (Minor, subject p. 12) asks for at least 10 reusable components, a color palette, typography and icons. Before building it, we compare several prototypes.
+
+- Each prototype starts from one picture of `design/inspirations/design_system_inspirations/` (§6.1).
+- Each one shows the 4 v1 pages (§5), built only from its own components, so we judge the style on real pages and not on a list of components.
+- All prototypes share the same page layouts, taken from `design/inspirations/elements_layout/` (§6.1). Only the look changes from one prototype to the next.
+- Light theme only: no dark mode.
+- The room artwork is not ready, so the prototypes use a mockup room image. The pixel-art room replaces it later.
+- Prototypes are stored in the repository, in `design/prototypes/`, one folder per prototype.
+- The team picks one (or mixes several), then builds it as React components in `apps/web`.
+
+### 6.1 Inspiration pictures
+
+The pictures are in `design/inspirations/`, in two folders with different roles. They are references only: their logos, photos and texts never go into the site.
+
+**`design_system_inspirations/`: the look.** Each picture inspires one prototype: its color palette, typography, icons and component style, not its layout. There are 6 pictures, all screenshots of websites from 2003 to 2008: three CSS Zen Garden designs (`CSS_Zen_Garden_2003.png`, `CSS_Zen_Garden_2003_blue.png`, `CSS_Zen_Garden_2003_orange.png`), two versions of cubadust (`cubadust_2004.png`, `cubadust_2007.png`) and Twitter (`twitter_2008.png`).
+
+**`elements_layout/`: where the elements sit.** Each picture shows where the elements go on the screen for one kind of page. It guides the layout of every prototype, never its colors, typography or content style.
+
+| Picture | Used for | Layout shown |
+|---|---|---|
+| `welcome.png` | Welcome | Logo top left, language switcher top right. One card: the presentation and a big sign-up button on the left, the log-in form on the right. Footer links at the bottom. Same picture as `twitter_2008.png` |
+| `forms.png` | Create and edit profile, add a content | A side column with the navigation on the left, the form in a card on the right: one labeled field per line, required fields marked, a character counter, the button at the bottom |
+| `content_list.png` | Content list | A top bar with the sections, the profile and log-in links on the right, and a search field. The categories in a left column, one featured content, then the contents in lists, each with a picture, a title and its creator |
+| `responsive_menu.png` | Category menu, galaxy version (§4) | The items orbit around a central logo, each with its label. Legal links at the bottom |
+
+The room page has no layout picture: its layout is in §4.
+
+## 7. Evaluation talking points
 
 - "The room is a picture, and each clickable object is a rectangle or polygon stored in a list."
 - Accessibility (WCAG 2.1 AA Major module) is satisfied by real buttons / links with labels, not by canvas.

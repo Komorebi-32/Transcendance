@@ -173,7 +173,7 @@ Both usually use the same name (`content.created`), so an event is easy to follo
 - **Emit only through `AppEventsService`, listen only with `@OnAppEvent`.** Both accept only the names listed in `AppEvents`, and check the payload against its type, so a misspelled event or a wrong payload does not compile. NestJS's plain `EventEmitter2` and `@OnEvent` accept any string: a typo would compile, run, and reach no listener, silently.
 - **A listener that fails does not break the sender.** If a handler throws, the error is logged and stops there: Samira's upload still answers normally. So each listener deals with its own errors: the sender never hears about them.
 
-Samira's module never imports Amandine's code, and Amandine's never imports Samira's, so both are written in parallel. Until Amandine's listener exists, the event simply has no listener: nothing breaks. Benjamin's profile changes work the same way.
+Samira's module never imports Amandine's code, and Amandine's never imports Samira's, so both are written in parallel. Until Amandine's listener exists, the event simply has no listener: nothing breaks. Profile changes work the same way.
 
 **To add a live update:**
 
@@ -251,8 +251,9 @@ This file holds the overview, the rules, and the platform contracts (errors, ids
 
 | File                                  | Owner    | Contains                                               |
 | ------------------------------------- | -------- | ------------------------------------------------------ |
-| `documentation/contracts/identity.md` | Benjamin | The auth guard and the logged-in user, profile routes  |
+| `documentation/contracts/identity.md` | Benjamin | The auth guard and the logged-in user                  |
 | `documentation/contracts/realtime.md` | Amandine | Every WebSocket event: its payload and who receives it |
+| `documentation/contracts/social.md`   | Amandine | Profile and friends routes                             |
 | `documentation/contracts/content.md`  | Samira   | Content schemas, upload routes and limits              |
 
 Create your file when you write your first contract, and update it in the same pull request as the code it describes.
