@@ -71,7 +71,22 @@ Toute erreur de l'API, en REST comme en WebSocket, a cette forme :
 | `rate_limited`           | 429    | Trop de requêtes                                                  |
 | `internal`               | 500    | Tout imprévu ; la vraie erreur reste dans les journaux du serveur |
 
-**Dans l'API :** lance les exceptions intégrées de NestJS (`NotFoundException`, `ConflictException`, `ForbiddenException`…). Le filtre d'exceptions global, qui arrive dans la prochaine pull request de la plateforme, transforme chaque exception en cette forme. Ne construis donc jamais une réponse d'erreur à la main.
+**Dans l'API :** lance les exceptions intégrées de NestJS (`NotFoundException`, `ConflictException`, `ForbiddenException`…). Le filtre d'exceptions global (`apps/api/src/common/errors/`) transforme chaque exception en cette forme et choisit le code qui va avec le statut. Quand le code lui-même compte, lance `new ApiException('conflict', 'Email already used')`. Ne construis jamais une réponse d'erreur à la main. Une erreur imprévue devient une 500 `internal` : ses détails vont uniquement dans les journaux du serveur, jamais au client.
+
+**Valider une requête :** mets ton schéma Zod dans `@ft/shared`, puis branche-le sur la route avec `ZodValidationPipe` (`apps/api/src/common/validation/`) :
+
+```ts
+@Post()
+create(@Body(new ZodValidationPipe(CreateContentSchema)) input: CreateContent) { … }
+
+@Get()
+list(@Query(new ZodValidationPipe(PageQuerySchema)) query: PageQuery) { … }
+
+@Get(':id')
+findOne(@Param('id', new ZodValidationPipe(UuidSchema)) id: Uuid) { … }
+```
+
+Ton handler reçoit la valeur analysée : valeurs par défaut appliquées, texte de la requête transformé en nombres. Une saisie invalide devient une erreur 400 `validation_failed`, avec une entrée `details` par champ invalide, que l'application web affiche à côté des champs du formulaire.
 
 **Dans l'application web :** vérifie les réponses en échec avec `ApiErrorSchema`, affiche `t('errors.' + error.code)`, et affiche chaque entrée de `details` à côté de son champ de formulaire.
 
@@ -134,14 +149,19 @@ Par exemple, quand quelqu'un envoie une photo :
    this.events.emit('content.created', { content, roomId, ownerId }); // events: AppEventsService
    ```
 
-2. **Le module d'Amandine écoute** avec `@OnEvent('content.created')`. Il vérifie qui peut voir la chambre, envoie la partie publique de l'événement à ces personnes via Socket.IO, et crée la notification.
+2. **Le module d'Amandine écoute** avec `@OnAppEvent`. Il vérifie qui peut voir la chambre, envoie la partie publique de l'événement à ces personnes via Socket.IO, et crée la notification :
+
+   ```ts
+   @OnAppEvent('content.created')
+   handleContentCreated(event: AppEvents['content.created']) { … }
+   ```
 
 **Deux sortes d'événements, deux tables :**
 
 |              | Événements internes                                                                                                | Événements WebSocket                                                                     |
 | ------------ | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
 | Entre        | Les modules des groupes, à l'intérieur de l'API                                                                    | L'API et les navigateurs                                                                 |
-| Définis dans | `AppEvents` dans `apps/api/src/common/events.ts` (propriétaire : Merve)                                            | `ServerToClientEvents` dans `packages/shared/src/ws-events.ts` (propriétaire : Amandine) |
+| Définis dans | `AppEvents` dans `apps/api/src/common/events/app-events.ts` (propriétaire : Merve)                                 | `ServerToClientEvents` dans `packages/shared/src/ws-events.ts` (propriétaire : Amandine) |
 | Contenu      | Ce dont le serveur a besoin : l'élément, plus les informations d'acheminement comme la chambre et son propriétaire | Uniquement ce que les navigateurs ont le droit de voir                                   |
 | Envoyés par  | Le service de n'importe quel groupe, via `AppEventsService`                                                        | Le module d'Amandine uniquement                                                          |
 
@@ -150,7 +170,8 @@ Les deux portent en général le même nom (`content.created`), pour qu'un évé
 **Règles :**
 
 - **N'émets qu'une fois l'enregistrement réussi.** Un événement envoyé avant que l'écriture en base soit confirmée pourrait montrer quelque chose qui, finalement, n'est pas enregistré.
-- **N'émets que via `AppEventsService`.** Il n'accepte que les noms et les contenus listés dans `AppEvents` : un événement mal orthographié ne compile pas. Le `EventEmitter2` brut de NestJS accepte n'importe quelle chaîne : une faute de frappe compilerait, s'exécuterait, et n'atteindrait aucun écouteur, sans le moindre message.
+- **N'émets que via `AppEventsService`, n'écoute qu'avec `@OnAppEvent`.** Les deux n'acceptent que les noms listés dans `AppEvents` et vérifient le contenu par rapport à son type : un événement mal orthographié ou un mauvais contenu ne compile pas. Le `EventEmitter2` brut de NestJS et `@OnEvent` acceptent n'importe quelle chaîne : une faute de frappe compilerait, s'exécuterait, et n'atteindrait aucun écouteur, sans le moindre message.
+- **Un écouteur qui plante ne casse pas l'émetteur.** Si un écouteur lève une erreur, elle est journalisée et s'arrête là : l'envoi de Samira répond normalement. Chaque écouteur gère donc ses propres erreurs : l'émetteur n'en entend jamais parler.
 
 Le module de Samira n'importe jamais le code d'Amandine, et inversement : les deux s'écrivent en parallèle. Tant que l'écouteur d'Amandine n'existe pas, l'événement n'a simplement pas d'écouteur : rien ne casse. Les changements de profil de Benjamin fonctionnent de la même façon.
 
@@ -160,7 +181,43 @@ Le module de Samira n'importe jamais le code d'Amandine, et inversement : les de
 2. Propose à Amandine l'événement WebSocket et son contenu public ; elle l'ajoute à `ws-events.ts`.
 3. Émets l'événement interne depuis ton service.
 
-Merve ajoute le bus d'événements et `AppEventsService` à l'API avec la base NestJS.
+Le bus d'événements est global : injecte `AppEventsService` dans n'importe quel service, sans importer son module. `OnAppEvent` vient de `common/events/app-events.service.ts`, et le type `AppEvents` de `common/events/app-events.ts`.
+
+---
+
+## Les variables d'environnement
+
+L'API lit son environnement une seule fois, au démarrage, et le vérifie avec un schéma Zod dans `apps/api/src/common/config/app-config.ts`. Si une variable est incorrecte, l'API refuse de démarrer et liste chaque problème :
+
+```text
+Error: Invalid environment variables:
+  - API_PORT: Too big: expected number to be <=65535
+```
+
+Les modules ne lisent jamais `process.env` eux-mêmes. Ils injectent la configuration vérifiée :
+
+```ts
+constructor(@Inject(APP_CONFIG) private readonly config: AppConfig) {}
+```
+
+Les variables que l'API lit aujourd'hui :
+
+| Variable                                            | Valeur par défaut                   | À quoi elle sert                                                             |
+| --------------------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------- |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | aucune, obligatoires                | Avec `pnpm dev`, l'API construit son URL de base de données à partir d'elles |
+| `DB_PORT`                                           | `5432`                              | Avec `pnpm dev`, le port où `make db` publie la base                         |
+| `DATABASE_URL`                                      | construite à partir des précédentes | Définie par `docker-compose.yml` dans Docker ; jamais dans `.env`            |
+| `API_PORT`                                          | `3000`                              | Avec `pnpm dev` uniquement : dans Docker, le proxy attend `3000`             |
+| `NODE_ENV`                                          | `development`                       | Le mode dans lequel l'API tourne                                             |
+
+Les autres variables de `.env.example` (`HTTPS_PORT`, `HTTP_PORT`) servent à Docker Compose, pas à l'API.
+
+**Pour ajouter une variable** (par exemple la taille maximale d'envoi de Samira) :
+
+1. Ajoute-la à `EnvSchema`, avec son type et, si elle en a une, sa valeur par défaut.
+2. Ajoute-la à l'interface `AppConfig` et à l'objet que renvoie `loadConfig`.
+3. Ajoute-la à `.env.example` sous un commentaire qui nomme ton groupe. Si elle a une valeur par défaut, laisse la ligne en commentaire.
+4. Si l'API en a aussi besoin dans Docker, ajoute-la au service `api` de `docker-compose.yml` (demande à Merve).
 
 ---
 
@@ -170,11 +227,11 @@ Merve ajoute le bus d'événements et `AppEventsService` à l'API avec la base N
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------- |
 | Les routes du proxy : `/` web, `/api` REST, `/socket.io` WebSocket                              | `infra/proxy/default.conf.template`                                                                                                                                                    | Merve                          | Tout le monde                                     |
 | Services, ports, volumes                                                                        | `docker-compose.yml`                                                                                                                                                                   | Merve                          | Tout le monde (Samira ajoute le volume `uploads`) |
-| Variables d'environnement                                                                       | `.env.example`, un commentaire par variable qui nomme son propriétaire                                                                                                                 | Chaque groupe pour les siennes | Tout le monde                                     |
+| Variables d'environnement                                                                       | `.env.example` et `EnvSchema` ([Les variables d'environnement](#les-variables-denvironnement))                                                                                         | Chaque groupe pour les siennes | Tout le monde                                     |
 | Schéma de la base _(jour 4)_                                                                    | Schéma Prisma ; chaque groupe ne modifie que ses propres tables, par des migrations                                                                                                    | Relu par Merve                 | Tout le monde                                     |
 | Traductions _(jour 5)_                                                                          | Un fichier par groupe et par langue                                                                                                                                                    | Chaque groupe pour les siennes | —                                                 |
 | L'utilisateur connecté d'une requête                                                            | Le garde d'authentification                                                                                                                                                            | Benjamin                       | Amandine, Samira                                  |
-| Événements internes entre modules                                                               | `AppEvents` dans `apps/api/src/common/events.ts`                                                                                                                                       | Merve                          | Tout le monde                                     |
+| Événements internes entre modules                                                               | `AppEvents` dans `apps/api/src/common/events/app-events.ts`                                                                                                                            | Merve                          | Tout le monde                                     |
 | Une mise à jour en direct et une notification pour chaque création, modification et suppression | Chaque groupe annonce ses changements via `AppEventsService` ; seul le module d'Amandine les envoie via Socket.IO ([Mises à jour en direct](#mises-à-jour-en-direct--qui-envoie-quoi)) | Amandine                       | Tout le monde                                     |
 
 La diapositive 18 de la présentation et la section §6.3 de [modules_and_workload.fr.md](../modules_and_workload.fr.md) listent les mêmes contrats, du point de vue de l'équipe.

@@ -71,7 +71,22 @@ Every error from the API, REST or WebSocket, has this shape:
 | `rate_limited`           | 429    | Too many requests                                           |
 | `internal`               | 500    | Anything unexpected; the real error stays in the server log |
 
-**In the API:** throw NestJS's built-in exceptions (`NotFoundException`, `ConflictException`, `ForbiddenException`…). The global exception filter, part of the next platform pull request, turns every exception into this shape, so never build error responses by hand.
+**In the API:** throw NestJS's built-in exceptions (`NotFoundException`, `ConflictException`, `ForbiddenException`…). The global exception filter (`apps/api/src/common/errors/`) turns every exception into this shape and picks the code that goes with the status. When the code itself matters, throw `new ApiException('conflict', 'Email already used')`. Never build error responses by hand. An unexpected error becomes a 500 `internal`: its details go to the server log only, never to the client.
+
+**Validating a request:** put your Zod schema in `@ft/shared`, then plug it into the route with `ZodValidationPipe` (`apps/api/src/common/validation/`):
+
+```ts
+@Post()
+create(@Body(new ZodValidationPipe(CreateContentSchema)) input: CreateContent) { … }
+
+@Get()
+list(@Query(new ZodValidationPipe(PageQuerySchema)) query: PageQuery) { … }
+
+@Get(':id')
+findOne(@Param('id', new ZodValidationPipe(UuidSchema)) id: Uuid) { … }
+```
+
+Your handler receives the parsed value: defaults applied, query text turned into numbers. Invalid input becomes a 400 `validation_failed` error with one `details` entry per invalid field, which the web app shows next to the form fields.
 
 **In the web app:** check failed responses with `ApiErrorSchema`, show `t('errors.' + error.code)`, and show each `details` entry next to its form field.
 
@@ -134,14 +149,19 @@ For example, when someone uploads a photo:
    this.events.emit('content.created', { content, roomId, ownerId }); // events: AppEventsService
    ```
 
-2. **Amandine's module listens** with `@OnEvent('content.created')`. It checks who may see the room, sends the public part of the event to those people over Socket.IO, and creates the notification.
+2. **Amandine's module listens** with `@OnAppEvent`. It checks who may see the room, sends the public part of the event to those people over Socket.IO, and creates the notification:
+
+   ```ts
+   @OnAppEvent('content.created')
+   handleContentCreated(event: AppEvents['content.created']) { … }
+   ```
 
 **Two kinds of events, two maps:**
 
 |            | Internal events                                                                          | WebSocket events                                                               |
 | ---------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | Between    | The groups' modules, inside the API                                                      | The API and the browsers                                                       |
-| Defined in | `AppEvents` in `apps/api/src/common/events.ts` (owner: Merve)                            | `ServerToClientEvents` in `packages/shared/src/ws-events.ts` (owner: Amandine) |
+| Defined in | `AppEvents` in `apps/api/src/common/events/app-events.ts` (owner: Merve)                 | `ServerToClientEvents` in `packages/shared/src/ws-events.ts` (owner: Amandine) |
 | Payload    | What the server needs: the item, plus routing information such as the room and its owner | Only what the browsers may see                                                 |
 | Sent by    | Any group's service, through `AppEventsService`                                          | Amandine's module only                                                         |
 
@@ -150,7 +170,8 @@ Both usually use the same name (`content.created`), so an event is easy to follo
 **Rules:**
 
 - **Emit only after the save has succeeded.** An event sent before the database write is confirmed could show people something that then fails to save.
-- **Emit only through `AppEventsService`.** It accepts only the names and payloads listed in `AppEvents`, so a misspelled event does not compile. NestJS's plain `EventEmitter2` accepts any string: a typo would compile, run, and reach no listener, silently.
+- **Emit only through `AppEventsService`, listen only with `@OnAppEvent`.** Both accept only the names listed in `AppEvents`, and check the payload against its type, so a misspelled event or a wrong payload does not compile. NestJS's plain `EventEmitter2` and `@OnEvent` accept any string: a typo would compile, run, and reach no listener, silently.
+- **A listener that fails does not break the sender.** If a handler throws, the error is logged and stops there: Samira's upload still answers normally. So each listener deals with its own errors: the sender never hears about them.
 
 Samira's module never imports Amandine's code, and Amandine's never imports Samira's, so both are written in parallel. Until Amandine's listener exists, the event simply has no listener: nothing breaks. Benjamin's profile changes work the same way.
 
@@ -160,7 +181,43 @@ Samira's module never imports Amandine's code, and Amandine's never imports Sami
 2. Propose the WebSocket event and its public payload to Amandine, who adds it to `ws-events.ts`.
 3. Emit the internal event from your service.
 
-Merve adds the event bus and `AppEventsService` to the API with the NestJS base.
+The event bus is global: inject `AppEventsService` in any service without importing its module. `OnAppEvent` comes from `common/events/app-events.service.ts`, and the `AppEvents` type from `common/events/app-events.ts`.
+
+---
+
+## Environment variables
+
+The API reads its environment once, at startup, and checks it with a Zod schema in `apps/api/src/common/config/app-config.ts`. If a variable is wrong, the API refuses to start and lists each problem:
+
+```text
+Error: Invalid environment variables:
+  - API_PORT: Too big: expected number to be <=65535
+```
+
+Modules never read `process.env` themselves. They inject the checked config:
+
+```ts
+constructor(@Inject(APP_CONFIG) private readonly config: AppConfig) {}
+```
+
+The variables the API reads today:
+
+| Variable                                            | Default          | What for                                                         |
+| --------------------------------------------------- | ---------------- | ---------------------------------------------------------------- |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | none, required   | With `pnpm dev`, the API builds its database URL from them       |
+| `DB_PORT`                                           | `5432`           | With `pnpm dev`, the port where `make db` publishes the database |
+| `DATABASE_URL`                                      | built from above | Set by `docker-compose.yml` in Docker; never in `.env`           |
+| `API_PORT`                                          | `3000`           | With `pnpm dev` only: in Docker the proxy expects `3000`         |
+| `NODE_ENV`                                          | `development`    | The mode the API runs in                                         |
+
+The other variables in `.env.example` (`HTTPS_PORT`, `HTTP_PORT`) are for Docker Compose, not the API.
+
+**To add a variable** (for example Samira's upload size limit):
+
+1. Add it to `EnvSchema`, with its type and, if it has one, its default.
+2. Add it to the `AppConfig` interface and to the object `loadConfig` returns.
+3. Add it to `.env.example` under a comment naming your group. If it has a default, leave the line commented out.
+4. If the API needs it in Docker too, add it to the `api` service in `docker-compose.yml` (ask Merve).
 
 ---
 
@@ -170,11 +227,11 @@ Merve adds the event bus and `AppEventsService` to the API with the NestJS base.
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------- | ------------------------------------------- |
 | Routes through the proxy: `/` web, `/api` REST, `/socket.io` WebSocket | `infra/proxy/default.conf.template`                                                                                                                          | Merve                  | Everyone                                    |
 | Services, ports, volumes                                               | `docker-compose.yml`                                                                                                                                         | Merve                  | Everyone (Samira adds the `uploads` volume) |
-| Environment variables                                                  | `.env.example`, one comment per variable naming its owner                                                                                                    | Each group for its own | Everyone                                    |
+| Environment variables                                                  | `.env.example` and `EnvSchema` ([Environment variables](#environment-variables))                                                                             | Each group for its own | Everyone                                    |
 | Database schema _(Day 4)_                                              | Prisma schema; each group changes only its own tables, through migrations                                                                                    | Merve reviews          | Everyone                                    |
 | Translations _(Day 5)_                                                 | One file per group and language                                                                                                                              | Each group for its own | —                                           |
 | The logged-in user on a request                                        | Auth guard                                                                                                                                                   | Benjamin               | Amandine, Samira                            |
-| Internal events between modules                                        | `AppEvents` in `apps/api/src/common/events.ts`                                                                                                               | Merve                  | Everyone                                    |
+| Internal events between modules                                        | `AppEvents` in `apps/api/src/common/events/app-events.ts`                                                                                                    | Merve                  | Everyone                                    |
 | A live update and a notification for each create, update and delete    | Each group announces its changes through `AppEventsService`; only Amandine's module sends them over Socket.IO ([Live updates](#live-updates-who-sends-what)) | Amandine               | Everyone                                    |
 
 Overview slide 18 and [modules_and_workload.md](../modules_and_workload.md) §6.3 list the same contracts from the team's point of view.
