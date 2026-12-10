@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Notifications</title>
+  <defs>
+    <!-- Body: warm gold, lit from the top left -->
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e88a00"/>
+      <stop offset="0.3" stop-color="#ffd23f"/>
+      <stop offset="0.55" stop-color="#ffc21a"/>
+      <stop offset="1" stop-color="#c96a00"/>
+    </linearGradient>
+    <radialGradient id="bodyGlow" cx="0.42" cy="0.35" r="0.6">
+      <stop offset="0" stop-color="#fff6c2" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff6c2" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Lip at the bottom of the bell -->
+    <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe27a"/>
+      <stop offset="0.45" stop-color="#f5a800"/>
+      <stop offset="1" stop-color="#a85400"/>
+    </linearGradient>
+    <linearGradient id="lipSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity="0.25"/>
+      <stop offset="0.3" stop-color="#000" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.3"/>
+    </linearGradient>
+    <!-- Glossy highlight, the Aero shine -->
+    <linearGradient id="gloss" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Clapper: a small aqua glass ball -->
+    <radialGradient id="clapper" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#e6fbff"/>
+      <stop offset="0.35" stop-color="#5fd0f0"/>
+      <stop offset="1" stop-color="#0a6fa8"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9a0"/>
+      <stop offset="1" stop-color="#b86000"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-200%" width="140%" height="500%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <!-- Shadow on the ground -->
+  <ellipse cx="64" cy="119" rx="42" ry="5" fill="#000" opacity="0.22" filter="url(#soft)"/>
+
+  <!-- Hanging ring -->
+  <circle cx="64" cy="14" r="6.5" fill="none" stroke="#8a4a00" stroke-width="6"/>
+  <circle cx="64" cy="14" r="6.5" fill="none" stroke="url(#ring)" stroke-width="4"/>
+
+  <!-- Clapper, under the lip -->
+  <circle cx="64" cy="107" r="10" fill="url(#clapper)" stroke="#075a8a" stroke-width="1.5"/>
+  <ellipse cx="60.5" cy="103" rx="4" ry="2.6" fill="#fff" opacity="0.85"/>
+
+  <!-- Bell body -->
+  <path id="bodyShape" d="M64 19 C43 19 35 36 35 57 L33 77 C32 85 26 90 19 94 L109 94 C102 90 96 85 95 77 L93 57 C93 36 85 19 64 19 Z"
+        fill="url(#body)" stroke="#9a5200" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M64 19 C43 19 35 36 35 57 L33 77 C32 85 26 90 19 94 L109 94 C102 90 96 85 95 77 L93 57 C93 36 85 19 64 19 Z"
+        fill="url(#bodyGlow)"/>
+
+  <!-- Lip -->
+  <rect x="13" y="89" width="102" height="13" rx="6.5" fill="url(#lip)" stroke="#9a5200" stroke-width="2"/>
+  <rect x="13" y="89" width="102" height="13" rx="6.5" fill="url(#lipSide)"/>
+  <rect x="20" y="91" width="88" height="3" rx="1.5" fill="#fff" opacity="0.7"/>
+
+  <!-- Gloss on the left of the body -->
+  <path d="M47 31 C52 24 59 22 65 23 C55 28 49 40 47 58 C46 70 44 79 41 85 C39 72 39 45 47 31 Z"
+        fill="url(#gloss)"/>
+  <!-- Small sparkle on the right shoulder -->
+  <ellipse cx="80" cy="34" rx="3.2" ry="5" transform="rotate(-30 80 34)" fill="#fff" opacity="0.55"/>
+</svg>
