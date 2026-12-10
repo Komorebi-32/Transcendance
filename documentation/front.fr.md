@@ -201,16 +201,21 @@ Les images sont dans `design/inspirations/`, dans deux dossiers aux rôles diff�
 
 **`design_system_inspirations/` : le style.** Chaque image inspire un prototype : sa palette de couleurs, sa typographie, ses icônes et le style de ses composants, pas sa mise en page. Il y a 6 images, toutes des captures de sites web de 2003 à 2008 : trois designs du CSS Zen Garden (`CSS_Zen_Garden_2003.png`, `CSS_Zen_Garden_2003_blue.png`, `CSS_Zen_Garden_2003_orange.png`), deux versions de cubadust (`cubadust_2004.png`, `cubadust_2007.png`) et Twitter (`twitter_2008.png`).
 
-**`elements_layout/` : la place des éléments.** Chaque image montre où vont les éléments à l'écran pour un type de page. Elle guide la mise en page de tous les prototypes, jamais leurs couleurs, leur typographie ou le style de leurs contenus.
+**`elements_layout/` : la place des éléments.** Chaque image montre où vont les éléments à l'écran, pour une page entière ou pour une partie d'une page. Elle guide la mise en page de tous les prototypes, jamais leurs couleurs, leur typographie ou le style de leurs contenus.
+
+- La page Accueil suit `welcome.png` en entier.
+- Toutes les autres pages, sauf la Showcase room, ont l'en-tête et le menu latéral gauche de `left_side_menu_and_header.png`, avec le contenu de la page à droite.
+- Dans ce contenu, les formulaires suivent `forms.png` et la liste des contenus suit `content_list.png`. Ces deux images sont recadrées sur la partie à suivre : elles ne disent rien du reste de la page.
 
 | Image | Sert pour | Mise en page montrée |
 |---|---|---|
 | `welcome.png` | Accueil | Logo en haut à gauche, sélecteur de langue en haut à droite. Une carte : la présentation et un grand bouton d'inscription à gauche, le formulaire de connexion à droite. Liens de pied de page en bas. Même image que `twitter_2008.png` |
-| `forms.png` | Création et modification du profil, ajout d'un contenu | Une colonne latérale avec la navigation à gauche, le formulaire dans une carte à droite : un champ avec son label par ligne, les champs obligatoires signalés, un compteur de caractères, le bouton en bas |
-| `content_list.png` | Liste des contenus | Une barre en haut avec les sections, les liens profil et connexion à droite, et un champ de recherche. Les catégories dans une colonne à gauche, un contenu mis en avant, puis les contenus en listes, chacun avec une image, un titre et son créateur |
+| `left_side_menu_and_header.png` | L'en-tête et le menu latéral gauche de toutes les pages, sauf Accueil et Showcase room | Un en-tête sur toute la largeur : le titre du site à gauche, un court slogan à droite. En dessous, une colonne de menu à gauche : quelques sections, chacune avec un titre et une liste de liens. Le contenu de la page occupe le reste de la largeur |
+| `forms.png` | Les formulaires seulement (création et modification du profil, ajout d'un contenu), pas la page autour | Le formulaire dans une carte avec une barre de titre. Un champ par ligne, avec son label au-dessus. Les champs obligatoires sont signalés et une légende explique le signe ; les champs facultatifs le disent dans leur label. Une grande zone de texte avec un compteur de caractères en dessous. Le bouton en bas à gauche |
+| `content_list.png` | La partie de la page Liste des contenus qui liste les contenus, pas la page autour | Une liste sous une barre de titre. Un contenu par ligne : son image à gauche ; son titre, son créateur et de petits boutons d'action à droite. Une ligne pointillée entre deux contenus |
 | `responsive_menu.png` | Menu des catégories, version galaxie (§4) | Les éléments tournent en orbite autour d'un logo central, chacun avec son label. Liens légaux en bas |
 
-La page de la pièce n'a pas d'image de mise en page : sa mise en page est au §4.
+La page Showcase room n'a pas d'image de mise en page : l'image de la pièce remplit la page, avec le titre du site et un menu latéral dépliable dans le coin en haut à gauche, et le menu d'icônes dans le coin en haut à droite (§4).
 
 ## 7. Arguments pour l'évaluation
 

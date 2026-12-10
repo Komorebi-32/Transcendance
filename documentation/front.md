@@ -201,16 +201,21 @@ The pictures are in `design/inspirations/`, in two folders with different roles.
 
 **`design_system_inspirations/`: the look.** Each picture inspires one prototype: its color palette, typography, icons and component style, not its layout. There are 6 pictures, all screenshots of websites from 2003 to 2008: three CSS Zen Garden designs (`CSS_Zen_Garden_2003.png`, `CSS_Zen_Garden_2003_blue.png`, `CSS_Zen_Garden_2003_orange.png`), two versions of cubadust (`cubadust_2004.png`, `cubadust_2007.png`) and Twitter (`twitter_2008.png`).
 
-**`elements_layout/`: where the elements sit.** Each picture shows where the elements go on the screen for one kind of page. It guides the layout of every prototype, never its colors, typography or content style.
+**`elements_layout/`: where the elements sit.** Each picture shows where the elements go on the screen, for a whole page or for one part of a page. It guides the layout of every prototype, never its colors, typography or content style.
+
+- The Welcome page follows `welcome.png` as a whole.
+- Every other page, except the Showcase room, has the header and the left side menu of `left_side_menu_and_header.png`, with the page content on the right.
+- Inside that content, forms follow `forms.png` and the list of contents follows `content_list.png`. These two pictures are cropped to the part to follow: they say nothing about the rest of the page.
 
 | Picture | Used for | Layout shown |
 |---|---|---|
 | `welcome.png` | Welcome | Logo top left, language switcher top right. One card: the presentation and a big sign-up button on the left, the log-in form on the right. Footer links at the bottom. Same picture as `twitter_2008.png` |
-| `forms.png` | Create and edit profile, add a content | A side column with the navigation on the left, the form in a card on the right: one labeled field per line, required fields marked, a character counter, the button at the bottom |
-| `content_list.png` | Content list | A top bar with the sections, the profile and log-in links on the right, and a search field. The categories in a left column, one featured content, then the contents in lists, each with a picture, a title and its creator |
+| `left_side_menu_and_header.png` | The header and the left side menu of every page, except Welcome and Showcase room | A header across the page: the site title on the left, a short tagline on the right. Below it, a menu column on the left: a few sections, each with a heading and a list of links. The page content fills the rest of the width |
+| `forms.png` | The forms only (create and edit profile, add a content), not the page around them | The form in a card with a title bar. One field per line, with its label above it. Required fields are marked and a legend explains the mark; optional fields say so in their label. A big text area with a character counter under it. The button at the bottom left |
+| `content_list.png` | The part of the Content list page that lists the contents, not the page around it | A list under a title bar. One content per row: its picture on the left; its title, its creator and small action buttons on the right. A dotted line between two contents |
 | `responsive_menu.png` | Category menu, galaxy version (§4) | The items orbit around a central logo, each with its label. Legal links at the bottom |
 
-The room page has no layout picture: its layout is in §4.
+The Showcase room page has no layout picture: the room image fills the page, with the site title and a side menu that unfolds in the top left corner, and the icon menu in the top right corner (§4).
 
 ## 7. Evaluation talking points
 
