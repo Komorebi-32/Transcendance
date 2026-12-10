@@ -2,9 +2,24 @@
   "language": {
     "label": "Language"
   },
-  "apiStatus": {
-    "checking": "Checking the API…",
-    "ok": "API: running (version {{version}})",
-    "unreachable": "API: unreachable"
+  "home": {
+    "apiRunning": "API: running (version {{version}})"
+  },
+  "footer": {
+    "label": "Legal information",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+  "loading": "Loading…",
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist, or it has moved."
+  },
+  "errorPage": {
+    "title": "Something went wrong"
+  },
+  "actions": {
+    "backHome": "Back to the home page",
+    "retry": "Try again"
   }
 }

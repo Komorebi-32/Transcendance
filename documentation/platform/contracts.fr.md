@@ -106,6 +106,30 @@ Ton handler reçoit la valeur analysée : valeurs par défaut appliquées, texte
 
 L'application web calcule le nombre de pages à partir de `total`. Décris la réponse avec `paginatedSchema(TonSchemaDElement)`. Un flux qui change sans arrêt, comme l'historique du chat, peut utiliser son propre curseur à la place.
 
+## L'application web : pages et appels à l'API
+
+**Pages.** Chaque groupe ajoute ses pages dans son propre `apps/web/src/features/<domaine>/routes.tsx`. `apps/web/src/app/router.tsx` inclut les quatre listes dans le layout commun (la page, puis le pied de page) : personne ne le modifie pour ajouter une page.
+
+```tsx
+// apps/web/src/features/social/routes.tsx
+export const socialRoutes: RouteObject[] = [{ path: 'privacy', element: <PrivacyPage /> }];
+```
+
+Chemins déjà pris : `/` (une page d'accueil temporaire, jusqu'à ce que la page d'accueil de Benjamin la remplace), `/privacy` et `/terms` (liés depuis le pied de chaque page : les pages légales d'Amandine les utilisent). Un chemin inconnu affiche la page introuvable.
+
+**Appels à l'API.** Utilise `api` de `apps/web/src/app/api/client.ts`, jamais `fetch` directement. Donne-lui le schéma partagé de la réponse : les données sont vérifiées avant que la page les utilise.
+
+```tsx
+export function roomLoader({ params, request }: LoaderFunctionArgs) {
+  return api.get(`/rooms/${params.id}`, RoomSchema, { signal: request.signal });
+}
+```
+
+- `api.get(chemin, schéma)`, `api.post(chemin, corps, schéma?)`, et de même pour `patch`, `put` et `delete`. Le chemin n'a pas le préfixe `/api`. Un corps `FormData` est envoyé tel quel, pour les uploads.
+- Charge les données d'une page dans le `loader` de sa route. Si l'appel échoue, la page d'erreur affiche le message traduit, dans le layout. Passer `request.signal` annule l'appel quand le membre quitte la page.
+- Chaque échec lève une `ApiRequestError`, avec les champs du [format d'erreur](#les-erreurs) : `statusCode`, `code`, `message`, `details`. Affiche `t(errorMessageKey(error))`, avec `'errors'` dans la liste de `useTranslation`. Pour `validation_failed`, affiche chaque message de `details` à côté de son champ.
+- L'application web ajoute un code à elle : `network`, quand le navigateur n'a jamais atteint l'API (`statusCode` 0). Un corps d'erreur qui n'est pas une `ApiError`, comme une page d'erreur du proxy, devient `internal`.
+
 ---
 
 ## Les événements WebSocket (Socket.IO)
@@ -229,6 +253,7 @@ Les autres variables de `.env.example` (`HTTPS_PORT`, `HTTP_PORT`) servent à Do
 | Services, ports, volumes                                                                        | `docker-compose.yml`                                                                                                                                                                   | Merve                                                     | Tout le monde (Samira ajoute le volume `uploads`) |
 | Variables d'environnement                                                                       | `.env.example` et `EnvSchema` ([Les variables d'environnement](#les-variables-denvironnement))                                                                                         | Chaque groupe pour les siennes                            | Tout le monde                                     |
 | Schéma de la base _(jour 4)_                                                                    | Schéma Prisma ; chaque groupe ne modifie que ses propres tables, par des migrations                                                                                                    | Relu par Merve                                            | Tout le monde                                     |
+| Les adresses des pages                                                                          | Le `apps/web/src/features/<domaine>/routes.tsx` de chaque groupe ; le pied de page mène à `/privacy` et `/terms` ([L'application web](#lapplication-web--pages-et-appels-à-lapi))      | Chaque groupe pour les siennes                            | Tout le monde                                     |
 | Traductions                                                                                     | `apps/web/src/i18n/locales/<langue>/<namespace>.json`, un namespace par groupe ([i18n.fr.md](i18n.fr.md))                                                                              | Chaque groupe pour le sien ; `common` et `errors` : Merve | Tout le monde                                     |     | Chaque groupe pour les siennes | —   |
 | L'utilisateur connecté d'une requête                                                            | Le garde d'authentification                                                                                                                                                            | Benjamin                                                  | Amandine, Samira                                  |
 | Événements internes entre modules                                                               | `AppEvents` dans `apps/api/src/common/events/app-events.ts`                                                                                                                            | Merve                                                     | Tout le monde                                     |

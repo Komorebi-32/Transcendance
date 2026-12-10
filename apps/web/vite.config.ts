@@ -9,6 +9,8 @@ export default defineConfig({
     // Local dev without Docker: forward API calls to the NestJS dev server.
     proxy: {
       '/api': 'http://localhost:3000',
+      // Socket.IO (group C): same API server, upgraded to a WebSocket
+      '/socket.io': { target: 'http://localhost:3000', ws: true },
     },
   },
   test: {

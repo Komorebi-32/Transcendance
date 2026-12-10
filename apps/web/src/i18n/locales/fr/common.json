@@ -2,9 +2,24 @@
   "language": {
     "label": "Langue"
   },
-  "apiStatus": {
-    "checking": "Vérification de l'API…",
-    "ok": "API : en marche (version {{version}})",
-    "unreachable": "API : injoignable"
+  "home": {
+    "apiRunning": "API : en marche (version {{version}})"
+  },
+  "footer": {
+    "label": "Informations légales",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation"
+  },
+  "loading": "Chargement…",
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n'existe pas, ou elle a été déplacée."
+  },
+  "errorPage": {
+    "title": "Un problème est survenu"
+  },
+  "actions": {
+    "backHome": "Retour à l'accueil",
+    "retry": "Réessayer"
   }
 }

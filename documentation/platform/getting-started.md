@@ -63,7 +63,7 @@ Podman runs without root here, so it cannot use ports below 1024. That is why th
 
 ## Local development
 
-**You need:** Node 22.12 or newer and pnpm.
+**You need:** Node 22.22 or newer and pnpm.
 
 ```bash
 pnpm install
