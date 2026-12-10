@@ -193,7 +193,7 @@ The Custom design system module (Minor, subject p. 12) asks for at least 10 reus
 
 - Each prototype starts from one picture of `design/inspirations/design_system_inspirations/` (§6.1).
 - Each one shows the 4 v1 pages (§5), built only from its own components, so we judge the style on real pages and not on a list of components.
-- All prototypes share the same page layouts, taken from `design/inspirations/elements_layout/` (§6.1). Only the look changes from one prototype to the next.
+- All prototypes share the same page layouts, taken from `design/inspirations/elements_layout/`, and the same icon style, taken from `design/inspirations/icons/` (§6.1). Only the colors, typography and component style change from one prototype to the next.
 - Light theme only: no dark mode.
 - The room artwork is not ready, so the prototypes use a mockup room image. The pixel-art room replaces it later.
 - Prototypes are stored in the repository, in `design/prototypes/`, one folder per prototype.
@@ -201,9 +201,9 @@ The Custom design system module (Minor, subject p. 12) asks for at least 10 reus
 
 ### 6.1 Inspiration pictures
 
-The pictures are in `design/inspirations/`, in two folders with different roles. They are references only: their logos, photos and texts never go into the site.
+The pictures are in `design/inspirations/`, in three folders with different roles. The screenshots are references only: their logos, photos and texts never go into the site.
 
-**`design_system_inspirations/`: the look.** Each picture inspires one prototype: its color palette, typography, icons and component style, not its layout. There are 6 pictures, all screenshots of websites from 2003 to 2008: three CSS Zen Garden designs (`CSS_Zen_Garden_2003.png`, `CSS_Zen_Garden_2003_blue.png`, `CSS_Zen_Garden_2003_orange.png`), two versions of cubadust (`cubadust_2004.png`, `cubadust_2007.png`) and Twitter (`twitter_2008.png`).
+**`design_system_inspirations/`: the look.** Each picture inspires one prototype: its color palette, typography and component style, not its layout or its icons. There are 6 pictures, all screenshots of websites from 2003 to 2008: three CSS Zen Garden designs (`CSS_Zen_Garden_2003.png`, `CSS_Zen_Garden_2003_blue.png`, `CSS_Zen_Garden_2003_orange.png`), two versions of cubadust (`cubadust_2004.png`, `cubadust_2007.png`) and Twitter (`twitter_2008.png`).
 
 **`elements_layout/`: where the elements sit.** Each picture shows where the elements go on the screen, for a whole page or for one part of a page. It guides the layout of every prototype, never its colors, typography or content style.
 
@@ -220,6 +220,16 @@ The pictures are in `design/inspirations/`, in two folders with different roles.
 | `responsive_menu.png` | Galaxy menu (§4) | The items orbit around a central logo, each with its label. Legal links at the bottom |
 
 The Showcase room page has no layout picture: the room image fills the page, with the site title and the folded side menu in the top left corner, and the icon menu in the top right corner (§4).
+
+**`icons/`: the icon style.** Every prototype draws its icons in the style of these models, whatever its colors: the glossy style of the late 2000s known as Frutiger Aero, with bright gradients, a white shine and a soft shadow. There is one model for each icon of the icon menu (§4), except the avatar, which is the member's own picture.
+
+| File | Icon | Source |
+|---|---|---|
+| `chat_friends.png` | Friends and chat | "Msn messenger" icon by Double-J Design, on [Icon-Icons.com](https://icon-icons.com/authors/42-double-j-design) |
+| `search.png` | Search | "Xmag search find export" icon by Everaldo, on [Icon-Icons.com](https://icon-icons.com/authors/28-everaldo) |
+| `notifications.svg`, `notifications.png` | Notifications | Drawn for the project in the same style: a gold bell with an aqua clapper. The SVG is the editable source |
+
+The two downloaded icons stay under their authors' license: check it before either file goes into the site.
 
 ## 7. Evaluation talking points
 

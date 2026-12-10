@@ -193,7 +193,7 @@ Le module Custom design system (mineur, sujet p. 12) demande au moins 10 composa
 
 - Chaque prototype part d'une image de `design/inspirations/design_system_inspirations/` (§6.1).
 - Chacun montre les 4 pages de la v1 (§5), construites uniquement avec ses propres composants, pour juger le style sur de vraies pages et pas sur une liste de composants.
-- Tous les prototypes partagent les mêmes mises en page, tirées de `design/inspirations/elements_layout/` (§6.1). Seul le style change d'un prototype à l'autre.
+- Tous les prototypes partagent les mêmes mises en page, tirées de `design/inspirations/elements_layout/`, et le même style d'icônes, tiré de `design/inspirations/icons/` (§6.1). Seuls les couleurs, la typographie et le style des composants changent d'un prototype à l'autre.
 - Thème clair uniquement : pas de mode sombre.
 - Le dessin de la pièce n'est pas prêt, donc les prototypes utilisent une image de pièce provisoire. La pièce en pixel art la remplace plus tard.
 - Les prototypes sont rangés dans le dépôt, dans `design/prototypes/`, un dossier par prototype.
@@ -201,9 +201,9 @@ Le module Custom design system (mineur, sujet p. 12) demande au moins 10 composa
 
 ### 6.1 Images d'inspiration
 
-Les images sont dans `design/inspirations/`, dans deux dossiers aux rôles différents. Ce ne sont que des références : leurs logos, photos et textes n'entrent jamais dans le site.
+Les images sont dans `design/inspirations/`, dans trois dossiers aux rôles différents. Les captures ne sont que des références : leurs logos, photos et textes n'entrent jamais dans le site.
 
-**`design_system_inspirations/` : le style.** Chaque image inspire un prototype : sa palette de couleurs, sa typographie, ses icônes et le style de ses composants, pas sa mise en page. Il y a 6 images, toutes des captures de sites web de 2003 à 2008 : trois designs du CSS Zen Garden (`CSS_Zen_Garden_2003.png`, `CSS_Zen_Garden_2003_blue.png`, `CSS_Zen_Garden_2003_orange.png`), deux versions de cubadust (`cubadust_2004.png`, `cubadust_2007.png`) et Twitter (`twitter_2008.png`).
+**`design_system_inspirations/` : le style.** Chaque image inspire un prototype : sa palette de couleurs, sa typographie et le style de ses composants, pas sa mise en page ni ses icônes. Il y a 6 images, toutes des captures de sites web de 2003 à 2008 : trois designs du CSS Zen Garden (`CSS_Zen_Garden_2003.png`, `CSS_Zen_Garden_2003_blue.png`, `CSS_Zen_Garden_2003_orange.png`), deux versions de cubadust (`cubadust_2004.png`, `cubadust_2007.png`) et Twitter (`twitter_2008.png`).
 
 **`elements_layout/` : la place des éléments.** Chaque image montre où vont les éléments à l'écran, pour une page entière ou pour une partie d'une page. Elle guide la mise en page de tous les prototypes, jamais leurs couleurs, leur typographie ou le style de leurs contenus.
 
@@ -220,6 +220,16 @@ Les images sont dans `design/inspirations/`, dans deux dossiers aux rôles diff�
 | `responsive_menu.png` | Menu galaxie (§4) | Les éléments tournent en orbite autour d'un logo central, chacun avec son label. Liens légaux en bas |
 
 La page Showcase room n'a pas d'image de mise en page : l'image de la pièce remplit la page, avec le titre du site et le menu latéral replié dans le coin en haut à gauche, et le menu d'icônes dans le coin en haut à droite (§4).
+
+**`icons/` : le style des icônes.** Chaque prototype dessine ses icônes dans le style de ces modèles, quelles que soient ses couleurs : le style brillant de la fin des années 2000 appelé Frutiger Aero, avec des dégradés vifs, un reflet blanc et une ombre douce. Il y a un modèle pour chaque icône du menu d'icônes (§4), sauf l'avatar, qui est la photo du membre.
+
+| Fichier | Icône | Source |
+|---|---|---|
+| `chat_friends.png` | Amis et chat | Icône « Msn messenger » de Double-J Design, sur [Icon-Icons.com](https://icon-icons.com/authors/42-double-j-design) |
+| `search.png` | Recherche | Icône « Xmag search find export » d'Everaldo, sur [Icon-Icons.com](https://icon-icons.com/authors/28-everaldo) |
+| `notifications.svg`, `notifications.png` | Notifications | Dessinée pour le projet dans le même style : une cloche dorée avec un battant bleu aqua. Le SVG est la source modifiable |
+
+Les deux icônes téléchargées restent sous la licence de leurs auteurs : la vérifier avant que l'un de ces fichiers entre dans le site.
 
 ## 7. Arguments pour l'évaluation
 
