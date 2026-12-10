@@ -7,5 +7,6 @@
   "payload_too_large": "Ce fichier est trop volumineux.",
   "unsupported_media_type": "Ce type de fichier n'est pas pris en charge.",
   "rate_limited": "Trop de tentatives. Patientez un instant, puis réessayez.",
-  "internal": "Un problème est survenu de notre côté. Réessayez plus tard."
+  "internal": "Un problème est survenu de notre côté. Réessayez plus tard.",
+  "network": "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez."
 }

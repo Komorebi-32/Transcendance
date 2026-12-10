@@ -7,5 +7,6 @@
   "payload_too_large": "Este archivo es demasiado grande.",
   "unsupported_media_type": "Este tipo de archivo no es compatible.",
   "rate_limited": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
-  "internal": "Algo ha fallado por nuestra parte. Inténtalo más tarde."
+  "internal": "Algo ha fallado por nuestra parte. Inténtalo más tarde.",
+  "network": "No podemos conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo."
 }
