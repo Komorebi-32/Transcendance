@@ -150,7 +150,7 @@ Environ **20,75 j-p (≈ 125 h) par personne**, avec des groupes entre 20,5 et 2
 
 - Chaque groupe possède ses tables et écrit ses propres migrations. Plateforme les relit pour la cohérence.
 - Chaque module a un responsable nommé qui en fait la démo à l'évaluation, et une deuxième personne d'un autre groupe qui l'a relu et peut l'expliquer, car chaque membre doit pouvoir expliquer tout le projet (sujet p. 6).
-- Correspondance des rôles suggérée, à décider en équipe : Technical Lead = Plateforme, Project Manager et Product Owner partagés entre les autres groupes.
+- Rôles : Benjamin est Project Manager et Product Owner (décidé le 10 déc.). Reste à décider en équipe : le Technical Lead, suggéré = Plateforme.
 
 ### 6.5 Ce que cette répartition ne supprime pas
 

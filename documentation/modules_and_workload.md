@@ -150,7 +150,7 @@ About **20.75 p-days (≈ 125 h) per person**, with groups between 20.5 and 21. 
 
 - Each group owns its tables and writes its own migrations. Platform reviews them for consistency.
 - Each module has one named owner who demos it at evaluation, and a second person from another group who has reviewed it and can explain it, because every member must be able to explain the whole project (subject p. 6).
-- Suggested role mapping, to be decided by the team: Technical Lead = Platform, Project Manager and Product Owner shared between the other groups.
+- Roles: Benjamin is Project Manager and Product Owner (decided Dec 10). Still to decide by the team: the Technical Lead, suggested = Platform.
 
 ### 6.5 What this split does not remove
 
