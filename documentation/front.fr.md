@@ -24,6 +24,10 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 - Le design system n'a qu'un thème clair. On le choisit en comparant plusieurs prototypes (§6).
 - Le coffre au trésor (catégories personnalisées) vient après les modules. Le MVP a les 7 catégories fixes (§4).
 
+**Décisions (10 déc.)**
+
+- Un seul menu latéral mène à toutes les pages du site, sur toutes les pages sauf l'accueil. Sur la page de la pièce, il est replié dans le coin en haut à gauche, à côté du titre du site. Il remplace le menu texte du 24 nov. (§4).
+
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
 **2D (pixel art)**
@@ -80,7 +84,7 @@ function Room() {
 - Positions en pourcentages + `aspect-ratio` CSS sur le conteneur : les hotspots suivent la taille de l'écran.
 - Effets de survol, d'infobulle et de halo en CSS pur. Le pixel art demande `image-rendering: pixelated`.
 - De vrais boutons DOM : l'accessibilité au clavier et aux lecteurs d'écran marche d'office.
-- React Router pour la navigation. Le même tableau `objects` peut alimenter le menu mobile.
+- React Router pour la navigation. Le même tableau `objects` alimente les catégories du menu latéral (§4).
 
 ### Option 2 : sprites en calques + animation CSS
 
@@ -115,31 +119,31 @@ Points d'attention :
 - **Surbrillance au survol :** il faut soit un PNG découpé par objet, aligné avec le fond, soit un contour / halo CSS sur le polygone.
 - **Cohérence du dessin :** un seul angle de caméra pour toute la pièce (les images générées par IA mélangent souvent les angles).
 - **Mise à l'échelle du pixel art :** évite les facteurs non entiers (flou / déformation), ou exporte en plus haute résolution.
-- **Mobile :** une image large devient petite sur un téléphone, donc garde le menu mobile en solution de repli.
+- **Mobile :** une image large devient petite sur un téléphone, donc le menu latéral y est la navigation principale (§4).
 - **Trouver les coordonnées des polygones :** ouvre l'image dans un éditeur, ou utilise un petit outil qui affiche les positions des clics en pourcentages.
 
 ## 4. Page de la pièce et menus
 
 **Mise en page de la pièce**
-- La page montre l'image de la pièce, avec seulement deux éléments par-dessus : le titre du site en haut à gauche, et un menu d'icônes en haut à droite.
-- Le menu d'icônes mène aux pages qui n'ont pas d'objet dans la pièce : la recherche, les notifications, amis et chat, et l'avatar du membre, qui ouvre son profil, les paramètres du compte et la déconnexion (§5). Les catégories n'y sont jamais : elles restent dans la pièce et dans le menu des catégories ci-dessous.
+- L'image de la pièce remplit la page. Seuls trois éléments sont posés dessus : le titre du site et le menu latéral, replié, en haut à gauche, et le menu d'icônes en haut à droite.
+- Le menu d'icônes mène aux pages qui n'ont pas d'objet dans la pièce : la recherche, les notifications, amis et chat, et l'avatar du membre, qui ouvre son profil, les paramètres du compte et la déconnexion (§5). Les catégories n'y sont jamais : ce sont des objets de la pièce, et des liens du menu latéral.
 - Chaque icône est un vrai lien avec un label, affiché au survol et au focus, pour que le menu marche au clavier et avec les lecteurs d'écran.
 
-**Menu des catégories**
+**Menu latéral**
 
-Décision : le menu des catégories est la navigation principale sur téléphone, et la pièce est une couche plus riche par-dessus sur les grands écrans. Les deux sont générés à partir de la même liste `objects` (hotspots), donc ils affichent toujours les mêmes catégories.
+Décision (10 déc.) : un seul menu latéral mène à toutes les pages du site. C'est le même composant sur toutes les pages sauf l'accueil : déplié à gauche, sous l'en-tête, sur la plupart des pages (mise en page au §6.1), et replié dans le coin en haut à gauche de la page de la pièce, pour que la pièce garde tout l'écran tant que le membre ne l'ouvre pas.
 
-**MVP : menu texte simple**
-- Un lien texte par catégorie (livres, films, musique, méditation, photographie, jeux vidéo, peintures), généré à partir de la liste des hotspots. Le coffre au trésor n'est pas dans le MVP (voir plus bas).
-- Un simple `<nav>` avec une liste de liens : il marche au clavier et avec les lecteurs d'écran sans effort supplémentaire.
-- Sur grand écran, il reste accessible à côté de la pièce (par ex. un menu latéral repliable), pour qu'aucune page ne soit accessible uniquement en cliquant sur l'image.
+- Il contient les 7 catégories (livres, films, musique, méditation, photographie, jeux vidéo, peintures), puis les autres pages du §5 (recherche, amis et chat, profil, paramètres du compte...). Les catégories sont générées à partir de la liste des hotspots, donc la pièce et le menu affichent toujours les mêmes. Le coffre au trésor n'est pas dans le MVP (voir plus bas).
+- Un simple `<nav>` avec des listes de liens : il marche au clavier et avec les lecteurs d'écran sans effort supplémentaire.
+- C'est la navigation principale sur téléphone, où l'image de la pièce devient petite. Sur les grands écrans, la pièce est une façon plus riche d'atteindre les catégories, et le menu latéral garantit qu'aucune page n'est accessible uniquement en cliquant sur l'image.
+- Sur la page de la pièce, il répète certains liens du menu d'icônes (recherche, amis et chat). Ce n'est pas un problème : les icônes sont des raccourcis.
 
 **S'il reste du temps : menu galaxie**
 - L'avatar du membre est au centre, et les icônes des catégories tournent autour comme des planètes, sur un ou deux anneaux.
 - Construit avec des animations CSS (ou SVG) : chaque planète est un élément positionné qui tourne autour du centre. Pas besoin de moteur de jeu.
 - Chaque icône reste un vrai lien avec un label (affiché au survol et au focus, toujours affiché sur les écrans tactiles), donc elle reste accessible.
 - Respecter `prefers-reduced-motion` : les orbites s'arrêtent et les icônes restent en place.
-- S'il n'est pas prêt à temps, le menu texte part tel quel. Rien d'autre n'en dépend.
+- S'il n'est pas prêt à temps, le menu latéral liste déjà les catégories. Rien d'autre n'en dépend.
 
 **Après les modules : le coffre au trésor**
 - Le coffre permettrait aux membres d'ajouter leurs propres catégories (chant, théâtre...).
@@ -213,9 +217,9 @@ Les images sont dans `design/inspirations/`, dans deux dossiers aux rôles diff�
 | `left_side_menu_and_header.png` | L'en-tête et le menu latéral gauche de toutes les pages, sauf Accueil et Showcase room | Un en-tête sur toute la largeur : le titre du site à gauche, un court slogan à droite. En dessous, une colonne de menu à gauche : quelques sections, chacune avec un titre et une liste de liens. Le contenu de la page occupe le reste de la largeur |
 | `forms.png` | Les formulaires seulement (création et modification du profil, ajout d'un contenu), pas la page autour | Le formulaire dans une carte avec une barre de titre. Un champ par ligne, avec son label au-dessus. Les champs obligatoires sont signalés et une légende explique le signe ; les champs facultatifs le disent dans leur label. Une grande zone de texte avec un compteur de caractères en dessous. Le bouton en bas à gauche |
 | `content_list.png` | La partie de la page Liste des contenus qui liste les contenus, pas la page autour | Une liste sous une barre de titre. Un contenu par ligne : son image à gauche ; son titre, son créateur et de petits boutons d'action à droite. Une ligne pointillée entre deux contenus |
-| `responsive_menu.png` | Menu des catégories, version galaxie (§4) | Les éléments tournent en orbite autour d'un logo central, chacun avec son label. Liens légaux en bas |
+| `responsive_menu.png` | Menu galaxie (§4) | Les éléments tournent en orbite autour d'un logo central, chacun avec son label. Liens légaux en bas |
 
-La page Showcase room n'a pas d'image de mise en page : l'image de la pièce remplit la page, avec le titre du site et un menu latéral dépliable dans le coin en haut à gauche, et le menu d'icônes dans le coin en haut à droite (§4).
+La page Showcase room n'a pas d'image de mise en page : l'image de la pièce remplit la page, avec le titre du site et le menu latéral replié dans le coin en haut à gauche, et le menu d'icônes dans le coin en haut à droite (§4).
 
 ## 7. Arguments pour l'évaluation
 
