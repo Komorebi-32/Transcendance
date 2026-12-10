@@ -24,6 +24,10 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 - The design system has a light theme only. We choose it by comparing several prototypes (§6).
 - The treasure chest (custom categories) comes after the modules. The MVP has the 7 fixed categories (§4).
 
+**Decisions (Dec 10)**
+
+- One side menu leads to every page of the site, on every page except Welcome. On the room page it is folded in the top left corner, next to the site title. It replaces the text menu of Nov 24 (§4).
+
 ## 1. Why 2D is easier to explain than 3D
 
 **2D (pixel art)**
@@ -80,7 +84,7 @@ function Room() {
 - Positions in percentages + CSS `aspect-ratio` on the container: hotspots scale with the screen.
 - Hover, tooltip and glow effects in plain CSS. Pixel art needs `image-rendering: pixelated`.
 - Real DOM buttons: keyboard and screen-reader accessibility work out of the box.
-- React Router for navigation. The same `objects` array can drive the mobile menu.
+- React Router for navigation. The same `objects` array drives the categories of the side menu (§4).
 
 ### Option 2: Layered sprites + CSS animation
 
@@ -115,31 +119,31 @@ Things to watch:
 - **Hover highlight:** needs either a cut-out PNG per object aligned with the background, or a CSS outline / glow on the polygon.
 - **Art consistency:** one camera angle for the whole room (AI-generated images often mix angles).
 - **Pixel-art scaling:** avoid non-integer scaling (blur / distortion), or export at a higher resolution.
-- **Mobile:** a wide image becomes small on a phone, so keep the mobile menu fallback.
+- **Mobile:** a wide image becomes small on a phone, so the side menu is the main navigation there (§4).
 - **Finding polygon coordinates:** open the image in an editor, or use a small helper that logs click positions as percentages.
 
 ## 4. Room page and menus
 
 **Room page layout**
-- The page shows the room image, with only two things on top of it: the site title in the top left corner, and an icon menu in the top right corner.
-- The icon menu leads to the pages that have no object in the room: search, notifications, friends and chat, and the member's avatar, which opens their profile, the account settings and log out (§5). Categories are never in it: they stay in the room and in the category menu below.
+- The room image fills the page. Only three things sit on top of it: the site title and the side menu, folded, in the top left corner, and the icon menu in the top right corner.
+- The icon menu leads to the pages that have no object in the room: search, notifications, friends and chat, and the member's avatar, which opens their profile, the account settings and log out (§5). Categories are never in it: they are objects in the room, and links in the side menu.
 - Each icon is a real link with a label, shown on hover and focus, so the menu works with the keyboard and screen readers.
 
-**Category menu**
+**Side menu**
 
-Decision: the category menu is the main navigation on phones, and the room is a richer layer on top of it on larger screens. Both are generated from the same `objects` (hotspot) list, so they always show the same categories.
+Decision (Dec 10): one side menu leads to every page of the site. It is the same component on every page except Welcome: unfolded on the left, under the header, on most pages (layout in §6.1), and folded in the top left corner of the room page, so the room keeps the whole screen until the member opens it.
 
-**MVP: simple text menu**
-- One text link per category (books, movies, music, meditation, photography, video games, paintings), generated from the hotspot list. The treasure chest is not in the MVP (see below).
-- A plain `<nav>` with a list of links: it works with the keyboard and screen readers without extra effort.
-- On large screens it stays reachable next to the room (e.g. a collapsible side menu), so no page can only be reached by clicking the image.
+- It holds the 7 categories (books, movies, music, meditation, photography, video games, paintings), then the other pages of §5 (search, friends and chat, profile, account settings...). The categories are generated from the hotspot list, so the room and the menu always show the same ones. The treasure chest is not in the MVP (see below).
+- A plain `<nav>` with lists of links: it works with the keyboard and screen readers without extra effort.
+- It is the main navigation on phones, where the room image becomes small. On larger screens, the room is a richer way to reach the categories, and the side menu makes sure no page can only be reached by clicking the image.
+- On the room page, it repeats some links of the icon menu (search, friends and chat). That is fine: the icons are shortcuts.
 
 **If there is time: galaxy menu**
 - The member's avatar sits in the centre, and the category icons orbit around it like planets, on one or two rings.
 - Built with CSS (or SVG) animations: each planet is a positioned element rotating around the centre. No game engine needed.
 - Each icon stays a real link with a label (shown on hover and focus, always shown on touch screens), so it stays accessible.
 - Respect `prefers-reduced-motion`: the orbits stop and the icons stay in place.
-- If it is not ready in time, the text menu ships as is. Nothing else depends on it.
+- If it is not ready in time, the side menu already lists the categories. Nothing else depends on it.
 
 **After the modules: treasure chest**
 - The chest would let members add their own categories (singing, theatre...).
@@ -208,7 +212,7 @@ The pictures are in `design/inspirations/`, in two folders with different roles.
 | `welcome.png` | Welcome | Logo top left, language switcher top right. One card: the presentation and a big sign-up button on the left, the log-in form on the right. Footer links at the bottom. Same picture as `twitter_2008.png` |
 | `forms.png` | Create and edit profile, add a content | A side column with the navigation on the left, the form in a card on the right: one labeled field per line, required fields marked, a character counter, the button at the bottom |
 | `content_list.png` | Content list | A top bar with the sections, the profile and log-in links on the right, and a search field. The categories in a left column, one featured content, then the contents in lists, each with a picture, a title and its creator |
-| `responsive_menu.png` | Category menu, galaxy version (§4) | The items orbit around a central logo, each with its label. Legal links at the bottom |
+| `responsive_menu.png` | Galaxy menu (§4) | The items orbit around a central logo, each with its label. Legal links at the bottom |
 
 The room page has no layout picture: its layout is in §4.
 
