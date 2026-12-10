@@ -4,7 +4,7 @@
   "description": "Showcase Room — ft_transcendence",
   "packageManager": "pnpm@10.28.0",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.22.0"
   },
   "scripts": {
     "build": "pnpm --filter @ft/shared build && pnpm --filter \"./apps/*\" build",
