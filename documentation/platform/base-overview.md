@@ -27,12 +27,12 @@ Both show "Showcase Room" and "API: ok".
 
 **Where your code goes**
 
-| Group                                       | API (NestJS)                              | Web (React)                                         |
-| ------------------------------------------- | ----------------------------------------- | --------------------------------------------------- |
-| A · Platform and data (Merve)               | `apps/api/src/common/`, `modules/system/` | `apps/web/src/app/`, `src/i18n/`                    |
-| B · Identity, UI kit and room (Benjamin)    | `apps/api/src/modules/identity/`          | `apps/web/src/features/identity/`, `features/room/` |
-| C · Social and docs (Amandine)              | `apps/api/src/modules/social/`            | `apps/web/src/features/social/`                     |
-| D · Content (Samira)                        | `apps/api/src/modules/content/`           | `apps/web/src/features/content/`                    |
+| Group                                    | API (NestJS)                              | Web (React)                                         |
+| ---------------------------------------- | ----------------------------------------- | --------------------------------------------------- |
+| A · Platform and data (Merve)            | `apps/api/src/common/`, `modules/system/` | `apps/web/src/app/`, `src/i18n/`                    |
+| B · Identity, UI kit and room (Benjamin) | `apps/api/src/modules/identity/`          | `apps/web/src/features/identity/`, `features/room/` |
+| C · Social and docs (Amandine)           | `apps/api/src/modules/social/`            | `apps/web/src/features/social/`                     |
+| D · Content (Samira)                     | `apps/api/src/modules/content/`           | `apps/web/src/features/content/`                    |
 
 Types and Zod schemas that both sides need go in `packages/shared/src/` — but that folder is a **contract**: agree on a change with the groups that use it first (the **Contract change** issue form helps), then follow CONTRIBUTING §3.2 for breaking changes.
 

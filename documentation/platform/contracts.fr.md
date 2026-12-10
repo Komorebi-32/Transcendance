@@ -52,12 +52,12 @@ Toute erreur de l'API, en REST comme en WebSocket, a cette forme :
 }
 ```
 
-| Champ        | Signification                                                                                   |
-| ------------ | ----------------------------------------------------------------------------------------------- |
-| `statusCode` | Le statut HTTP                                                                                  |
-| `code`       | L'un des codes ci-dessous. L'application web affiche la traduction `errors.<code>`              |
-| `message`    | En anglais, pour les développeurs et les journaux. **Jamais affiché tel quel aux utilisateurs** |
-| `details`    | Seulement pour les erreurs de validation : une entrée par champ invalide, pour les formulaires  |
+| Champ        | Signification                                                                                                         |
+| ------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `statusCode` | Le statut HTTP                                                                                                        |
+| `code`       | L'un des codes ci-dessous. L'application web affiche `t('errors:<code>')` ([i18n.fr.md](i18n.fr.md#messages-derreur)) |
+| `message`    | En anglais, pour les développeurs et les journaux. **Jamais affiché tel quel aux utilisateurs**                       |
+| `details`    | Seulement pour les erreurs de validation : une entrée par champ invalide, pour les formulaires                        |
 
 | Code                     | Statut | Quand                                                             |
 | ------------------------ | ------ | ----------------------------------------------------------------- |
@@ -90,7 +90,7 @@ Ton handler reçoit la valeur analysée : valeurs par défaut appliquées, texte
 
 **Dans l'application web :** vérifie les réponses en échec avec `ApiErrorSchema`, affiche `t('errors.' + error.code)`, et affiche chaque entrée de `details` à côté de son champ de formulaire.
 
-**Besoin d'un nouveau code ?** Ajoute-le à `ErrorCodeSchema` **et** à `ERROR_STATUS` dans `errors.ts` (la compilation échoue s'il en manque un), ainsi que sa traduction. Ajouter un code ne casse rien chez personne : une petite pull request suffit.
+**Besoin d'un nouveau code ?** Ajoute-le à `ErrorCodeSchema` **et** à `ERROR_STATUS` dans `errors.ts` (la compilation échoue s'il en manque un), ainsi que son message dans `errors.json` dans les 3 langues (`pnpm test` échoue s'il en manque un). Ajouter un code ne casse rien chez personne : une petite pull request suffit.
 
 ---
 
@@ -223,16 +223,16 @@ Les autres variables de `.env.example` (`HTTPS_PORT`, `HTTP_PORT`) servent à Do
 
 ## Les autres contrats
 
-| Contrat                                                                                         | Où                                                                                                                                                                                     | Propriétaire                   | Utilisé par                                       |
-| ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------- |
-| Les routes du proxy : `/` web, `/api` REST, `/socket.io` WebSocket                              | `infra/proxy/default.conf.template`                                                                                                                                                    | Merve                          | Tout le monde                                     |
-| Services, ports, volumes                                                                        | `docker-compose.yml`                                                                                                                                                                   | Merve                          | Tout le monde (Samira ajoute le volume `uploads`) |
-| Variables d'environnement                                                                       | `.env.example` et `EnvSchema` ([Les variables d'environnement](#les-variables-denvironnement))                                                                                         | Chaque groupe pour les siennes | Tout le monde                                     |
-| Schéma de la base _(jour 4)_                                                                    | Schéma Prisma ; chaque groupe ne modifie que ses propres tables, par des migrations                                                                                                    | Relu par Merve                 | Tout le monde                                     |
-| Traductions _(jour 5)_                                                                          | Un fichier par groupe et par langue                                                                                                                                                    | Chaque groupe pour les siennes | —                                                 |
-| L'utilisateur connecté d'une requête                                                            | Le garde d'authentification                                                                                                                                                            | Benjamin                       | Amandine, Samira                                  |
-| Événements internes entre modules                                                               | `AppEvents` dans `apps/api/src/common/events/app-events.ts`                                                                                                                            | Merve                          | Tout le monde                                     |
-| Une mise à jour en direct et une notification pour chaque création, modification et suppression | Chaque groupe annonce ses changements via `AppEventsService` ; seul le module d'Amandine les envoie via Socket.IO ([Mises à jour en direct](#mises-à-jour-en-direct--qui-envoie-quoi)) | Amandine                       | Tout le monde                                     |
+| Contrat                                                                                         | Où                                                                                                                                                                                     | Propriétaire                                              | Utilisé par                                       |
+| ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------- |
+| Les routes du proxy : `/` web, `/api` REST, `/socket.io` WebSocket                              | `infra/proxy/default.conf.template`                                                                                                                                                    | Merve                                                     | Tout le monde                                     |
+| Services, ports, volumes                                                                        | `docker-compose.yml`                                                                                                                                                                   | Merve                                                     | Tout le monde (Samira ajoute le volume `uploads`) |
+| Variables d'environnement                                                                       | `.env.example` et `EnvSchema` ([Les variables d'environnement](#les-variables-denvironnement))                                                                                         | Chaque groupe pour les siennes                            | Tout le monde                                     |
+| Schéma de la base _(jour 4)_                                                                    | Schéma Prisma ; chaque groupe ne modifie que ses propres tables, par des migrations                                                                                                    | Relu par Merve                                            | Tout le monde                                     |
+| Traductions                                                                                     | `apps/web/src/i18n/locales/<langue>/<namespace>.json`, un namespace par groupe ([i18n.fr.md](i18n.fr.md))                                                                              | Chaque groupe pour le sien ; `common` et `errors` : Merve | Tout le monde                                     |     | Chaque groupe pour les siennes | —   |
+| L'utilisateur connecté d'une requête                                                            | Le garde d'authentification                                                                                                                                                            | Benjamin                                                  | Amandine, Samira                                  |
+| Événements internes entre modules                                                               | `AppEvents` dans `apps/api/src/common/events/app-events.ts`                                                                                                                            | Merve                                                     | Tout le monde                                     |
+| Une mise à jour en direct et une notification pour chaque création, modification et suppression | Chaque groupe annonce ses changements via `AppEventsService` ; seul le module d'Amandine les envoie via Socket.IO ([Mises à jour en direct](#mises-à-jour-en-direct--qui-envoie-quoi)) | Amandine                                                  | Tout le monde                                     |
 
 La diapositive 18 de la présentation et la section §6.3 de [modules_and_workload.fr.md](../modules_and_workload.fr.md) listent les mêmes contrats, du point de vue de l'équipe.
 
@@ -249,11 +249,11 @@ La diapositive 18 de la présentation et la section §6.3 de [modules_and_worklo
 
 Ce fichier contient la vue d'ensemble, les règles et les contrats de la plateforme (erreurs, identifiants, pagination, événements internes). Chaque groupe documente les contrats qu'il possède dans son propre fichier, à côté de son travail, et le relie ici :
 
-| Fichier                               | Propriétaire | Contient                                                                    |
-| ------------------------------------- | ------------ | --------------------------------------------------------------------------- |
-| `documentation/contracts/identity.md` | Benjamin     | Le garde d'authentification et l'utilisateur connecté                       |
-| `documentation/contracts/realtime.md` | Amandine     | Chaque événement WebSocket : son contenu et qui le reçoit                   |
-| `documentation/contracts/social.md`   | Amandine     | Les routes du profil et des amis                                            |
-| `documentation/contracts/content.md`  | Samira       | Les schémas des contenus, les routes et les limites d'envoi                 |
+| Fichier                               | Propriétaire | Contient                                                    |
+| ------------------------------------- | ------------ | ----------------------------------------------------------- |
+| `documentation/contracts/identity.md` | Benjamin     | Le garde d'authentification et l'utilisateur connecté       |
+| `documentation/contracts/realtime.md` | Amandine     | Chaque événement WebSocket : son contenu et qui le reçoit   |
+| `documentation/contracts/social.md`   | Amandine     | Les routes du profil et des amis                            |
+| `documentation/contracts/content.md`  | Samira       | Les schémas des contenus, les routes et les limites d'envoi |
 
 Crée ton fichier quand tu écris ton premier contrat, et mets-le à jour dans la même pull request que le code qu'il décrit.
