@@ -173,7 +173,7 @@ Les deux portent en général le même nom (`content.created`), pour qu'un évé
 - **N'émets que via `AppEventsService`, n'écoute qu'avec `@OnAppEvent`.** Les deux n'acceptent que les noms listés dans `AppEvents` et vérifient le contenu par rapport à son type : un événement mal orthographié ou un mauvais contenu ne compile pas. Le `EventEmitter2` brut de NestJS et `@OnEvent` acceptent n'importe quelle chaîne : une faute de frappe compilerait, s'exécuterait, et n'atteindrait aucun écouteur, sans le moindre message.
 - **Un écouteur qui plante ne casse pas l'émetteur.** Si un écouteur lève une erreur, elle est journalisée et s'arrête là : l'envoi de Samira répond normalement. Chaque écouteur gère donc ses propres erreurs : l'émetteur n'en entend jamais parler.
 
-Le module de Samira n'importe jamais le code d'Amandine, et inversement : les deux s'écrivent en parallèle. Tant que l'écouteur d'Amandine n'existe pas, l'événement n'a simplement pas d'écouteur : rien ne casse. Les changements de profil de Benjamin fonctionnent de la même façon.
+Le module de Samira n'importe jamais le code d'Amandine, et inversement : les deux s'écrivent en parallèle. Tant que l'écouteur d'Amandine n'existe pas, l'événement n'a simplement pas d'écouteur : rien ne casse. Les changements de profil fonctionnent de la même façon.
 
 **Pour ajouter une mise à jour en direct :**
 
@@ -251,8 +251,9 @@ Ce fichier contient la vue d'ensemble, les règles et les contrats de la platefo
 
 | Fichier                               | Propriétaire | Contient                                                                    |
 | ------------------------------------- | ------------ | --------------------------------------------------------------------------- |
-| `documentation/contracts/identity.md` | Benjamin     | Le garde d'authentification et l'utilisateur connecté, les routes du profil |
+| `documentation/contracts/identity.md` | Benjamin     | Le garde d'authentification et l'utilisateur connecté                       |
 | `documentation/contracts/realtime.md` | Amandine     | Chaque événement WebSocket : son contenu et qui le reçoit                   |
+| `documentation/contracts/social.md`   | Amandine     | Les routes du profil et des amis                                            |
 | `documentation/contracts/content.md`  | Samira       | Les schémas des contenus, les routes et les limites d'envoi                 |
 
 Crée ton fichier quand tu écris ton premier contrat, et mets-le à jour dans la même pull request que le code qu'il décrit.

@@ -147,6 +147,8 @@ erDiagram
 | `contents`, `content_tags`, `files`   | Samira (D)   | Les éléments partagés des 7 types, leurs tags, les fichiers envoyés |
 | `friendships`, `messages`             | Amandine (C) | Les amis et les demandes, le chat privé                             |
 
+Les colonnes de profil de `users` (`display_name`, `avatar_file_id`) font exception : elles appartiennent à Amandine (C), qui porte la gestion utilisateur standard. Benjamin garde le reste de la table : e-mail, mot de passe et données de connexion.
+
 Chaque groupe ne modifie que ses propres tables (modules_and_workload.fr.md §6.4). Merve relit chaque migration.
 
 **Conventions** (toutes les tables) : identifiants UUID v7, dates `timestamptz`, noms en snake_case en SQL et en camelCase en TypeScript (`owner_id` ↔ `ownerId`, via `@map`).

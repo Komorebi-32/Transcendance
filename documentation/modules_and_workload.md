@@ -110,7 +110,7 @@ Not included: the room artwork, the galaxy menu, the treasure chest, and learnin
 ### 6.1 How the groups are built
 
 Each group owns one product area end to end: its database tables, API endpoints, WebSocket events and frontend pages. Groups talk to each other only through a few agreed contracts (§6.3), so they can work in parallel against stubs. Cut lines chosen to avoid overlap:
-- **Profile vs. friends.** Identity owns the profile data, the avatar and the profile page. Social owns friends, online status and chat.
+- **Accounts vs. profiles.** Identity owns the accounts: sign-up, log-in, OAuth and 2FA. Social owns the profile data, the avatar, the profile page, friends, online status and chat. Standard user management and User interaction both include friends, so one group holds both modules (decided Dec 10).
 - **Content vs. live updates.** Content owns the items users share. Social broadcasts the changes and turns them into notifications.
 
 Buffer modules go to the group whose core work they extend, then move if a group gets too heavy:
@@ -127,12 +127,12 @@ Buffer modules go to the group whose core work they extend, then move if a group
 | Group | Owner | Theme | Core modules (p-days) | Buffer modules (p-days) | Mandatory items (p-days) | Total |
 |---|---|---|---|---|---|---|
 | **A. Platform and data** | Merve | Foundations everyone builds on | Frameworks front + back (8), ORM (1.5) | Multiple languages (2.5), PWA (2.5) | Docker Compose + HTTPS + CI (3.5), database schema and migrations (2), validation of its own forms (0.5) | **20.5** |
-| **B. Identity, UI kit and room** | Benjamin | Accounts, the visual identity and the room | Standard user management (5), OAuth 2.0 (2), Custom design system (5), room page + hotspots + text menu (3.5, not a module) | 2FA (2.5) | Email + password auth (2.5), validation of its own forms (0.5) | **21** |
-| **C. Social and docs** | Amandine | Everything live between users | Real-time features (5), User interaction: chat, friends (7) | Notifications (3.5), Additional browsers (2.5) | README (1.5), Privacy Policy and Terms of Service (1), validation of its own forms (0.5) | **21** |
+| **B. Identity, UI kit and room** | Benjamin | Accounts, the visual identity and the room | OAuth 2.0 (2), Custom design system (5), room page + hotspots + text menu (3.5, not a module) | 2FA (2.5) | Email + password auth (2.5), validation of its own forms (0.5) | **16** |
+| **C. Social and docs** | Amandine | Profiles, and everything live between users | Real-time features (5), User interaction: chat, friends (7), Standard user management: profile, avatar, online status (5) | Notifications (3.5), Additional browsers (2.5) | README (1.5), Privacy Policy and Terms of Service (1), validation of its own forms (0.5) | **26** |
 | **D. Content** | Samira | What users share and how it is browsed | File upload (5), Image recognition (4), Advanced search (3.5) | GDPR (3.5), Content moderation AI (4) | Validation of its own forms (0.5) | **20.5** |
 | | | | | | **Total** | **83** |
 
-About **20.75 p-days (≈ 125 h) per person**, with groups between 20.5 and 21. The 2 p-days of form validation are split evenly (0.5 per group), since each group validates its own forms and endpoints. Group B is the most exposed: the room artwork is not counted. If it overflows, D can take the content pages (lists and detail views) that the room links to. The 3D stretch comes on top, for Matthieu, only once the core is demo-ready.
+About **20.75 p-days (≈ 125 h) per person** on average, but the groups are not equal on purpose: from 16 (B) to 26 (C). Group B gets fewer p-days on paper for two reasons: the front will likely need more code than these estimates say, and Benjamin is also Project Manager and Product Owner (§6.4). The 2 p-days of form validation are split evenly (0.5 per group), since each group validates its own forms and endpoints. Group B is the most exposed: the room artwork is not counted. If it overflows, D can take the content pages (lists and detail views) that the room links to. The 3D stretch comes on top, for Matthieu, only once the core is demo-ready.
 
 ### 6.3 Contracts between groups
 
@@ -156,11 +156,10 @@ About **20.75 p-days (≈ 125 h) per person**, with groups between 20.5 and 21. 
 
 - **Integration.** Parallel work against stubs only works if the contracts above are written down in week 1. Plan a shared integration session for each module, not one at the end.
 - **Everyone must contribute to the mandatory part** (subject p. 4). Every group validates its own forms, but Content holds nothing else. Give it a visible share as well, for example the HTTPS demo. Make sure each member has commits there.
-- **Friends and online status** can be read by an evaluator as part of Standard user management. Identity's demo then depends on Social's work, so agree that both groups show it.
 
 ## 7. Risks and caveats
 
-- **Friends overlap.** User interaction and Standard user management both include friends. An evaluator may question it. The buffer exists partly for this.
+- **Friends overlap.** User interaction and Standard user management both include friends. An evaluator may question it. The buffer exists partly for this. Both modules are now in group C, so the same group shows friends for both.
 - **AI services vs. the stack.** Image recognition and content moderation both need a model. With NestJS, either call a hosted API (simplest, and one provider can do both), run a small Python container next to the backend, or use a Node-based model runtime (heavier to set up and explain). Decide before starting. A hosted API must be mentioned in the Privacy Policy.
 - **NestJS at evaluation.** Decorators and dependency injection hide a lot of behaviour. Everyone must be able to explain their part, so budget review time and avoid generated code nobody can walk through.
 - **Notification scope.** The wording says "all creation, update, and deletion actions". Agree the exact scope with the evaluators' reading in mind before building it.

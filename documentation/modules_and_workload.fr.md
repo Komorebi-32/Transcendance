@@ -110,7 +110,7 @@ Non inclus : le dessin de la pièce, le menu galaxie, le coffre au trésor, et l
 ### 6.1 Comment les groupes sont construits
 
 Chaque groupe possède un domaine du produit de bout en bout : ses tables de base de données, ses endpoints d'API, ses événements WebSocket et ses pages front. Les groupes ne communiquent entre eux que par quelques contrats convenus (§6.3), ce qui leur permet de travailler en parallèle avec des stubs. Les lignes de découpe sont choisies pour éviter les recouvrements :
-- **Profil contre amis.** Identité possède les données du profil, l'avatar et la page de profil. Social possède les amis, le statut en ligne et le chat.
+- **Comptes contre profils.** Identité possède les comptes : inscription, connexion, OAuth et 2FA. Social possède les données du profil, l'avatar, la page de profil, les amis, le statut en ligne et le chat. Gestion utilisateur standard et Interaction utilisateur incluent toutes deux les amis, donc un seul groupe porte les deux modules (décidé le 10 déc.).
 - **Contenu contre mises à jour en direct.** Contenu possède les éléments que les utilisateurs partagent. Social diffuse les changements et les transforme en notifications.
 
 Les modules du buffer vont au groupe dont ils prolongent le travail core, puis changent de groupe si l'un d'eux devient trop chargé :
@@ -127,12 +127,12 @@ Les modules du buffer vont au groupe dont ils prolongent le travail core, puis c
 | Groupe | Responsable | Thème | Modules core (j-p) | Modules du buffer (j-p) | Éléments obligatoires (j-p) | Total |
 |---|---|---|---|---|---|---|
 | **A. Plateforme et données** | Merve | Les fondations sur lesquelles tout le monde construit | Frameworks front + back (8), ORM (1,5) | Plusieurs langues (2,5), PWA (2,5) | Docker Compose + HTTPS + CI (3,5), schéma de base de données et migrations (2), validation de ses propres formulaires (0,5) | **20,5** |
-| **B. Identité, kit UI et pièce** | Benjamin | Les comptes, l'identité visuelle et la pièce | Gestion utilisateur standard (5), OAuth 2.0 (2), Design system personnalisé (5), page de la pièce + hotspots + menu texte (3,5, pas un module) | 2FA (2,5) | Auth email + mot de passe (2,5), validation de ses propres formulaires (0,5) | **21** |
-| **C. Social et docs** | Amandine | Tout ce qui se passe en direct entre utilisateurs | Fonctionnalités temps réel (5), Interaction utilisateur : chat, amis (7) | Notifications (3,5), Navigateurs supplémentaires (2,5) | README (1,5), Politique de confidentialité et Conditions d'utilisation (1), validation de ses propres formulaires (0,5) | **21** |
+| **B. Identité, kit UI et pièce** | Benjamin | Les comptes, l'identité visuelle et la pièce | OAuth 2.0 (2), Design system personnalisé (5), page de la pièce + hotspots + menu texte (3,5, pas un module) | 2FA (2,5) | Auth email + mot de passe (2,5), validation de ses propres formulaires (0,5) | **16** |
+| **C. Social et docs** | Amandine | Les profils, et tout ce qui se passe en direct entre utilisateurs | Fonctionnalités temps réel (5), Interaction utilisateur : chat, amis (7), Gestion utilisateur standard : profil, avatar, statut en ligne (5) | Notifications (3,5), Navigateurs supplémentaires (2,5) | README (1,5), Politique de confidentialité et Conditions d'utilisation (1), validation de ses propres formulaires (0,5) | **26** |
 | **D. Contenu** | Samira | Ce que les utilisateurs partagent et comment on le parcourt | Upload de fichiers (5), Reconnaissance d'images (4), Recherche avancée (3,5) | RGPD (3,5), IA de modération de contenu (4) | Validation de ses propres formulaires (0,5) | **20,5** |
 | | | | | | **Total** | **83** |
 
-Environ **20,75 j-p (≈ 125 h) par personne**, avec des groupes entre 20,5 et 21. Les 2 j-p de validation des formulaires sont répartis équitablement (0,5 par groupe), puisque chaque groupe valide ses propres formulaires et endpoints. Le groupe B est le plus exposé : le dessin de la pièce n'est pas compté. S'il déborde, D peut prendre les pages de contenus (listes et vues détaillées) vers lesquelles la pièce mène. Le stretch 3D vient en plus, pour Matthieu, seulement une fois le core prêt pour la démo.
+Environ **20,75 j-p (≈ 125 h) par personne** en moyenne, mais les groupes ne sont pas égaux, et c'est voulu : de 16 (B) à 26 (C). Le groupe B a moins de j-p sur le papier pour deux raisons : le front demandera sans doute plus de code que ces estimations, et Benjamin est aussi Project Manager et Product Owner (§6.4). Les 2 j-p de validation des formulaires sont répartis équitablement (0,5 par groupe), puisque chaque groupe valide ses propres formulaires et endpoints. Le groupe B est le plus exposé : le dessin de la pièce n'est pas compté. S'il déborde, D peut prendre les pages de contenus (listes et vues détaillées) vers lesquelles la pièce mène. Le stretch 3D vient en plus, pour Matthieu, seulement une fois le core prêt pour la démo.
 
 ### 6.3 Contrats entre groupes
 
@@ -156,11 +156,10 @@ Environ **20,75 j-p (≈ 125 h) par personne**, avec des groupes entre 20,5 et 2
 
 - **L'intégration.** Le travail en parallèle avec des stubs ne marche que si les contrats ci-dessus sont écrits dès la semaine 1. Prévoir une session d'intégration commune pour chaque module, pas une seule à la fin.
 - **Tout le monde doit contribuer à la partie obligatoire** (sujet p. 4). Chaque groupe valide ses propres formulaires, mais Contenu n'a rien d'autre. Lui donner aussi une part visible, par exemple la démo HTTPS. S'assurer que chaque membre y a des commits.
-- **Les amis et le statut en ligne** peuvent être vus par un évaluateur comme faisant partie de la gestion utilisateur standard. La démo d'Identité dépend alors du travail de Social : se mettre d'accord pour que les deux groupes la montrent.
 
 ## 7. Risques et mises en garde
 
-- **Recouvrement sur les amis.** Interaction utilisateur et Gestion utilisateur standard incluent toutes deux les amis. Un évaluateur peut le contester. Le buffer existe en partie pour ça.
+- **Recouvrement sur les amis.** Interaction utilisateur et Gestion utilisateur standard incluent toutes deux les amis. Un évaluateur peut le contester. Le buffer existe en partie pour ça. Les deux modules sont maintenant dans le groupe C, donc le même groupe montre les amis pour les deux.
 - **Les services d'IA face à la stack.** La reconnaissance d'images et la modération de contenu demandent toutes deux un modèle. Avec NestJS, on peut appeler une API hébergée (le plus simple, et un seul fournisseur peut faire les deux), faire tourner un petit conteneur Python à côté du backend, ou utiliser un runtime de modèle en Node (plus lourd à mettre en place et à expliquer). À décider avant de commencer. Une API hébergée doit être mentionnée dans la politique de confidentialité.
 - **NestJS à l'évaluation.** Les décorateurs et l'injection de dépendances cachent beaucoup de comportement. Chacun doit pouvoir expliquer sa partie, donc prévoir du temps de review et éviter le code généré que personne ne sait expliquer.
 - **Périmètre des notifications.** La formulation dit « all creation, update, and deletion actions ». Définir le périmètre exact, en pensant à la lecture des évaluateurs, avant de le construire.
