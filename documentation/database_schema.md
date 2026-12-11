@@ -38,7 +38,7 @@ A hotspot is a frontend config entry: `vinyl player → type "music"`, `bookshel
 | Modules covered | Mandatory part + the 14 core points | + the 7 buffer modules |
 | Tables | 9 | 13 (the 9 of schema A + 4 new) |
 | New tables | - | `account_requests`, `notifications`, `user_totp`, `moderation_actions` |
-| New columns on schema A tables | - | `users.locale`, `sessions.mfa_verified`, `contents.moderation_status` |
+| New columns on schema A tables | - | `users.locale`, `sessions.mfa_verified` |
 
 Which module needs what:
 
@@ -54,7 +54,7 @@ Which module needs what:
 | GDPR compliance | Buffer | **account_requests** |
 | Notification system | Buffer | **notifications** |
 | Two-factor authentication | Buffer | **user_totp**, **sessions.mfa_verified** |
-| Content moderation AI | Buffer | **moderation_actions**, **contents.moderation_status** |
+| Content moderation AI | Buffer | **moderation_actions** |
 | Multiple languages | Buffer | **users.locale** (translations stay in frontend files) |
 | PWA, Additional browsers | Buffer | Nothing: no database change |
 
@@ -103,7 +103,7 @@ Schema B keeps every table of schema A unchanged and adds the following.
 | account_requests | GDPR | id, user_id, kind, token_hash, created_at, expires_at, confirmed_at (nullable) | `kind` is export or deletion. The token is single-use, stored hashed, sent by email and valid for a short time. An export or a deletion runs only after confirmation. A deletion removes the user's rows in every table and their files on disk. What happens to their messages in the other person's history (delete or anonymise) is decided with this module. |
 | notifications | Notification system | id, recipient_id, actor_id (nullable), type, payload (JSONB), created_at, read_at (nullable) | One row per recipient. `type` is an enum (friend request, friend accepted, new message, content created, updated or deleted, moderation warning...). `payload` holds what the notification displays and links to (e.g. the content id and title), so it still makes sense after the item is deleted. Created in the same transaction as the action that causes it, then pushed over the WebSocket. Index on (recipient_id, read_at, created_at) for the unread list. Deleted with the recipient; `actor_id` is set to null if the actor's account is deleted. |
 | user_totp | 2FA | user_id (primary key), secret_encrypted, enabled_at (nullable), last_used_step (nullable), created_at | At most one per user. The TOTP secret is encrypted with a key from `.env`, never stored in plain text and never returned after setup. `enabled_at` is set only once the user has confirmed a first code, so an unfinished setup does not lock them out. `last_used_step` rejects a code that was already used in the same 30-second window. Deleted with the user. Recovery codes (a small `recovery_codes` table with hashed codes) are optional. |
-| moderation_actions | Content moderation AI | id, user_id, target_kind, content_id (nullable), action, reason, score (nullable), created_at | One row per automatic decision: the log behind "auto moderation, auto deletion, auto warning". `target_kind` is content, message or avatar. `content_id` is set only for contents. `action` is hidden, rejected or warned. `reason` is the category returned by the model (e.g. violence, nudity, hate). The text of a rejected message is not stored. When the notification module exists, each warning also creates a notification for the author. |
+| moderation_actions | Content moderation AI | id, user_id, target_kind, content_id (nullable), action, reason, score (nullable), created_at | One row per automatic decision: the log behind "auto moderation, auto deletion, auto warning". `target_kind` is message, profile or content. `content_id` is set only when the text of an existing content is edited. `action` is rejected or warned. `reason` is the category returned by the model (e.g. violence, hate, harassment). A refused text is not stored. When the notification module exists, each warning also creates a notification for the author. |
 
 ### 4.2 New columns on schema A tables
 
@@ -111,9 +111,8 @@ Schema B keeps every table of schema A unchanged and adds the following.
 |---|---|---|
 | users.locale (nullable) | Multiple languages | The member's preferred language (e.g. `fr`, `en`, `es`), used by the UI and by emails such as the GDPR confirmations. Null means "use the browser language". |
 | sessions.mfa_verified | 2FA | False after the password step for a user with 2FA enabled. Until it is true, the session can only call the "verify code" endpoint. Always true for users without 2FA. |
-| contents.moderation_status | Content moderation AI | pending, approved or hidden. A new content is pending until the check (run together with image recognition) approves it, and only its owner sees it meanwhile. Hidden contents stay visible to their owner, with the reason. Index it, since every public list filters on approved. |
 
-Chat messages and avatars get no status column: they are checked before being saved, and refused if flagged (logged in `moderation_actions`).
+No status column is needed: chat messages, profile texts and content texts are checked before being saved, and refused if flagged (logged in `moderation_actions`). Images are not checked (decided Dec 11).
 
 ### 4.3 Diagram
 

@@ -147,7 +147,7 @@ erDiagram
 | `contents`, `content_tags`, `files`   | Samira (D)   | Shared items of the 7 types, their tags, uploads |
 | `friendships`, `messages`             | Amandine (C) | Friends and requests, direct chat                |
 
-The profile columns of `users` (`display_name`, `avatar_file_id`) are the exception: they belong to Amandine (C), who owns Standard user management. Benjamin keeps the rest of the table: email, password and login data.
+The profile columns of `users` (`display_name`, `avatar_file_id`) are the exception: they belong to Amandine (C), who owns Standard user management. Benjamin keeps the rest of the table: email, password and login data. Decided on Dec 11: `users` stays one table with two owners rather than being split. It keeps the ORM simple, with one `User` model, and the two parts are used at different moments: the account first, the profile after it.
 
 Each group changes only its own tables (modules_and_workload.md §6.4). Merve reviews every migration.
 

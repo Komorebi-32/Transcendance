@@ -73,7 +73,7 @@ Our idea: a **showcase room** where each user shares books, films, music, photos
 |---|---|---|---|---|---|---|---|
 | Image recognition and tagging | 1 | High | 3-5 | Med | Stretch | Core | Tags uploaded artworks and photos and feeds search. Hosted API or a small model; may need a Python container if the backend is not Python. |
 | Recommendation system (ML) | 2 | High (idea), costly | 8-12 | High | Open question | No | "Rooms you might like" is a great fit but the hardest AI module. Needs data and a continuous improvement story. |
-| Content moderation AI | 1 | Medium | 3-5 | Med | Open question | Buffer | Public uploads make this legitimate. Can share the call that image recognition makes on each upload. An external moderation API is the cheap route. |
+| Content moderation AI | 1 | Medium | 3-5 | Med | Open question | Buffer | The chat and the public texts make this legitimate. Since Dec 11 it checks texts only (chat, profile, contents), not images. An external moderation API is the cheap route. |
 | Sentiment analysis | 1 | Low-Med | 2-3 | Low-Med | not listed | No | E.g. on chat messages or content descriptions. |
 | Voice / speech integration | 1 | Low-Med | 3-4 | Med | not listed | No | Accessibility angle (text-to-speech of descriptions). |
 | LLM system interface | 2 | Low-Med | 6-8 | High | not listed | No | Streaming, error handling and rate limiting are required. No natural use for it in the product. |

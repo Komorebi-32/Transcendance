@@ -46,7 +46,7 @@ The proposal planned an Advanced 3D room (2 pts). We build the room in 2D, so Ad
 | Additional browsers | Minor | 1 | 2-3 | 2.5 | Full support for 2 more browsers (e.g. Firefox, Safari), limits documented |
 | Notification system | Minor | 1 | 3-4 | 3.5 | A notification for every create, update and delete action, shown live. Scope to agree first |
 | Two-factor authentication (2FA) | Minor | 1 | 2-3 | 2.5 | A second login step with a code from an authenticator app (TOTP) |
-| Content moderation AI | Minor | 1 | 3-5 | 4 | Uploads and texts checked automatically; flagged content hidden, author warned |
+| Content moderation AI | Minor | 1 | 3-5 | 4 | Chat messages, profile texts and content texts checked by AI before being saved; a flagged text is refused and its author warned. No image check |
 | **Total** | | **7** | **18-25** | **21** | |
 
 ### 2.3 Stretch: only if there is time (not counted)
@@ -70,7 +70,7 @@ What it means for us (our reading of the rules):
 - If every module passes, 5 buffer points count as bonus and **2 are spare**.
 - If a module fails, the buffer first fills the 14 points, and the rest still counts as bonus. We can lose up to 2 points (one Major or two Minors) and still reach 14 + 5.
 - The 3D stretch (2 pts) only adds points if fewer than 5 extra points are validated. It is a product choice more than a points choice.
-- Each buffer module needs a README justification in product terms. Ours have one: protecting personal data (GDPR), protecting accounts (2FA), keeping public uploads clean (moderation), following activity (notifications), reaching more members (languages, browsers, mobile app).
+- Each buffer module needs a README justification in product terms. Ours have one: protecting personal data (GDPR), protecting accounts (2FA), keeping the chat and the public texts clean (moderation), following activity (notifications), reaching more members (languages, browsers, mobile app).
 
 ## 4. Mandatory part
 
@@ -120,7 +120,7 @@ Buffer modules go to the group whose core work they extend, then move if a group
 - **Notifications → C.** They are delivered live over the WebSocket hub that Social owns.
 - **Additional browsers → C.** The module requires documenting browser limits, which fits the docs owner.
 - **GDPR → D.** It is about user data and uploads. Every group exports and deletes its own tables (§6.3).
-- **Content moderation AI → D.** It runs on the same upload pipeline as image recognition, and can share the same service call.
+- **Content moderation AI → D.** Since Dec 11 it checks texts only: chat messages, profile texts and the texts of contents, not images. One AI text check serves all three. D owns the content forms, so it can demo the module even if the chat (C) is late.
 
 ### 6.2 The split
 
@@ -148,7 +148,7 @@ About **20.75 p-days (≈ 125 h) per person** on average, but the groups are not
 
 ### 6.4 Ownership of tables and demos
 
-- Each group owns its tables and writes its own migrations. Platform reviews them for consistency.
+- Each group owns its tables and writes its own migrations. Platform reviews them for consistency. One exception, decided Dec 11: the `users` table has two owners, B for the account and login columns and C for the profile columns ([platform/database.md](platform/database.md)).
 - Each module has one named owner who demos it at evaluation, and a second person from another group who has reviewed it and can explain it, because every member must be able to explain the whole project (subject p. 6).
 - Roles: Benjamin is Project Manager and Product Owner (decided Dec 10). Still to decide by the team: the Technical Lead, suggested = Platform.
 
@@ -160,7 +160,7 @@ About **20.75 p-days (≈ 125 h) per person** on average, but the groups are not
 ## 7. Risks and caveats
 
 - **Friends overlap.** User interaction and Standard user management both include friends. An evaluator may question it. The buffer exists partly for this. Both modules are now in group C, so the same group shows friends for both.
-- **AI services vs. the stack.** Image recognition and content moderation both need a model. With NestJS, either call a hosted API (simplest, and one provider can do both), run a small Python container next to the backend, or use a Node-based model runtime (heavier to set up and explain). Decide before starting. A hosted API must be mentioned in the Privacy Policy.
+- **AI services vs. the stack.** Image recognition and content moderation both need a model. With NestJS, either call a hosted API (simplest, and one provider can do both), run a small Python container next to the backend, or use a Node-based model runtime (heavier to set up and explain). Decide before starting. A hosted API must be mentioned in the Privacy Policy. The moderation model must be real AI and handle our 3 languages: a list of forbidden words is not enough. It runs on every chat message, so it must answer fast.
 - **NestJS at evaluation.** Decorators and dependency injection hide a lot of behaviour. Everyone must be able to explain their part, so budget review time and avoid generated code nobody can walk through.
 - **Notification scope.** The wording says "all creation, update, and deletion actions". Agree the exact scope with the evaluators' reading in mind before building it.
 - **Bonus conditions.** Bonus points only count once the 14 points are validated, and each extra module needs a README justification and real product value (§3).

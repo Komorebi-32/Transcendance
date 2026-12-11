@@ -24,6 +24,13 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 - The design system has a light theme only. We choose it by comparing several prototypes (§6).
 - The treasure chest (custom categories) comes after the modules. The MVP has the 7 fixed categories (§4).
 
+**Decisions (Dec 11)**
+
+- The design system is not chosen yet. Its colors must match the room picture: we first look for a cosy living room color palette (§6).
+- On phones, the room page keeps the room picture (§4).
+- The Welcome page stays a copy of the Twitter 2008 welcome page (`welcome.png`, §6.1).
+- The moderation AI checks texts only: chat messages, profile texts and the texts of contents. A flagged text is refused, with the reason (§5.1).
+
 ## 1. Why 2D is easier to explain than 3D
 
 **2D (pixel art)**
@@ -159,13 +166,13 @@ Every page ends with a footer: links to the Privacy Policy and the Terms of Serv
 | Page | What it does | Needed by | v1 |
 |---|---|---|---|
 | Welcome | Presents the site and holds the sign-up and log-in forms | Mandatory part (auth), OAuth 2.0 | Yes |
-| Create and edit profile | One page: empty when the member creates their profile, filled with their current info to edit it. Includes the avatar upload | Standard user management | Yes |
+| Create and edit profile | One page: empty when the member creates their profile, filled with their current info to edit it. Includes the avatar upload. Its texts are checked by the moderation AI: a flagged text is refused, with the reason | Standard user management, Content moderation AI | Yes |
 | Showcase room | The room image, with the site title and the icon menu (§4). Visitors see the same page in read-only mode: the owner's name, no add buttons, and only if the room's visibility allows it (public, friends only or private) | The product (not a module) | Yes, own room only. Visitor mode comes later |
-| Add and edit a content | A form to add a content to one category (art medium): the shared fields, then the fields of its category. Shows the upload progress, a preview, a delete button and the tags suggested by image recognition. The same page, filled in, edits a content | File upload, Image recognition | Yes, add only. Edit comes later |
-| Content list | One page per category: its contents, each with a short description. One page template serves every category. A content held back by moderation is shown to its owner only, as pending or hidden with the reason | The product, Content moderation AI | No |
+| Add and edit a content | A form to add a content to one category (art medium): the shared fields, then the fields of its category. Shows the upload progress, a preview, a delete button and the tags suggested by image recognition. The same page, filled in, edits a content. Its texts are checked by the moderation AI: a flagged text is refused in the form, with the reason | File upload, Image recognition, Content moderation AI | Yes, add only. Edit comes later |
+| Content list | One page per category: its contents, each with a short description. One page template serves every category | The product | No |
 | Content detail | A long description of one content. Maybe not in the MVP, but the add form already collects the detailed info, so the page can come later | The product | No |
 | Profile | Any member's info: avatar, name, online status, a button to add or remove them as a friend, and a link to their room. On your own profile, an Edit button leads to the edit page | Standard user management, User interaction | No |
-| Friends and chat | The member's friends with their online status, the friend requests (received and sent), and the chat | User interaction, Real-time | No |
+| Friends and chat | The member's friends with their online status, the friend requests (received and sent), and the chat. A chat message flagged by the moderation AI is refused and its author warned | User interaction, Real-time, Content moderation AI | No |
 | Search | Finds rooms, members and contents by category or tag, with filters, sorting and pagination. It is also how members find other rooms | Advanced search | No |
 | Account settings | The private settings, apart from the public profile: password, room visibility, 2FA setup, and the GDPR actions (request, export and delete your data) | 2FA, GDPR | No |
 | Privacy Policy | Real content, not a placeholder. Linked from the footer of every page | Mandatory part: the project is rejected without it | No |
