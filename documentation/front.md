@@ -24,6 +24,13 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 - The design system has a light theme only. We choose it by comparing several prototypes (§6).
 - The treasure chest (custom categories) comes after the modules. The MVP has the 7 fixed categories (§4).
 
+**Decisions (Dec 11)**
+
+- The design system is not chosen yet. Its colors must match the room picture: we first look for a cosy living room color palette (§6).
+- On phones, the room page keeps the room picture (§4).
+- The Welcome page stays a copy of the Twitter 2008 welcome page (`welcome.png`, §6.1).
+- The moderation AI checks texts only: chat messages, profile texts and the texts of contents. A flagged text is refused, with the reason (§5.1).
+
 ## 1. Why 2D is easier to explain than 3D
 
 **2D (pixel art)**

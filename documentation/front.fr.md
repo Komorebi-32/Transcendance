@@ -24,6 +24,13 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 - Le design system n'a qu'un thème clair. On le choisit en comparant plusieurs prototypes (§6).
 - Le coffre au trésor (catégories personnalisées) vient après les modules. Le MVP a les 7 catégories fixes (§4).
 
+**Décisions (11 déc.)**
+
+- Le design system n'est pas encore choisi. Ses couleurs doivent aller avec l'image de la pièce : on cherche d'abord une palette de couleurs de salon cosy (§6).
+- Sur téléphone, la page de la pièce garde l'image de la pièce (§4).
+- La page d'accueil reste une copie de celle de Twitter 2008 (`welcome.png`, §6.1).
+- L'IA de modération ne vérifie que des textes : les messages du chat, les textes du profil et ceux des contenus. Un texte signalé est refusé, avec la raison (§5.1).
+
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
 **2D (pixel art)**
