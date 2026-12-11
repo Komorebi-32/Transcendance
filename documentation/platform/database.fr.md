@@ -147,7 +147,7 @@ erDiagram
 | `contents`, `content_tags`, `files`   | Samira (D)   | Les éléments partagés des 7 types, leurs tags, les fichiers envoyés |
 | `friendships`, `messages`             | Amandine (C) | Les amis et les demandes, le chat privé                             |
 
-Les colonnes de profil de `users` (`display_name`, `avatar_file_id`) font exception : elles appartiennent à Amandine (C), qui porte la gestion utilisateur standard. Benjamin garde le reste de la table : e-mail, mot de passe et données de connexion.
+Les colonnes de profil de `users` (`display_name`, `avatar_file_id`) font exception : elles appartiennent à Amandine (C), qui porte la gestion utilisateur standard. Benjamin garde le reste de la table : e-mail, mot de passe et données de connexion. Décidé le 11 déc. : `users` reste une seule table avec deux propriétaires, au lieu d'être découpée. L'ORM reste simple, avec un seul modèle `User`, et les deux parties servent à des moments différents : d'abord le compte, ensuite le profil.
 
 Chaque groupe ne modifie que ses propres tables (modules_and_workload.fr.md §6.4). Merve relit chaque migration.
 

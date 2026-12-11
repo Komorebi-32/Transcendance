@@ -148,7 +148,7 @@ Environ **20,75 j-p (≈ 125 h) par personne** en moyenne, mais les groupes ne s
 
 ### 6.4 Propriété des tables et des démos
 
-- Chaque groupe possède ses tables et écrit ses propres migrations. Plateforme les relit pour la cohérence.
+- Chaque groupe possède ses tables et écrit ses propres migrations. Plateforme les relit pour la cohérence. Une exception, décidée le 11 déc. : la table `users` a deux propriétaires, B pour les colonnes du compte et de la connexion, C pour les colonnes du profil ([platform/database.fr.md](platform/database.fr.md)).
 - Chaque module a un responsable nommé qui en fait la démo à l'évaluation, et une deuxième personne d'un autre groupe qui l'a relu et peut l'expliquer, car chaque membre doit pouvoir expliquer tout le projet (sujet p. 6).
 - Rôles : Benjamin est Project Manager et Product Owner (décidé le 10 déc.). Reste à décider en équipe : le Technical Lead, suggéré = Plateforme.
 

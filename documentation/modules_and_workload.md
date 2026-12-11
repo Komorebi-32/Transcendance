@@ -148,7 +148,7 @@ About **20.75 p-days (≈ 125 h) per person** on average, but the groups are not
 
 ### 6.4 Ownership of tables and demos
 
-- Each group owns its tables and writes its own migrations. Platform reviews them for consistency.
+- Each group owns its tables and writes its own migrations. Platform reviews them for consistency. One exception, decided Dec 11: the `users` table has two owners, B for the account and login columns and C for the profile columns ([platform/database.md](platform/database.md)).
 - Each module has one named owner who demos it at evaluation, and a second person from another group who has reviewed it and can explain it, because every member must be able to explain the whole project (subject p. 6).
 - Roles: Benjamin is Project Manager and Product Owner (decided Dec 10). Still to decide by the team: the Technical Lead, suggested = Platform.
 
