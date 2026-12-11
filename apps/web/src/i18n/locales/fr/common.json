@@ -3,7 +3,8 @@
     "label": "Langue"
   },
   "home": {
-    "apiRunning": "API : en marche (version {{version}})"
+    "apiRunning": "API : en marche (version {{version}})",
+    "notesLink": "Fonctionnalité d'exemple : notes"
   },
   "footer": {
     "label": "Informations légales",
@@ -21,5 +22,38 @@
   "actions": {
     "backHome": "Retour à l'accueil",
     "retry": "Réessayer"
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire.",
+    "tooShort_one": "Saisissez au moins {{count}} caractère.",
+    "tooShort_many": "Saisissez au moins {{count}} de caractères.",
+    "tooShort_other": "Saisissez au moins {{count}} caractères.",
+    "tooLong_one": "Saisissez au plus {{count}} caractère.",
+    "tooLong_many": "Saisissez au plus {{count}} de caractères.",
+    "tooLong_other": "Saisissez au plus {{count}} caractères.",
+    "invalidFormat": "Ce format n'est pas valide.",
+    "invalid": "Cette valeur n'est pas valide."
+  },
+  "notes": {
+    "title": "Notes (exemple)",
+    "intro": "Une fonctionnalité d'exemple pour les développeurs : publiez une courte note, elle apparaît dans la liste.",
+    "form": {
+      "label": "Votre note",
+      "hint_one": "{{count}} caractère maximum.",
+      "hint_many": "{{count}} de caractères maximum.",
+      "hint_other": "{{count}} caractères maximum.",
+      "submit": "Publier",
+      "sending": "Publication…"
+    },
+    "list": {
+      "count_one": "{{count}} note",
+      "count_many": "{{count}} de notes",
+      "count_other": "{{count}} notes",
+      "empty": "Aucune note pour l'instant.",
+      "pages": "Pages",
+      "page": "Page {{page}} sur {{pageCount}}",
+      "previous": "Page précédente",
+      "next": "Page suivante"
+    }
   }
 }

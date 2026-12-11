@@ -3,7 +3,8 @@
     "label": "Language"
   },
   "home": {
-    "apiRunning": "API: running (version {{version}})"
+    "apiRunning": "API: running (version {{version}})",
+    "notesLink": "Example feature: notes"
   },
   "footer": {
     "label": "Legal information",
@@ -21,5 +22,34 @@
   "actions": {
     "backHome": "Back to the home page",
     "retry": "Try again"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "tooShort_one": "Enter at least {{count}} character.",
+    "tooShort_other": "Enter at least {{count}} characters.",
+    "tooLong_one": "Enter at most {{count}} character.",
+    "tooLong_other": "Enter at most {{count}} characters.",
+    "invalidFormat": "This format is not valid.",
+    "invalid": "This value is not valid."
+  },
+  "notes": {
+    "title": "Notes (example)",
+    "intro": "An example feature for developers: post a short note and it appears in the list.",
+    "form": {
+      "label": "Your note",
+      "hint_one": "Up to {{count}} character.",
+      "hint_other": "Up to {{count}} characters.",
+      "submit": "Post",
+      "sending": "Posting…"
+    },
+    "list": {
+      "count_one": "{{count}} note",
+      "count_other": "{{count}} notes",
+      "empty": "No notes yet.",
+      "pages": "Pages",
+      "page": "Page {{page}} of {{pageCount}}",
+      "previous": "Previous page",
+      "next": "Next page"
+    }
   }
 }

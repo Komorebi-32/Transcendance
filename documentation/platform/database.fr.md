@@ -41,6 +41,8 @@ Démarre d'abord la base : make db (ou make dev, qui l'inclut). Il applique auss
 
 ## Les tables (schéma A)
 
+Absente du diagramme : `notes`, la table de la fonctionnalité d'exemple temporaire ([adding-a-feature.fr.md](adding-a-feature.fr.md)), sans lien avec les autres.
+
 Le diagramme est généré à partir de `schema.prisma`. Chaque trait entre deux tables est une clé étrangère : la patte d'oie (`{`) est le côté « plusieurs », `|` veut dire exactement un, `o` veut dire facultatif.
 
 ```mermaid
