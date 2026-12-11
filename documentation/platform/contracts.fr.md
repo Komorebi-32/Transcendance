@@ -25,15 +25,16 @@ import { ApiErrorSchema, PageQuerySchema, type Uuid } from '@ft/shared';
 
 Après avoir modifié un fichier partagé, recompile-le avec `pnpm --filter @ft/shared build`. `pnpm dev` le recompile à chaque enregistrement.
 
-| Fichier                    | Contient                                                                           | Propriétaire                                           | Utilisé par        |
-| -------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------ |
-| `errors.ts`                | Les codes d'erreur, le statut HTTP de chaque code, la forme `ApiError`             | Merve                                                  | Tout le monde      |
-| `common.ts`                | `Uuid`, `IsoDateTime`, `SortOrder`, la requête et le résultat paginés              | Merve                                                  | Tout le monde      |
-| `ws-events.ts`             | Les tables d'événements Socket.IO et le type de réponse `Ack`                      | Amandine (structure posée par Merve)                   | Benjamin, Samira   |
-| `health.ts`                | La réponse de `GET /api/health`                                                    | Merve                                                  | Docker, CI         |
-| `enums.ts` _(jour 4)_      | `ContentType`, `RoomVisibility`, `FriendshipStatus`… reflets de la base de données | Merve le crée, chaque groupe est maître de ses valeurs | Tout le monde      |
-| `content/*.ts` _(à venir)_ | Un schéma Zod par type de contenu (`details`)                                      | Samira                                                 | Benjamin, Amandine |
-| `auth.ts` _(à venir)_      | L'utilisateur connecté d'une requête                                               | Benjamin                                               | Amandine, Samira   |
+| Fichier                            | Contient                                                                                                                                 | Propriétaire                                           | Utilisé par                |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------- |
+| `errors.ts`                        | Les codes d'erreur, le statut HTTP de chaque code, la forme `ApiError`                                                                   | Merve                                                  | Tout le monde              |
+| `common.ts`                        | `Uuid`, `IsoDateTime`, `SortOrder`, la requête et le résultat paginés                                                                    | Merve                                                  | Tout le monde              |
+| `ws-events.ts`                     | Les tables d'événements Socket.IO et le type de réponse `Ack`                                                                            | Amandine (structure posée par Merve)                   | Benjamin, Samira           |
+| `health.ts`                        | La réponse de `GET /api/health`                                                                                                          | Merve                                                  | Docker, CI                 |
+| `notes.ts` _(exemple, temporaire)_ | La fonctionnalité d'exemple d'[adding-a-feature.fr.md](adding-a-feature.fr.md) : `Note`, `CreateNote`, `NotePage`. Retiré avec l'exemple | Merve                                                  | Personne : hors du produit |
+| `enums.ts` _(jour 4)_              | `ContentType`, `RoomVisibility`, `FriendshipStatus`… reflets de la base de données                                                       | Merve le crée, chaque groupe est maître de ses valeurs | Tout le monde              |
+| `content/*.ts` _(à venir)_         | Un schéma Zod par type de contenu (`details`)                                                                                            | Samira                                                 | Benjamin, Amandine         |
+| `auth.ts` _(à venir)_              | L'utilisateur connecté d'une requête                                                                                                     | Benjamin                                               | Amandine, Samira           |
 
 Nommage dans tous les fichiers : un schéma Zod `XxxSchema` et son type `Xxx = z.infer<typeof XxxSchema>`.
 

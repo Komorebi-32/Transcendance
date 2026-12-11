@@ -41,6 +41,8 @@ Start the database first: make db (or make dev, which includes it). It also appl
 
 ## The tables (schema A)
 
+Not shown: `notes`, the table of the temporary example feature ([adding-a-feature.md](adding-a-feature.md)), with no link to the others.
+
 The diagram is generated from `schema.prisma`. Each line between two tables is a foreign key: the crow's foot (`{`) is the "many" side, `|` means exactly one, `o` means optional.
 
 ```mermaid

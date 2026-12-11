@@ -25,15 +25,16 @@ import { ApiErrorSchema, PageQuerySchema, type Uuid } from '@ft/shared';
 
 After changing a shared file, rebuild it with `pnpm --filter @ft/shared build`. `pnpm dev` rebuilds it on every save.
 
-| File                       | Contains                                                                        | Owner                                        | Used by            |
-| -------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------- | ------------------ |
-| `errors.ts`                | Error codes, HTTP status per code, the `ApiError` shape                         | Merve                                        | Everyone           |
-| `common.ts`                | `Uuid`, `IsoDateTime`, `SortOrder`, pagination query and result                 | Merve                                        | Everyone           |
-| `ws-events.ts`             | Socket.IO event maps and the `Ack` reply type                                   | Amandine (pattern by Merve)                  | Benjamin, Samira   |
-| `health.ts`                | `GET /api/health` response                                                      | Merve                                        | Docker, CI         |
-| `enums.ts` _(Day 4)_       | `ContentType`, `RoomVisibility`, `FriendshipStatus`… mirrored from the database | Merve creates it, each group owns its values | Everyone           |
-| `content/*.ts` _(to come)_ | One Zod schema per content type (`details`)                                     | Samira                                       | Benjamin, Amandine |
-| `auth.ts` _(to come)_      | The logged-in user on a request                                                 | Benjamin                                     | Amandine, Samira   |
+| File                              | Contains                                                                                                                      | Owner                                        | Used by                         |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------- |
+| `errors.ts`                       | Error codes, HTTP status per code, the `ApiError` shape                                                                       | Merve                                        | Everyone                        |
+| `common.ts`                       | `Uuid`, `IsoDateTime`, `SortOrder`, pagination query and result                                                               | Merve                                        | Everyone                        |
+| `ws-events.ts`                    | Socket.IO event maps and the `Ack` reply type                                                                                 | Amandine (pattern by Merve)                  | Benjamin, Samira                |
+| `health.ts`                       | `GET /api/health` response                                                                                                    | Merve                                        | Docker, CI                      |
+| `notes.ts` _(example, temporary)_ | The example feature of [adding-a-feature.md](adding-a-feature.md): `Note`, `CreateNote`, `NotePage`. Removed with the example | Merve                                        | Nobody: not part of the product |
+| `enums.ts` _(Day 4)_              | `ContentType`, `RoomVisibility`, `FriendshipStatus`… mirrored from the database                                               | Merve creates it, each group owns its values | Everyone                        |
+| `content/*.ts` _(to come)_        | One Zod schema per content type (`details`)                                                                                   | Samira                                       | Benjamin, Amandine              |
+| `auth.ts` _(to come)_             | The logged-in user on a request                                                                                               | Benjamin                                     | Amandine, Samira                |
 
 Naming in every file: a Zod schema `XxxSchema` and its type `Xxx = z.infer<typeof XxxSchema>`.
 

@@ -137,9 +137,12 @@ Read the files as a chain:
 | File                                      | Role                                                                                                                                                                                                                          |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/main.ts`                             | Starts the app: creates it from `AppModule`, prefixes every route with `/api`, listens on port 3000 over IPv4 and IPv6. The `/api` prefix is what lets the proxy send `/api/*` to the API and everything else to the web app. |
+| `src/app.setup.ts`                        | The `/api` prefix and the error filter, shared by `main.ts` and the API tests, so tests run the app as in production.                                                                                                         |
 | `src/app.module.ts`                       | Root module. Each group plugs its module in here: `IdentityModule`, `SocialModule`, `ContentModule`.                                                                                                                          |
 | `src/modules/system/system.module.ts`     | A feature module (owned by A). A module groups related controllers and services.                                                                                                                                              |
 | `src/modules/system/health.controller.ts` | Handles `GET /api/health`.                                                                                                                                                                                                    |
+| `src/modules/notes/`                      | The example feature, temporary: module, controller, service and their tests. Walked through in [adding-a-feature.md](adding-a-feature.md).                                                                                    |
+| `vitest.config.mts`                       | API tests (`*.spec.ts`) with Vitest; SWC compiles them so NestJS keeps its decorator metadata.                                                                                                                                |
 | `nest-cli.json`, `tsconfig.build.json`    | Tell `nest build` how to compile.                                                                                                                                                                                             |
 
 **What a controller is:** a class that receives HTTP requests for a URL and returns the response.
@@ -165,7 +168,7 @@ The `@Something` lines are **decorators**: labels that tell NestJS what to do wi
 request → Controller (route + input validation) → Service (business logic) → Prisma (database)
 ```
 
-This pattern arrives with a full example on Days 3–6.
+The full example, layer by layer: [adding-a-feature.md](adding-a-feature.md).
 
 ---
 
@@ -180,6 +183,7 @@ This pattern arrives with a full example on Days 3–6.
 | `src/app/pages/`                 | The temporary home page (its loader calls `/api/health`), and the loading, not-found and error pages.                                                                                                                                                                                                                                                                                |
 | `src/app/api/client.ts`          | `api.get/post/patch/put/delete`: calls `/api`, checks the response with the shared schema, throws `ApiRequestError` on any failure ([contracts.md](contracts.md#the-web-app-pages-and-api-calls)).                                                                                                                                                                                   |
 | `src/features/<area>/routes.tsx` | Each group's pages.                                                                                                                                                                                                                                                                                                                                                                  |
+| `src/features/notes/`            | The example feature's page, temporary: loader and action, component, route, tests.                                                                                                                                                                                                                                                                                                   |
 | `src/i18n/`                      | Translations in English, French and Spanish ([i18n.md](i18n.md)).                                                                                                                                                                                                                                                                                                                    |
 | `vite.config.ts`                 | React plugin; in local dev, forwards `/api` and `/socket.io` to `localhost:3000` so the browser talks to one address; runs the tests with Vitest.                                                                                                                                                                                                                                    |
 
@@ -247,7 +251,7 @@ One command (`make`) starts three services. Only the proxy is published on the h
 
 ## Coming next from group A (Merve)
 
-Done: Day 1 (monorepo, shared package, CI), Day 2 (Docker stack with HTTPS), Days 3–4 (NestJS base, database) and Day 5 (i18n, router, API client, layout).
+Done: Day 1 (monorepo, shared package, CI), Day 2 (Docker stack with HTTPS), Days 3–4 (NestJS base, database), Day 5 (i18n, router, API client, layout) and Day 6 (example feature, [adding-a-feature.md](adding-a-feature.md), API tests).
 
 | Day | Delivers                                                                                 | Unblocks                                 |
 | --- | ---------------------------------------------------------------------------------------- | ---------------------------------------- |

@@ -137,9 +137,12 @@ Lis les fichiers comme une chaîne :
 | Fichier                                   | Rôle                                                                                                                                                                                                                           |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `src/main.ts`                             | Démarre l'app : la crée à partir d'`AppModule`, préfixe chaque route par `/api`, écoute sur le port 3000 en IPv4 et IPv6. C'est le préfixe `/api` qui permet au proxy d'envoyer `/api/*` à l'API et tout le reste à l'app web. |
+| `src/app.setup.ts`                        | Le préfixe `/api` et le filtre d'erreurs, partagés par `main.ts` et les tests de l'API, pour que les tests lancent l'app comme en production.                                                                                  |
 | `src/app.module.ts`                       | Module racine. Chaque groupe y branche son module : `IdentityModule`, `SocialModule`, `ContentModule`.                                                                                                                         |
 | `src/modules/system/system.module.ts`     | Un module de fonctionnalité (du groupe A). Un module regroupe des controllers et des services liés.                                                                                                                            |
 | `src/modules/system/health.controller.ts` | Gère `GET /api/health`.                                                                                                                                                                                                        |
+| `src/modules/notes/`                      | La fonctionnalité d'exemple, temporaire : module, contrôleur, service et leurs tests. Parcourue dans [adding-a-feature.fr.md](adding-a-feature.fr.md).                                                                         |
+| `vitest.config.mts`                       | Les tests de l'API (`*.spec.ts`) avec Vitest ; SWC les compile pour que NestJS garde les métadonnées de ses décorateurs.                                                                                                       |
 | `nest-cli.json`, `tsconfig.build.json`    | Disent à `nest build` comment compiler.                                                                                                                                                                                        |
 
 **Ce qu'est un controller :** une classe qui reçoit les requêtes HTTP d'une URL et renvoie la réponse.
@@ -165,7 +168,7 @@ Les lignes `@Something` sont des **décorateurs** : des étiquettes qui disent �
 requête → Controller (route + validation des entrées) → Service (logique métier) → Prisma (base de données)
 ```
 
-Ce modèle arrive avec un exemple complet aux jours 3 à 6.
+L'exemple complet, couche par couche : [adding-a-feature.fr.md](adding-a-feature.fr.md).
 
 ---
 
@@ -180,6 +183,7 @@ Ce modèle arrive avec un exemple complet aux jours 3 à 6.
 | `src/app/pages/`                    | La page d'accueil temporaire (son loader appelle `/api/health`), et les pages de chargement, introuvable et d'erreur.                                                                                                                                                                                                                                                                                                                    |
 | `src/app/api/client.ts`             | `api.get/post/patch/put/delete` : appelle `/api`, vérifie la réponse avec le schéma partagé, lève une `ApiRequestError` à chaque échec ([contracts.fr.md](contracts.fr.md#lapplication-web--pages-et-appels-à-lapi)).                                                                                                                                                                                                                    |
 | `src/features/<domaine>/routes.tsx` | Les pages de chaque groupe.                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `src/features/notes/`               | La page de la fonctionnalité d'exemple, temporaire : loader et action, composant, route, tests.                                                                                                                                                                                                                                                                                                                                          |
 | `src/i18n/`                         | Les traductions en anglais, français et espagnol ([i18n.fr.md](i18n.fr.md)).                                                                                                                                                                                                                                                                                                                                                             |
 | `vite.config.ts`                    | Plugin React ; en dev local, transmet `/api` et `/socket.io` à `localhost:3000` pour que le navigateur ne parle qu'à une seule adresse ; lance les tests avec Vitest.                                                                                                                                                                                                                                                                    |
 
@@ -247,7 +251,7 @@ Une commande (`make`) démarre trois services. Seul le proxy est publié sur l'h
 
 ## À venir du groupe A (Merve)
 
-Fait : jour 1 (monorepo, package partagé, CI), jour 2 (stack Docker avec HTTPS), jours 3–4 (base NestJS, base de données) et jour 5 (i18n, router, client de l'API, layout).
+Fait : jour 1 (monorepo, package partagé, CI), jour 2 (stack Docker avec HTTPS), jours 3–4 (base NestJS, base de données), jour 5 (i18n, router, client de l'API, layout) et jour 6 (fonctionnalité d'exemple, [adding-a-feature.fr.md](adding-a-feature.fr.md), tests de l'API).
 
 | Jour | Livre                                                                                                   | Débloque                                           |
 | ---- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
