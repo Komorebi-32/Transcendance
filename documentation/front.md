@@ -204,7 +204,7 @@ The Custom design system module (Minor, subject p. 12) asks for at least 10 reus
   - CSS Zen Garden 2003 Blue: https://www.figma.com/design/nnqHn5dtfOwlhMLVFpMv8n
   - CSS Zen Garden 2003 Orange: https://www.figma.com/design/mKCTBLlp6DidqvINQvmnFV
 - Each file has four pages: Cover, Foundations (colors, typography, spacing, effects, icons), Components, and Screens (the 4 v1 pages in a desktop version, 1440 px wide, and a mobile version, 390 px wide, plus the room page with its side menu open).
-- The five other prototypes are copies of the Twitter 2008 file with their own colors, fonts and component style, so they share its components and page layouts. For now, they show only Welcome and Create and edit profile.
+- The five other prototypes are copies of the Twitter 2008 file with their own colors, fonts and component style, so they share its components and page layouts.
 - The team picks one (or mixes several), then builds it as React components in `apps/web`.
 
 ### 6.1 Inspiration pictures

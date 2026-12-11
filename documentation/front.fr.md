@@ -204,7 +204,7 @@ Le module Custom design system (mineur, sujet p. 12) demande au moins 10 composa
   - CSS Zen Garden 2003 Blue : https://www.figma.com/design/nnqHn5dtfOwlhMLVFpMv8n
   - CSS Zen Garden 2003 Orange : https://www.figma.com/design/mKCTBLlp6DidqvINQvmnFV
 - Chaque fichier a quatre pages : Cover (couverture), Foundations (couleurs, typographie, espacements, effets, icônes), Components (composants) et Screens (les 4 pages de la v1 en version ordinateur, 1440 px de large, et en version mobile, 390 px de large, plus la page de la pièce avec son menu latéral ouvert).
-- Les cinq autres prototypes sont des copies du fichier Twitter 2008, avec leurs propres couleurs, polices et style de composants : ils partagent donc ses composants et ses mises en page. Pour l'instant, ils ne montrent que Welcome et Create and edit profile.
+- Les cinq autres prototypes sont des copies du fichier Twitter 2008, avec leurs propres couleurs, polices et style de composants : ils partagent donc ses composants et ses mises en page.
 - L'équipe en choisit un (ou en mélange plusieurs), puis le construit en composants React dans `apps/web`.
 
 ### 6.1 Images d'inspiration
