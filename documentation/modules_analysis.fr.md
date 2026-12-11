@@ -8,7 +8,7 @@ Sources : `en.subject.transcenDANCE.pdf` (v21.1), `notes.md`, `ft_transcendence 
 
 # Analyse des modules
 
-Notre idée : une **showcase room** (une vitrine) où chaque utilisateur partage livres, films, musique, photos, jeux et peintures à travers des objets cliquables, dans une pièce cosy en pixel art 2D.
+Notre idée : une **showcase room** (une vitrine) où chaque utilisateur partage livres, films, musique, photos, jeux et peintures à travers des objets cliquables, dans une pièce cosy, dessinée comme une seule image 2D.
 
 ## 1. Comment lire les tableaux
 
@@ -39,7 +39,7 @@ Notre idée : une **showcase room** (une vitrine) où chaque utilisateur partage
 | API publique (clé, limitation de débit, docs, 5+ endpoints) | 2 | Moyenne | 5-7 | Moy. | Stretch | Non | S'intègre naturellement : « lire et gérer les contenus de la vitrine ». La doc OpenAPI peut aussi servir de documentation. Candidat si un module majeur manque. |
 | ORM | 1 | Élevée | 1-2 | Faible | Core | Core | Presque gratuit une fois la stack choisie. |
 | Upload et gestion de fichiers | 1 | Essentielle | 4-6 | Moy. | Core | Core | Nécessaire pour les œuvres et les photos. Demande une validation des deux côtés, du contrôle d'accès, un aperçu, une barre de progression et la suppression. |
-| Design system personnalisé (10+ composants) | 1 | Élevée | 4-6 | Faible-Moy. | Core | Core | L'identité cosy en pixel art fait partie du produit. Une palette, une typographie et des icônes sont nécessaires de toute façon. |
+| Design system personnalisé (10+ composants) | 1 | Élevée | 4-6 | Faible-Moy. | Core | Core | L'identité visuelle du site fait partie du produit. Une palette, une typographie et des icônes sont nécessaires de toute façon. |
 | Recherche avancée (filtres, tri, pagination) | 1 | Moyenne | 3-4 | Faible-Moy. | Buffer | Core | Trouver des pièces, des utilisateurs et des éléments par catégorie ou par tag. Va bien avec le tagging d'images. Avec une pièce fixe, les listes filtrées et la recherche sont le principal moyen de parcourir le contenu. |
 | Système de notifications | 1 | Moyenne | 3-4 | Faible-Moy. | Buffer | Buffer | La formulation couvre TOUTES les actions de création, de modification et de suppression, donc il faut d'abord se mettre d'accord sur le périmètre. Livré en direct par le hub WebSocket. |
 | Progressive Web App | 1 | Moyenne à élevée | 2-3 | Faible-Moy. | absent | Buffer | Répond à la question du mobile. Demande un manifest, un service worker et le support hors ligne. |
@@ -52,7 +52,7 @@ Notre idée : une **showcase room** (une vitrine) où chaque utilisateur partage
 |---|---|---|---|---|---|---|---|
 | WCAG 2.1 AA, lecteurs d'écran, clavier | 2 | Moyenne à élevée | 6-10 | Moy.-Élevée | absent | Non | La pièce 2D avec de vrais boutons et un menu latéral de repli rend ça plausible. Le coût, c'est un audit complet. |
 | Plusieurs langues (3) | 1 | Élevée | 2-3 | Faible | Buffer | Buffer | Peu coûteux si tout le texte passe par l'i18n dès le premier jour. Les notes sont déjà en FR/EN. |
-| Langue RTL | 1 | Moyenne | 2-4 | Moy. | absent | Non | Il faut inverser la mise en page, et une pièce en pixel art inversée est bizarre. |
+| Langue RTL | 1 | Moyenne | 2-4 | Moy. | absent | Non | Il faut inverser la mise en page, et une image de pièce inversée est bizarre. |
 | Navigateurs supplémentaires (2) | 1 | Moyenne | 2-3 | Faible | Buffer | Buffer | Moins risqué en 2D qu'en WebGL. |
 
 ### Gestion des utilisateurs

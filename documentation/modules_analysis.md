@@ -8,7 +8,7 @@ Sources: `en.subject.transcenDANCE.pdf` (v21.1), `notes.md`, `ft_transcendence A
 
 # Module analysis
 
-Our idea: a **showcase room** where each user shares books, films, music, photos, games and paintings through clickable objects in a cosy 2D pixel-art room.
+Our idea: a **showcase room** where each user shares books, films, music, photos, games and paintings through clickable objects in a cosy room, drawn as one 2D picture.
 
 ## 1. How to read the tables
 
@@ -39,7 +39,7 @@ Our idea: a **showcase room** where each user shares books, films, music, photos
 | Public API (key, rate limit, docs, 5+ endpoints) | 2 | Medium | 5-7 | Med | Stretch | No | Natural fit: "read and manage showcase contents". The OpenAPI docs can double as documentation. A candidate if a Major is needed. |
 | ORM | 1 | High | 1-2 | Low | Core | Core | Almost free once the stack is chosen. |
 | File upload and management | 1 | Essential | 4-6 | Med | Core | Core | Needed for artworks and photos. Needs validation on both sides, access control, preview, progress bar and delete. |
-| Custom design system (10+ components) | 1 | High | 4-6 | Low-Med | Core | Core | The cosy pixel-art identity is part of the product. A palette, typography and icons are needed anyway. |
+| Custom design system (10+ components) | 1 | High | 4-6 | Low-Med | Core | Core | The visual identity of the site is part of the product. A palette, typography and icons are needed anyway. |
 | Advanced search (filters, sort, pagination) | 1 | Medium | 3-4 | Low-Med | Buffer | Core | Find rooms, users and items by category or tag. Pairs well with image tagging. With a fixed room, filtered lists and search are the main way to browse content. |
 | Notification system | 1 | Medium | 3-4 | Low-Med | Buffer | Buffer | The wording covers ALL create, update and delete actions, so we must agree the scope first. Delivered live over the WebSocket hub. |
 | Progressive Web App | 1 | Medium-High | 2-3 | Low-Med | not listed | Buffer | Fits the mobile concern. Needs a manifest, a service worker and offline support. |
@@ -52,7 +52,7 @@ Our idea: a **showcase room** where each user shares books, films, music, photos
 |---|---|---|---|---|---|---|---|
 | WCAG 2.1 AA, screen readers, keyboard | 2 | Medium-High | 6-10 | Med-High | not listed | No | The 2D room with real buttons and a side menu as a fallback makes this plausible. A full audit is the cost. |
 | Multiple languages (3) | 1 | High | 2-3 | Low | Buffer | Buffer | Cheap if all text goes through i18n from day one. The notes are already FR/EN. |
-| RTL language | 1 | Medium | 2-4 | Med | not listed | No | Layout mirroring is needed, and a mirrored pixel-art room is awkward. |
+| RTL language | 1 | Medium | 2-4 | Med | not listed | No | Layout mirroring is needed, and a mirrored room picture is awkward. |
 | Additional browsers (2) | 1 | Medium | 2-3 | Low | Buffer | Buffer | Lower risk in 2D than in WebGL. |
 
 ### User management
