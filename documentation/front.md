@@ -35,6 +35,7 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 - The typewriter on the desk is the hotspot of the Add a content page (§3.1).
 - Whatever its style, the room is a cosy, warm place for a winter cocooning session: a warm palette, the sun through the window and the fire in the fireplace (§3.1). The design system then takes its colors from the tones of the chosen picture (§3.2).
 - A black cat and a view of a lake and mountains are added to the draft (§3.1).
+- The bookshelf changes order from the draft: books on the top two shelves, movies on the 3rd, video games on the 4th (§3.1).
 
 ## 1. Why 2D is easier to explain than 3D
 
@@ -112,7 +113,7 @@ The room is one picture. A hand-drawn draft sets what is in the room and where (
 
 ### 3.1 Layout and mood
 
-`design/inspirations/showcase_room/showcase_room_draft.jpeg` is a pencil sketch of the room, with notes in French. Every room picture follows it: the same objects in the same places, plus two things added on Dec 11: a black cat by the fireplace and a lake with mountains seen through the window. Its notes are instructions for the picture; they never appear in it.
+`design/inspirations/showcase_room/showcase_room_draft.jpeg` is a pencil sketch of the room, with notes in French. Every room picture follows it: the same objects in the same places, plus two things added on Dec 11: a black cat by the fireplace and a lake with mountains seen through the window. Only the bookshelf changes: its shelves are in a new order (see the table). Its notes are instructions for the picture; they never appear in it.
 
 **Mood**
 - A really nice, cosy living room, made for a winter cocooning session. The mood is the same in every style (§3.2), from pixel art to the 3D render.
@@ -137,10 +138,9 @@ The room is one picture. A hand-drawn draft sets what is in the room and where (
 | Under the window, on the left | A wooden desk: knee space on the left, a column of three drawers on the right, a row of drawers under the top | None |
 | On the desk, on the left | A typewriter with a sheet of paper | Add a content (§5), not a category |
 | Right of the desk | The hi-fi: a turntable on a tall cabinet full of vinyl records, between two speakers on low stands | Music |
-| Right edge, top shelf | A tall bookshelf facing us, from the floor almost to the ceiling, with a flower in a pot on top. Top shelf: a full row of books | Books |
-| Bookshelf, 2nd shelf | A vintage film projector with two reels, a popcorn bucket, and a few big books or boxes on the right | Movies |
-| Bookshelf, 3rd shelf | Two small video game figurines and a handheld game console | Video games |
-| Bookshelf, 4th shelf | Empty | None |
+| Right edge, top two shelves | A tall bookshelf facing us, from the floor almost to the ceiling, with a flower in a pot on top. Top shelf and 2nd shelf: full rows of books | Books (one zone for the two shelves) |
+| Bookshelf, 3rd shelf | A vintage film projector with two reels, a popcorn bucket, and a few movie DVDs on the right | Movies |
+| Bookshelf, 4th shelf | Two small video game figurines and a handheld game console | Video games |
 | Bookshelf, bottom, at floor level | A treasure chest: domed lid, wooden boards, a lock | Treasure chest, after the modules (§4) |
 
 Each of the 7 categories has one object. The typewriter opens the Add a content page, and the chest waits for its hotspot (§4). In visitor mode the typewriter is not clickable: visitors do not add contents (§5).
@@ -150,8 +150,8 @@ Each of the 7 categories has one object. The typewriter opens the Add a content 
 - Landscape 16:9, the shape of most computer screens. The draft is on an A4 sheet, a little narrower: the picture keeps its layout and gets a little wider.
 - The two top corners stay calm: the site title and the folded side menu cover the top left corner, the icon menu the top right one (§4). No clickable object under them.
 - One camera angle for the whole room (§3.3).
-- Each clickable object (the 7 category objects and the typewriter) is fully visible: nothing stands in front of it, the cat and the chair included, and it does not overlap another one, so it gets its own clickable zone. The three shelves of the bookshelf are three zones: they must be clearly apart.
-- No real brand: no logo, no trademarked character. The draft names Mario, Luigi and a Game Boy: the picture shows generic figurines and a generic handheld console instead.
+- Each clickable object (the 7 category objects and the typewriter) is fully visible: nothing stands in front of it, the cat and the chair included, and it does not overlap another one, so it gets its own clickable zone. The bookshelf holds three zones: books (the top two shelves), movies and video games. They must be clearly apart.
+- No real brand: no logo, no trademarked character. The draft names Mario, Luigi and a Game Boy: the picture shows generic figurines and a generic handheld console instead. Book spines and DVD cases show no real titles.
 
 ### 3.2 Styles: one prototype per style
 

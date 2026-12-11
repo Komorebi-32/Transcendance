@@ -35,6 +35,7 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 - La machine à écrire posée sur le bureau est le hotspot de la page Ajout d'un contenu (§3.1).
 - Quel que soit son style, la pièce est un lieu douillet et chaleureux pour une séance de cocooning en hiver : une palette chaude, le soleil à travers la fenêtre et le feu dans la cheminée (§3.1). Le design system prend ensuite ses couleurs dans les tons de l'image choisie (§3.2).
 - Un chat noir et une vue sur un lac et des montagnes s'ajoutent au brouillon (§3.1).
+- La bibliothèque change d'ordre par rapport au brouillon : des livres sur les deux étagères du haut, les films sur la 3e, les jeux vidéo sur la 4e (§3.1).
 
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
@@ -112,7 +113,7 @@ La pièce est une seule image. Un brouillon dessiné à la main fixe ce qu'il y 
 
 ### 3.1 Mise en page et ambiance
 
-`design/inspirations/showcase_room/showcase_room_draft.jpeg` est un croquis au crayon de la pièce, annoté en français. Chaque image de la pièce le suit : les mêmes objets aux mêmes places, plus deux éléments ajoutés le 11 déc. : un chat noir près de la cheminée et un lac avec des montagnes vu par la fenêtre. Ses notes sont des consignes pour l'image ; elles n'y apparaissent jamais.
+`design/inspirations/showcase_room/showcase_room_draft.jpeg` est un croquis au crayon de la pièce, annoté en français. Chaque image de la pièce le suit : les mêmes objets aux mêmes places, plus deux éléments ajoutés le 11 déc. : un chat noir près de la cheminée et un lac avec des montagnes vu par la fenêtre. Seule la bibliothèque change : ses étagères sont dans un nouvel ordre (voir le tableau). Ses notes sont des consignes pour l'image ; elles n'y apparaissent jamais.
 
 **Ambiance**
 - Un salon vraiment agréable et douillet, fait pour une séance de cocooning en hiver. L'ambiance est la même dans tous les styles (§3.2), du pixel art au rendu 3D.
@@ -137,10 +138,9 @@ La pièce est une seule image. Un brouillon dessiné à la main fixe ce qu'il y 
 | Sous la fenêtre, à gauche | Un bureau en bois : un espace pour les jambes à gauche, une colonne de trois tiroirs à droite, une rangée de tiroirs sous le plateau | Aucune |
 | Sur le bureau, à gauche | Une machine à écrire avec une feuille | Ajout d'un contenu (§5), pas une catégorie |
 | À droite du bureau | La chaîne hi-fi : une platine vinyle posée sur un grand meuble rempli de vinyles, entre deux enceintes sur de petits socles | Musique |
-| Bord droit, étagère du haut | Une grande bibliothèque vue de face, du sol presque jusqu'au plafond, avec une fleur en pot dessus. Étagère du haut : une rangée complète de livres | Livres |
-| Bibliothèque, 2e étagère | Un projecteur de cinéma ancien à deux bobines, un pot de pop-corn, et quelques gros livres ou boîtes à droite | Films |
-| Bibliothèque, 3e étagère | Deux petites figurines de jeu vidéo et une console portable | Jeux vidéo |
-| Bibliothèque, 4e étagère | Vide | Aucune |
+| Bord droit, deux étagères du haut | Une grande bibliothèque vue de face, du sol presque jusqu'au plafond, avec une fleur en pot dessus. Étagère du haut et 2e étagère : des rangées complètes de livres | Livres (une seule zone pour les deux étagères) |
+| Bibliothèque, 3e étagère | Un projecteur de cinéma ancien à deux bobines, un pot de pop-corn, et quelques DVD de films à droite | Films |
+| Bibliothèque, 4e étagère | Deux petites figurines de jeu vidéo et une console portable | Jeux vidéo |
 | Bibliothèque, en bas, au niveau du sol | Un coffre au trésor : couvercle bombé, planches de bois, une serrure | Coffre au trésor, après les modules (§4) |
 
 Chacune des 7 catégories a un objet. La machine à écrire ouvre la page Ajout d'un contenu, et le coffre attend son hotspot (§4). En mode visiteur, la machine à écrire n'est pas cliquable : les visiteurs n'ajoutent pas de contenus (§5).
@@ -150,8 +150,8 @@ Chacune des 7 catégories a un objet. La machine à écrire ouvre la page Ajout 
 - Format paysage 16:9, la forme de la plupart des écrans d'ordinateur. Le brouillon est sur une feuille A4, un peu moins large : l'image garde sa mise en page et s'élargit un peu.
 - Les deux coins du haut restent calmes : le titre du site et le menu latéral replié couvrent le coin en haut à gauche, le menu d'icônes celui en haut à droite (§4). Aucun objet cliquable dessous.
 - Un seul angle de caméra pour toute la pièce (§3.3).
-- Chaque objet cliquable (les 7 objets de catégorie et la machine à écrire) est entièrement visible : rien ne se tient devant, ni le chat ni la chaise, et il ne chevauche aucun autre, pour avoir sa propre zone cliquable. Les trois étagères de la bibliothèque sont trois zones : elles doivent être bien séparées.
-- Aucune vraie marque : pas de logo, pas de personnage protégé. Le brouillon cite Mario, Luigi et une Game Boy : l'image montre à la place des figurines et une console portable génériques.
+- Chaque objet cliquable (les 7 objets de catégorie et la machine à écrire) est entièrement visible : rien ne se tient devant, ni le chat ni la chaise, et il ne chevauche aucun autre, pour avoir sa propre zone cliquable. La bibliothèque porte trois zones : les livres (les deux étagères du haut), les films et les jeux vidéo. Elles doivent être bien séparées.
+- Aucune vraie marque : pas de logo, pas de personnage protégé. Le brouillon cite Mario, Luigi et une Game Boy : l'image montre à la place des figurines et une console portable génériques. Les dos des livres et les boîtiers de DVD ne montrent aucun vrai titre.
 
 ### 3.2 Styles : un prototype par style
 
