@@ -33,6 +33,8 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 - L'image de la pièce suit la mise en page du brouillon dessiné à la main (§3.1).
 - On génère une image de la pièce par style : pixel art, illustration lo-fi, rendu 3D et briques de jeu, puis on en choisit une. Le pixel art, choisi le 24 nov., devient l'un des quatre (§3.2).
 - La machine à écrire posée sur le bureau est le hotspot de la page Ajout d'un contenu (§3.1).
+- Quel que soit son style, la pièce est un lieu douillet et chaleureux pour une séance de cocooning en hiver : une palette chaude, le soleil à travers la fenêtre et le feu dans la cheminée (§3.1). Le design system prend ensuite ses couleurs dans les tons de l'image choisie (§3.2).
+- Un chat noir, un fauteuil douillet et une vue sur un lac et des montagnes s'ajoutent au brouillon (§3.1).
 
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
@@ -108,14 +110,19 @@ function Room() {
 
 La pièce est une seule image. Un brouillon dessiné à la main fixe ce qu'il y a dans la pièce et où (§3.1). Quatre modèles de style en donnent quatre versions, et on en choisit une (§3.2). Les zones cliquables suivent ensuite les objets de l'image choisie (§3.3).
 
-### 3.1 Mise en page : le brouillon
+### 3.1 Mise en page et ambiance
 
-`design/inspirations/showcase_room/showcase_room_draft.jpeg` est un croquis au crayon de la pièce, annoté en français. Chaque image de la pièce le suit : les mêmes objets aux mêmes places. Ses notes sont des consignes pour l'image ; elles n'y apparaissent jamais.
+`design/inspirations/showcase_room/showcase_room_draft.jpeg` est un croquis au crayon de la pièce, annoté en français. Chaque image de la pièce le suit : les mêmes objets aux mêmes places, plus trois éléments ajoutés le 11 déc. : un chat noir près de la cheminée, un fauteuil douillet à côté du bureau, et un lac avec des montagnes vu par la fenêtre. Ses notes sont des consignes pour l'image ; elles n'y apparaissent jamais.
+
+**Ambiance**
+- Un salon vraiment agréable et douillet, fait pour une séance de cocooning en hiver. L'ambiance est la même dans tous les styles (§3.2), du pixel art au rendu 3D.
+- Une palette douillette et chaude, avec des tons comme le bois couleur miel et le noyer, l'ambre, la terracotta, le rouge profond et la crème. Les couleurs froides n'apparaissent que dehors, dans la vue d'hiver par la fenêtre : elles rendent l'intérieur encore plus chaleureux.
+- Deux lumières chaudes renforcent l'ambiance : les rayons du soleil à travers la fenêtre et le feu dans la cheminée.
 
 **Caméra et lumière**
 - Perspective à un point de fuite : on est dans la pièce, face au mur du fond. Le mur du fond est vu de face, le mur de gauche s'enfonce en biais, et le mur de droite est hors champ.
 - Le plafond n'est qu'une ligne en haut. Le sol occupe le tiers du bas : un parquet en bois, les lames dirigées vers le mur du fond.
-- La lumière, d'après la note du brouillon : « un beau soleil d'automne ou d'hiver qui filtre à travers les carreaux ». Un soleil bas et chaud : des rayons à travers la pièce et des taches de lumière sur le sol. Le feu de la cheminée ajoute une lueur chaude en bas à gauche.
+- La lumière : un soleil d'hiver bas. La note du brouillon dit « un beau soleil d'automne ou d'hiver qui filtre à travers les carreaux » ; on garde l'hiver. Ses rayons traversent la pièce et laissent des taches de lumière sur le sol. Le feu ajoute une lueur chaude en bas à gauche, là où le chat est couché.
 
 **Les objets, de gauche à droite**
 
@@ -123,8 +130,10 @@ La pièce est une seule image. Un brouillon dessiné à la main fixe ce qu'il y 
 |---|---|---|
 | Mur de gauche, moitié haute | Un grand tableau impressionniste, au format paysage. La note dit « par exemple » : un autre style de peinture est possible | Peintures |
 | Mur de gauche, sous le tableau | Une cheminée où brûle un feu. Sur son manteau, à mi-hauteur environ : un porte-encens avec un bâton qui fume, une petite statue de Bouddha assis sur un socle rond, et une bougie | Méditation (les objets posés sur le manteau) |
+| Sol, à côté de la cheminée | Un chat noir couché, à la chaleur du feu | Aucune |
 | Mur du fond, en haut à gauche | Trois petits cadres photo en groupe libre : deux côte à côte, le troisième sous celui de droite | Photographie |
-| Mur du fond, au centre droit | Une grande fenêtre à deux battants, avec les poignées au milieu, 8 carreaux (4 × 2). Une tringle en haut, un rideau rassemblé à droite | Aucune : c'est la source de lumière |
+| Sol, à gauche du bureau | Un fauteuil douillet, entre le bureau et la cheminée | Aucune |
+| Mur du fond, au centre droit | Une grande fenêtre à deux battants, avec les poignées au milieu, 8 carreaux (4 × 2). Une tringle en haut, un rideau rassemblé à droite. Par les carreaux : un lac, avec des montagnes enneigées au loin | Aucune : c'est la source de lumière |
 | Sous la fenêtre, à gauche | Un bureau en bois : un espace pour les jambes à gauche, une colonne de trois tiroirs à droite, une rangée de tiroirs sous le plateau. La note demande une chaise vintage | Aucune |
 | Sur le bureau, à gauche | Une machine à écrire avec une feuille | Ajout d'un contenu (§5), pas une catégorie |
 | À droite du bureau | La chaîne hi-fi : une platine vinyle posée sur un grand meuble rempli de vinyles, entre deux enceintes sur de petits socles | Musique |
@@ -141,23 +150,23 @@ Chacune des 7 catégories a un objet. La machine à écrire ouvre la page Ajout 
 - Format paysage 16:9, la forme de la plupart des écrans d'ordinateur. Le brouillon est sur une feuille A4, un peu moins large : l'image garde sa mise en page et s'élargit un peu.
 - Les deux coins du haut restent calmes : le titre du site et le menu latéral replié couvrent le coin en haut à gauche, le menu d'icônes celui en haut à droite (§4). Aucun objet cliquable dessous.
 - Un seul angle de caméra pour toute la pièce (§3.3).
-- Chaque objet cliquable (les 7 objets de catégorie et la machine à écrire) est entièrement visible et ne chevauche aucun autre, pour avoir sa propre zone cliquable. Les trois étagères de la bibliothèque sont trois zones : elles doivent être bien séparées.
+- Chaque objet cliquable (les 7 objets de catégorie et la machine à écrire) est entièrement visible : rien ne se tient devant, ni le chat ni le fauteuil, et il ne chevauche aucun autre, pour avoir sa propre zone cliquable. Les trois étagères de la bibliothèque sont trois zones : elles doivent être bien séparées.
 - Aucune vraie marque : pas de logo, pas de personnage protégé. Le brouillon cite Mario, Luigi et une Game Boy : l'image montre à la place des figurines et une console portable génériques.
 
 ### 3.2 Styles : un prototype par style
 
-Les quatre images de `design/inspirations/showcase_room/design/` sont des modèles de style. Chacune inspire une image de la pièce, avec la mise en page du §3.1. On génère les quatre, on les compare, et on en choisit une (ou on en mélange deux). Comme les captures du §6.1, ce ne sont que des références : rien n'en entre dans le site.
+Les quatre images de `design/inspirations/showcase_room/design/` sont des modèles de style. Chacune inspire une image de la pièce, avec la mise en page du §3.1. On génère les quatre, on les compare, et on en choisit une (ou on en mélange deux). Comme les captures du §6.1, ce ne sont que des références : rien n'en entre dans le site. Chaque modèle donne sa façon de dessiner ; les couleurs suivent toujours la palette chaude du §3.1.
 
 | Fichier | Style | Ce qu'on en prend | Ce qu'on laisse |
 |---|---|---|---|
-| `pixel_art.png` | Pixel art | De gros pixels carrés (le modèle fait 240 × 240 pixels, agrandi 20 fois), une petite palette (14 couleurs : vert sauge et vert olive, bleu gris, mauve, vieux rose, terracotta, crème), des contours prune foncé au lieu du noir, des aplats sans dégradés | Sa vue de face, à plat : la pièce garde la perspective du brouillon. La boutique, ses enseignes et ses ballons |
-| `lofi.png` | Illustration lo-fi, le style douillet des vidéos de musique « lo-fi » | Une illustration numérique peinte aux formes nettes, la lumière chaude de l'intérieur contre le bleu froid du dehors, des guirlandes lumineuses, des plantes, un tapis, un fouillis douillet | La nuit : notre lumière est un soleil bas (§3.1). Le magasin de disques, les textes de la miniature |
-| `3D.png` | Rendu 3D | L'aspect d'une scène 3D rendue : bois usé, métal et carrelage qui ont l'air réels, une seule lumière forte avec un faisceau visible et de la poussière dans l'air (ici, le soleil à travers les carreaux) | L'ambiance sombre et sale : notre pièce est ensoleillée. Le menu en papier, qui fait partie de l'interface du jeu |
-| `Lego.png` | Briques de jeu | Une pièce construite en briques de jeu en plastique à tenons : plastique brillant, couleurs primaires vives (bleu, jaune, rouge), figurines-jouets | Le logo de la marque et ses minifigurines (marques déposées). Le site autour |
+| `pixel_art.png` | Pixel art | De gros pixels carrés (le modèle fait 240 × 240 pixels, agrandi 20 fois), une petite palette (le modèle a 14 couleurs), des aplats sans dégradés, des contours prune foncé au lieu du noir | Ses tons froids (vert sauge, bleu gris, mauve) : notre palette est chaude. Sa vue de face, à plat : la pièce garde la perspective du brouillon. La boutique, ses enseignes et ses ballons |
+| `lofi.png` | Illustration lo-fi, le style douillet des vidéos de musique « lo-fi » | Une illustration numérique peinte aux formes nettes, la lumière chaude de l'intérieur contre le bleu froid du dehors (ici, la vue d'hiver par la fenêtre), des guirlandes lumineuses, des plantes, un tapis, un fouillis douillet | La nuit : notre lumière est un soleil d'hiver bas (§3.1). Le magasin de disques, les textes de la miniature |
+| `3D.png` | Rendu 3D | L'aspect d'une scène 3D rendue : bois usé, métal et carrelage qui ont l'air réels, une seule lumière forte avec un faisceau visible et de la poussière dans l'air (ici, le soleil à travers les carreaux, avec le feu comme seconde lumière, plus chaude) | L'ambiance sombre et sale, et ses tons gris : notre pièce est chaude et ensoleillée. Le menu en papier, qui fait partie de l'interface du jeu |
+| `Lego.png` | Briques de jeu | Une pièce construite en briques de jeu en plastique à tenons : plastique brillant, figurines-jouets | Ses couleurs primaires vives (bleu, jaune, rouge) : nos briques prennent la palette chaude. Le logo de la marque et ses minifigurines (marques déposées). Le site autour |
 
 - Le rendu 3D reste une image plate, un PNG qui a seulement l'air en 3D. Ce n'est pas la vraie pièce en 3D du §1, que Matthieu construit s'il reste du temps. Les zones cliquables marchent de la même façon sur les quatre images.
 - Seule l'image en pixel art demande une mise à l'échelle entière et `image-rendering: pixelated` (§2, §3.3).
-- La pièce et le design system se choisissent ensemble : le menu d'icônes et le menu latéral sont posés sur l'image de la pièce (§4), donc leurs styles doivent bien aller ensemble.
+- La pièce et le design system se choisissent ensemble : le menu d'icônes et le menu latéral sont posés sur l'image de la pièce (§4), donc leurs styles doivent bien aller ensemble. Le design system ajuste sa palette aux tons de l'image choisie (§6).
 - Les quatre images sont rangées dans `design/prototypes/showcase_room/`, un fichier par style.
 
 ### 3.3 La perspective et les zones cliquables
@@ -258,7 +267,7 @@ Le module Custom design system (mineur, sujet p. 12) demande au moins 10 composa
 - Chacun montre les 4 pages de la v1 (§5), construites uniquement avec ses propres composants, pour juger le style sur de vraies pages et pas sur une liste de composants.
 - Tous les prototypes partagent les mêmes mises en page, tirées de `design/inspirations/elements_layout/`, et le même style d'icônes, tiré de `design/inspirations/icons/` (§6.1). Seuls les couleurs, la typographie et le style des composants changent d'un prototype à l'autre.
 - Thème clair uniquement : pas de mode sombre.
-- L'image de la pièce n'est pas encore choisie (§3), donc les prototypes utilisent une image de pièce provisoire. L'image choisie la remplace plus tard.
+- L'image de la pièce n'est pas encore choisie (§3), donc les prototypes utilisent une image de pièce provisoire. L'image choisie la remplace plus tard, et les prototypes ajustent alors leurs couleurs à ses tons chauds (§3.2).
 - Les prototypes sont faits dans Figma, un fichier par prototype. Les fichiers Figma sont les originaux ; ce document garde leurs liens :
   - Twitter 2008 : https://www.figma.com/design/1Z1490G7u4EmAY5Ua873Dx
   - CSS Zen Garden 2003 : https://www.figma.com/design/zl26ifbfQtLtE7cjUytsue

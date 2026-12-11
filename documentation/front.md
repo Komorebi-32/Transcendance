@@ -33,6 +33,8 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 - The room picture follows the layout of the hand-drawn draft (§3.1).
 - We generate one room picture per style: pixel art, lo-fi illustration, 3D render and toy bricks, then pick one. Pixel art, chosen on Nov 24, becomes one of the four (§3.2).
 - The typewriter on the desk is the hotspot of the Add a content page (§3.1).
+- Whatever its style, the room is a cosy, warm place for a winter cocooning session: a warm palette, the sun through the window and the fire in the fireplace (§3.1). The design system then takes its colors from the tones of the chosen picture (§3.2).
+- A black cat, a cosy armchair and a view of a lake and mountains are added to the draft (§3.1).
 
 ## 1. Why 2D is easier to explain than 3D
 
@@ -108,14 +110,19 @@ function Room() {
 
 The room is one picture. A hand-drawn draft sets what is in the room and where (§3.1). Four style models give four versions of it, and we pick one (§3.2). The clickable zones then follow the objects of the chosen picture (§3.3).
 
-### 3.1 Layout: the draft
+### 3.1 Layout and mood
 
-`design/inspirations/showcase_room/showcase_room_draft.jpeg` is a pencil sketch of the room, with notes in French. Every room picture follows it: the same objects in the same places. Its notes are instructions for the picture; they never appear in it.
+`design/inspirations/showcase_room/showcase_room_draft.jpeg` is a pencil sketch of the room, with notes in French. Every room picture follows it: the same objects in the same places, plus three things added on Dec 11: a black cat by the fireplace, a cosy armchair next to the desk, and a lake with mountains seen through the window. Its notes are instructions for the picture; they never appear in it.
+
+**Mood**
+- A really nice, cosy living room, made for a winter cocooning session. The mood is the same in every style (§3.2), from pixel art to the 3D render.
+- A cosy, warm palette, with tones such as honey and walnut wood, amber, terracotta, deep red and cream. Cold colors only appear outside, in the winter view through the window: they make the inside feel even warmer.
+- Two warm lights strengthen the mood: the sun rays through the window and the fire in the fireplace.
 
 **Camera and light**
 - One-point perspective: we stand in the room, facing the back wall. The back wall is seen from the front, the left wall recedes at an angle, and the right wall is out of view.
 - The ceiling is just a line at the top. The floor fills the bottom third: wooden parquet, the boards running toward the back wall.
-- Light, from the note on the draft: "a beautiful autumn or winter sun filtering through the panes". A low, warm sun: rays across the room and patches of light on the floor. The fire in the fireplace adds a warm glow at the bottom left.
+- Light: a low winter sun. The note on the draft says "a beautiful autumn or winter sun filtering through the panes"; we keep winter. Its rays cross the room and leave patches of light on the floor. The fire adds a warm glow at the bottom left, where the cat lies.
 
 **Objects, from left to right**
 
@@ -123,8 +130,10 @@ The room is one picture. A hand-drawn draft sets what is in the room and where (
 |---|---|---|
 | Left wall, top half | A large impressionist painting, in landscape format. The note says "for example": another painting style is possible | Paintings |
 | Left wall, under the painting | A fireplace with a fire burning in it. On its mantelpiece, at about mid-height: an incense holder with a smoking stick, a small seated Buddha statue on a round base, and a candle | Meditation (the objects on the mantelpiece) |
+| Floor, next to the fireplace | A black cat lying down, in the warmth of the fire | None |
 | Back wall, top left | Three small photo frames in a loose group: two side by side, the third under the right one | Photography |
-| Back wall, centre right | A large window with two leaves and the handles in the middle, 8 panes (4 × 2). A curtain rod across the top, one curtain gathered on the right | None: it is the light source |
+| Floor, left of the desk | A cosy armchair, between the desk and the fireplace | None |
+| Back wall, centre right | A large window with two leaves and the handles in the middle, 8 panes (4 × 2). A curtain rod across the top, one curtain gathered on the right. Through the panes: a lake, with snowy mountains in the background | None: it is the light source |
 | Under the window, on the left | A wooden desk: knee space on the left, a column of three drawers on the right, a row of drawers under the top. The note asks for a vintage chair | None |
 | On the desk, on the left | A typewriter with a sheet of paper | Add a content (§5), not a category |
 | Right of the desk | The hi-fi: a turntable on a tall cabinet full of vinyl records, between two speakers on low stands | Music |
@@ -141,23 +150,23 @@ Each of the 7 categories has one object. The typewriter opens the Add a content 
 - Landscape 16:9, the shape of most computer screens. The draft is on an A4 sheet, a little narrower: the picture keeps its layout and gets a little wider.
 - The two top corners stay calm: the site title and the folded side menu cover the top left corner, the icon menu the top right one (§4). No clickable object under them.
 - One camera angle for the whole room (§3.3).
-- Each clickable object (the 7 category objects and the typewriter) is fully visible and does not overlap another one, so it gets its own clickable zone. The three shelves of the bookshelf are three zones: they must be clearly apart.
+- Each clickable object (the 7 category objects and the typewriter) is fully visible: nothing stands in front of it, the cat and the armchair included, and it does not overlap another one, so it gets its own clickable zone. The three shelves of the bookshelf are three zones: they must be clearly apart.
 - No real brand: no logo, no trademarked character. The draft names Mario, Luigi and a Game Boy: the picture shows generic figurines and a generic handheld console instead.
 
 ### 3.2 Styles: one prototype per style
 
-The four pictures of `design/inspirations/showcase_room/design/` are style models. Each one inspires one room picture, with the layout of §3.1. We generate the four, compare them, and pick one (or mix two). Like the screenshots of §6.1, they are references only: nothing from them goes into the site.
+The four pictures of `design/inspirations/showcase_room/design/` are style models. Each one inspires one room picture, with the layout of §3.1. We generate the four, compare them, and pick one (or mix two). Like the screenshots of §6.1, they are references only: nothing from them goes into the site. Each model gives its way of drawing; the colors always follow the warm palette of §3.1.
 
 | File | Style | Take from it | Leave out |
 |---|---|---|---|
-| `pixel_art.png` | Pixel art | Big square pixels (the model is 240 × 240 pixels, scaled up 20 times), a small palette (14 colours: sage and olive green, dusty blue, mauve, dusty pink, terracotta, cream), dark plum outlines instead of black, flat colours without gradients | Its flat front view: the room keeps the perspective of the draft. The shop, its signs and its balloons |
-| `lofi.png` | Lo-fi illustration, the cosy style of "lo-fi music" videos | A painted digital illustration with clean shapes, warm light inside against cold blue outside, string lights, plants, a rug, a cosy clutter | The night: our light is a low sun (§3.1). The record shop, the texts of the thumbnail |
-| `3D.png` | 3D render | The look of a rendered 3D scene: worn wood, metal and tiles that look real, one strong light with a visible beam and dust in the air (here, the sun through the panes) | The dark, dirty atmosphere: our room is sunny. The paper menu, which is part of the game's interface |
-| `Lego.png` | Toy bricks | A room built from plastic toy bricks with studs: shiny plastic, bright primary colours (blue, yellow, red), toy figurines | The brand's logo and its minifigures (trademarks). The website around it |
+| `pixel_art.png` | Pixel art | Big square pixels (the model is 240 × 240 pixels, scaled up 20 times), a small palette (the model has 14 colors), flat colors without gradients, dark plum outlines instead of black | Its cool tones (sage green, dusty blue, mauve): our palette is warm. Its flat front view: the room keeps the perspective of the draft. The shop, its signs and its balloons |
+| `lofi.png` | Lo-fi illustration, the cosy style of "lo-fi music" videos | A painted digital illustration with clean shapes, warm light inside against cold blue outside (here, the winter view through the window), string lights, plants, a rug, a cosy clutter | The night: our light is a low winter sun (§3.1). The record shop, the texts of the thumbnail |
+| `3D.png` | 3D render | The look of a rendered 3D scene: worn wood, metal and tiles that look real, one strong light with a visible beam and dust in the air (here, the sun through the panes, with the fire as a second, warmer light) | The dark, dirty atmosphere and its grey tones: our room is warm and sunny. The paper menu, which is part of the game's interface |
+| `Lego.png` | Toy bricks | A room built from plastic toy bricks with studs: shiny plastic, toy figurines | Its bright primary colors (blue, yellow, red): our bricks take the warm palette. The brand's logo and its minifigures (trademarks). The website around it |
 
 - The 3D render is still a flat picture, a PNG that only looks 3D. It is not the real 3D room of §1, which Matthieu builds if there is time. The clickable zones work the same way on the four pictures.
 - Only the pixel-art picture needs integer scaling and `image-rendering: pixelated` (§2, §3.3).
-- The room and the design system are picked together: the icon menu and the side menu sit on the room picture (§4), so their styles must go well together.
+- The room and the design system are picked together: the icon menu and the side menu sit on the room picture (§4), so their styles must go well together. The design system adjusts its palette to the tones of the chosen picture (§6).
 - The four pictures are stored in `design/prototypes/showcase_room/`, one file per style.
 
 ### 3.3 Perspective and clickable zones
@@ -258,7 +267,7 @@ The Custom design system module (Minor, subject p. 12) asks for at least 10 reus
 - Each one shows the 4 v1 pages (§5), built only from its own components, so we judge the style on real pages and not on a list of components.
 - All prototypes share the same page layouts, taken from `design/inspirations/elements_layout/`, and the same icon style, taken from `design/inspirations/icons/` (§6.1). Only the colors, typography and component style change from one prototype to the next.
 - Light theme only: no dark mode.
-- The room picture is not chosen yet (§3), so the prototypes use a mockup room image. The chosen room picture replaces it later.
+- The room picture is not chosen yet (§3), so the prototypes use a mockup room image. The chosen room picture replaces it later, and the prototypes then adjust their colors to its warm tones (§3.2).
 - Prototypes are made in Figma, one file per prototype. The Figma files are the originals; this document keeps their links:
   - Twitter 2008: https://www.figma.com/design/1Z1490G7u4EmAY5Ua873Dx
   - CSS Zen Garden 2003: https://www.figma.com/design/zl26ifbfQtLtE7cjUytsue
