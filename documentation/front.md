@@ -34,7 +34,7 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 - We generate one room picture per style: pixel art, lo-fi illustration, 3D render and toy bricks, then pick one. Pixel art, chosen on Nov 24, becomes one of the four (§3.2).
 - The typewriter on the desk is the hotspot of the Add a content page (§3.1).
 - Whatever its style, the room is a cosy, warm place for a winter cocooning session: a warm palette, the sun through the window and the fire in the fireplace (§3.1). The design system then takes its colors from the tones of the chosen picture (§3.2).
-- A black cat, a cosy armchair and a view of a lake and mountains are added to the draft (§3.1).
+- A black cat and a view of a lake and mountains are added to the draft (§3.1).
 
 ## 1. Why 2D is easier to explain than 3D
 
@@ -112,7 +112,7 @@ The room is one picture. A hand-drawn draft sets what is in the room and where (
 
 ### 3.1 Layout and mood
 
-`design/inspirations/showcase_room/showcase_room_draft.jpeg` is a pencil sketch of the room, with notes in French. Every room picture follows it: the same objects in the same places, plus three things added on Dec 11: a black cat by the fireplace, a cosy armchair next to the desk, and a lake with mountains seen through the window. Its notes are instructions for the picture; they never appear in it.
+`design/inspirations/showcase_room/showcase_room_draft.jpeg` is a pencil sketch of the room, with notes in French. Every room picture follows it: the same objects in the same places, plus two things added on Dec 11: a black cat by the fireplace and a lake with mountains seen through the window. Its notes are instructions for the picture; they never appear in it.
 
 **Mood**
 - A really nice, cosy living room, made for a winter cocooning session. The mood is the same in every style (§3.2), from pixel art to the 3D render.
@@ -132,9 +132,9 @@ The room is one picture. A hand-drawn draft sets what is in the room and where (
 | Left wall, under the painting | A fireplace with a fire burning in it. On its mantelpiece, at about mid-height: an incense holder with a smoking stick, a small seated Buddha statue on a round base, and a candle | Meditation (the objects on the mantelpiece) |
 | Floor, next to the fireplace | A black cat lying down, in the warmth of the fire | None |
 | Back wall, top left | Three small photo frames in a loose group: two side by side, the third under the right one | Photography |
-| Floor, left of the desk | A cosy armchair, between the desk and the fireplace | None |
+| Floor, left of the desk | A vintage desk chair | None |
 | Back wall, centre right | A large window with two leaves and the handles in the middle, 8 panes (4 × 2). A curtain rod across the top, one curtain gathered on the right. Through the panes: a lake, with snowy mountains in the background | None: it is the light source |
-| Under the window, on the left | A wooden desk: knee space on the left, a column of three drawers on the right, a row of drawers under the top. The note asks for a vintage chair | None |
+| Under the window, on the left | A wooden desk: knee space on the left, a column of three drawers on the right, a row of drawers under the top | None |
 | On the desk, on the left | A typewriter with a sheet of paper | Add a content (§5), not a category |
 | Right of the desk | The hi-fi: a turntable on a tall cabinet full of vinyl records, between two speakers on low stands | Music |
 | Right edge, top shelf | A tall bookshelf facing us, from the floor almost to the ceiling, with a flower in a pot on top. Top shelf: a full row of books | Books |
@@ -150,7 +150,7 @@ Each of the 7 categories has one object. The typewriter opens the Add a content 
 - Landscape 16:9, the shape of most computer screens. The draft is on an A4 sheet, a little narrower: the picture keeps its layout and gets a little wider.
 - The two top corners stay calm: the site title and the folded side menu cover the top left corner, the icon menu the top right one (§4). No clickable object under them.
 - One camera angle for the whole room (§3.3).
-- Each clickable object (the 7 category objects and the typewriter) is fully visible: nothing stands in front of it, the cat and the armchair included, and it does not overlap another one, so it gets its own clickable zone. The three shelves of the bookshelf are three zones: they must be clearly apart.
+- Each clickable object (the 7 category objects and the typewriter) is fully visible: nothing stands in front of it, the cat and the chair included, and it does not overlap another one, so it gets its own clickable zone. The three shelves of the bookshelf are three zones: they must be clearly apart.
 - No real brand: no logo, no trademarked character. The draft names Mario, Luigi and a Game Boy: the picture shows generic figurines and a generic handheld console instead.
 
 ### 3.2 Styles: one prototype per style
