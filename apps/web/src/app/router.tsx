@@ -1,6 +1,7 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
 import { contentRoutes } from '../features/content/routes';
 import { identityRoutes } from '../features/identity/routes';
+import { notesRoutes } from '../features/notes/routes';
 import { roomRoutes } from '../features/room/routes';
 import { socialRoutes } from '../features/social/routes';
 import { RootLayout } from './layout/RootLayout';
@@ -28,6 +29,7 @@ export const routes: RouteObject[] = [
           ...roomRoutes,
           ...socialRoutes,
           ...contentRoutes,
+          ...notesRoutes, // EXAMPLE feature, temporary (adding-a-feature.md)
           { path: '*', element: <NotFoundPage /> },
         ],
       },

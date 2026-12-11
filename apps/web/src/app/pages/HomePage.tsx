@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useLoaderData, type LoaderFunctionArgs } from 'react-router';
+import { Link, useLoaderData, type LoaderFunctionArgs } from 'react-router';
 import { APP_NAME, HealthResponseSchema } from '@ft/shared';
 import { api } from '../api/client';
 
@@ -22,6 +22,9 @@ export function HomePage() {
       {/* The product name is a brand: the same in every language */}
       <h1>{APP_NAME}</h1>
       <p>{t('home.apiRunning', { version: health.version })}</p>
+      <p>
+        <Link to="/notes">{t('home.notesLink')}</Link>
+      </p>
     </section>
   );
 }
