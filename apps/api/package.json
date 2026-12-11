@@ -7,7 +7,7 @@
     "build": "prisma generate && nest build",
     "dev": "prisma generate && nest start --watch",
     "start": "node dist/main.js",
-    "typecheck": "prisma generate && tsc --noEmit -p tsconfig.json"
+    "typecheck": "prisma generate --no-hints && tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@ft/shared": "workspace:*",
