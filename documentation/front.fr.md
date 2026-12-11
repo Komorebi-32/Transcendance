@@ -28,9 +28,15 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 
 - Un seul menu latéral mène à toutes les pages du site, sur toutes les pages sauf l'accueil. Sur la page de la pièce, il est replié dans le coin en haut à gauche, à côté du titre du site. Il remplace le menu texte du 24 nov. (§4).
 
+**Décisions (11 déc.)**
+
+- L'image de la pièce suit la mise en page du brouillon dessiné à la main (§3.1).
+- On génère une image de la pièce par style : pixel art, illustration lo-fi, rendu 3D et briques de jeu, puis on en choisit une. Le pixel art, choisi le 24 nov., devient l'un des quatre (§3.2).
+- La machine à écrire posée sur le bureau est le hotspot de la page Ajout d'un contenu (§3.1).
+
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
-**2D (pixel art)**
+**2D (une image plate, quel que soit son style : §3.2)**
 - Modèle : une image de fond + une liste de zones cliquables. Chaque objet (platine vinyle, bibliothèque...) a une position, un label et une page cible.
 - Peu de concepts : coordonnées, mise à l'échelle, événements de survol et de clic.
 - Le debug est visuel (une zone mal placée se voit tout de suite).
@@ -82,7 +88,7 @@ function Room() {
 ```
 
 - Positions en pourcentages + `aspect-ratio` CSS sur le conteneur : les hotspots suivent la taille de l'écran.
-- Effets de survol, d'infobulle et de halo en CSS pur. Le pixel art demande `image-rendering: pixelated`.
+- Effets de survol, d'infobulle et de halo en CSS pur. Le style pixel art demande `image-rendering: pixelated` (§3.2).
 - De vrais boutons DOM : l'accessibilité au clavier et aux lecteurs d'écran marche d'office.
 - React Router pour la navigation. Le même tableau `objects` alimente les catégories du menu latéral (§4).
 
@@ -98,7 +104,63 @@ function Room() {
 - Le contenu d'un canvas est invisible pour les lecteurs d'écran : il faudrait une couche DOM parallèle pour l'accessibilité.
 - Disproportionné pour une showcase room avec des objets cliquables.
 
-## 3. La perspective dans le PNG (aspect pseudo-3D)
+## 3. L'image de la pièce
+
+La pièce est une seule image. Un brouillon dessiné à la main fixe ce qu'il y a dans la pièce et où (§3.1). Quatre modèles de style en donnent quatre versions, et on en choisit une (§3.2). Les zones cliquables suivent ensuite les objets de l'image choisie (§3.3).
+
+### 3.1 Mise en page : le brouillon
+
+`design/inspirations/showcase_room/showcase_room_draft.jpeg` est un croquis au crayon de la pièce, annoté en français. Chaque image de la pièce le suit : les mêmes objets aux mêmes places. Ses notes sont des consignes pour l'image ; elles n'y apparaissent jamais.
+
+**Caméra et lumière**
+- Perspective à un point de fuite : on est dans la pièce, face au mur du fond. Le mur du fond est vu de face, le mur de gauche s'enfonce en biais, et le mur de droite est hors champ.
+- Le plafond n'est qu'une ligne en haut. Le sol occupe le tiers du bas : un parquet en bois, les lames dirigées vers le mur du fond.
+- La lumière, d'après la note du brouillon : « un beau soleil d'automne ou d'hiver qui filtre à travers les carreaux ». Un soleil bas et chaud : des rayons à travers la pièce et des taches de lumière sur le sol. Le feu de la cheminée ajoute une lueur chaude en bas à gauche.
+
+**Les objets, de gauche à droite**
+
+| Où | Objet | Catégorie |
+|---|---|---|
+| Mur de gauche, moitié haute | Un grand tableau impressionniste, au format paysage. La note dit « par exemple » : un autre style de peinture est possible | Peintures |
+| Mur de gauche, sous le tableau | Une cheminée où brûle un feu. Sur son manteau, à mi-hauteur environ : un porte-encens avec un bâton qui fume, une petite statue de Bouddha assis sur un socle rond, et une bougie | Méditation (les objets posés sur le manteau) |
+| Mur du fond, en haut à gauche | Trois petits cadres photo en groupe libre : deux côte à côte, le troisième sous celui de droite | Photographie |
+| Mur du fond, au centre droit | Une grande fenêtre à deux battants, avec les poignées au milieu, 8 carreaux (4 × 2). Une tringle en haut, un rideau rassemblé à droite | Aucune : c'est la source de lumière |
+| Sous la fenêtre, à gauche | Un bureau en bois : un espace pour les jambes à gauche, une colonne de trois tiroirs à droite, une rangée de tiroirs sous le plateau. La note demande une chaise vintage | Aucune |
+| Sur le bureau, à gauche | Une machine à écrire avec une feuille | Ajout d'un contenu (§5), pas une catégorie |
+| À droite du bureau | La chaîne hi-fi : une platine vinyle posée sur un grand meuble rempli de vinyles, entre deux enceintes sur de petits socles | Musique |
+| Bord droit, étagère du haut | Une grande bibliothèque vue de face, du sol presque jusqu'au plafond, avec une fleur en pot dessus. Étagère du haut : une rangée complète de livres | Livres |
+| Bibliothèque, 2e étagère | Un projecteur de cinéma ancien à deux bobines, un pot de pop-corn, et quelques gros livres ou boîtes à droite | Films |
+| Bibliothèque, 3e étagère | Deux petites figurines de jeu vidéo et une console portable | Jeux vidéo |
+| Bibliothèque, 4e étagère | Vide | Aucune |
+| Bibliothèque, en bas, au niveau du sol | Un coffre au trésor : couvercle bombé, planches de bois, une serrure | Coffre au trésor, après les modules (§4) |
+
+Chacune des 7 catégories a un objet. La machine à écrire ouvre la page Ajout d'un contenu, et le coffre attend son hotspot (§4). En mode visiteur, la machine à écrire n'est pas cliquable : les visiteurs n'ajoutent pas de contenus (§5).
+
+**Règles pour chaque image de la pièce**
+- Même mise en page dans tous les styles : seul le style change, pour ne comparer que les styles.
+- Format paysage 16:9, la forme de la plupart des écrans d'ordinateur. Le brouillon est sur une feuille A4, un peu moins large : l'image garde sa mise en page et s'élargit un peu.
+- Les deux coins du haut restent calmes : le titre du site et le menu latéral replié couvrent le coin en haut à gauche, le menu d'icônes celui en haut à droite (§4). Aucun objet cliquable dessous.
+- Un seul angle de caméra pour toute la pièce (§3.3).
+- Chaque objet cliquable (les 7 objets de catégorie et la machine à écrire) est entièrement visible et ne chevauche aucun autre, pour avoir sa propre zone cliquable. Les trois étagères de la bibliothèque sont trois zones : elles doivent être bien séparées.
+- Aucune vraie marque : pas de logo, pas de personnage protégé. Le brouillon cite Mario, Luigi et une Game Boy : l'image montre à la place des figurines et une console portable génériques.
+
+### 3.2 Styles : un prototype par style
+
+Les quatre images de `design/inspirations/showcase_room/design/` sont des modèles de style. Chacune inspire une image de la pièce, avec la mise en page du §3.1. On génère les quatre, on les compare, et on en choisit une (ou on en mélange deux). Comme les captures du §6.1, ce ne sont que des références : rien n'en entre dans le site.
+
+| Fichier | Style | Ce qu'on en prend | Ce qu'on laisse |
+|---|---|---|---|
+| `pixel_art.png` | Pixel art | De gros pixels carrés (le modèle fait 240 × 240 pixels, agrandi 20 fois), une petite palette (14 couleurs : vert sauge et vert olive, bleu gris, mauve, vieux rose, terracotta, crème), des contours prune foncé au lieu du noir, des aplats sans dégradés | Sa vue de face, à plat : la pièce garde la perspective du brouillon. La boutique, ses enseignes et ses ballons |
+| `lofi.png` | Illustration lo-fi, le style douillet des vidéos de musique « lo-fi » | Une illustration numérique peinte aux formes nettes, la lumière chaude de l'intérieur contre le bleu froid du dehors, des guirlandes lumineuses, des plantes, un tapis, un fouillis douillet | La nuit : notre lumière est un soleil bas (§3.1). Le magasin de disques, les textes de la miniature |
+| `3D.png` | Rendu 3D | L'aspect d'une scène 3D rendue : bois usé, métal et carrelage qui ont l'air réels, une seule lumière forte avec un faisceau visible et de la poussière dans l'air (ici, le soleil à travers les carreaux) | L'ambiance sombre et sale : notre pièce est ensoleillée. Le menu en papier, qui fait partie de l'interface du jeu |
+| `Lego.png` | Briques de jeu | Une pièce construite en briques de jeu en plastique à tenons : plastique brillant, couleurs primaires vives (bleu, jaune, rouge), figurines-jouets | Le logo de la marque et ses minifigurines (marques déposées). Le site autour |
+
+- Le rendu 3D reste une image plate, un PNG qui a seulement l'air en 3D. Ce n'est pas la vraie pièce en 3D du §1, que Matthieu construit s'il reste du temps. Les zones cliquables marchent de la même façon sur les quatre images.
+- Seule l'image en pixel art demande une mise à l'échelle entière et `image-rendering: pixelated` (§2, §3.3).
+- La pièce et le design system se choisissent ensemble : le menu d'icônes et le menu latéral sont posés sur l'image de la pièce (§4), donc leurs styles doivent bien aller ensemble.
+- Les quatre images sont rangées dans `design/prototypes/showcase_room/`, un fichier par style.
+
+### 3.3 La perspective et les zones cliquables
 
 - L'image n'est que des pixels : elle peut être dessinée en isométrique, en perspective à un point de fuite ou en vue de trois-quarts. Le code ne change pas.
 - Les objets en biais rentrent mal dans des rectangles. Deux solutions :
@@ -113,12 +175,13 @@ function Room() {
     Les données deviennent `{ id, label, points, route }`. Le `viewBox` garde le tout responsive.
   - Des rectangles avec `clip-path: polygon(...)` (le contour de focus est coupé aussi).
 - Les objets cubiques vus de face peuvent garder de simples rectangles.
+- Dans le brouillon (§3.1), tout ce qui est sur le mur du fond et dans la bibliothèque est vu de face : des rectangles suffisent. Le tableau et la cheminée sont sur le mur de gauche, en biais : il leur faut des polygones.
 
 Points d'attention :
 - **Chevauchement / profondeur :** ordonne les zones de l'arrière vers l'avant dans le DOM, pour que l'objet de devant gagne le clic.
 - **Surbrillance au survol :** il faut soit un PNG découpé par objet, aligné avec le fond, soit un contour / halo CSS sur le polygone.
 - **Cohérence du dessin :** un seul angle de caméra pour toute la pièce (les images générées par IA mélangent souvent les angles).
-- **Mise à l'échelle du pixel art :** évite les facteurs non entiers (flou / déformation), ou exporte en plus haute résolution.
+- **Mise à l'échelle du pixel art (style pixel art seulement) :** évite les facteurs non entiers (flou / déformation), ou exporte en plus haute résolution.
 - **Mobile :** une image large devient petite sur un téléphone, donc le menu latéral y est la navigation principale (§4).
 - **Trouver les coordonnées des polygones :** ouvre l'image dans un éditeur, ou utilise un petit outil qui affiche les positions des clics en pourcentages.
 
@@ -195,7 +258,7 @@ Le module Custom design system (mineur, sujet p. 12) demande au moins 10 composa
 - Chacun montre les 4 pages de la v1 (§5), construites uniquement avec ses propres composants, pour juger le style sur de vraies pages et pas sur une liste de composants.
 - Tous les prototypes partagent les mêmes mises en page, tirées de `design/inspirations/elements_layout/`, et le même style d'icônes, tiré de `design/inspirations/icons/` (§6.1). Seuls les couleurs, la typographie et le style des composants changent d'un prototype à l'autre.
 - Thème clair uniquement : pas de mode sombre.
-- Le dessin de la pièce n'est pas prêt, donc les prototypes utilisent une image de pièce provisoire. La pièce en pixel art la remplace plus tard.
+- L'image de la pièce n'est pas encore choisie (§3), donc les prototypes utilisent une image de pièce provisoire. L'image choisie la remplace plus tard.
 - Les prototypes sont faits dans Figma, un fichier par prototype. Les fichiers Figma sont les originaux ; ce document garde leurs liens :
   - Twitter 2008 : https://www.figma.com/design/1Z1490G7u4EmAY5Ua873Dx
   - CSS Zen Garden 2003 : https://www.figma.com/design/zl26ifbfQtLtE7cjUytsue
@@ -209,7 +272,7 @@ Le module Custom design system (mineur, sujet p. 12) demande au moins 10 composa
 
 ### 6.1 Images d'inspiration
 
-Les images sont dans `design/inspirations/`, dans trois dossiers aux rôles différents. Les captures ne sont que des références : leurs logos, photos et textes n'entrent jamais dans le site.
+Les images sont dans `design/inspirations/`. Trois dossiers aux rôles différents guident les prototypes du design system ; le quatrième, `showcase_room/`, guide l'image de la pièce (§3). Les captures ne sont que des références : leurs logos, photos et textes n'entrent jamais dans le site.
 
 **`design_system_inspirations/` : le style.** Chaque image inspire un prototype : sa palette de couleurs, sa typographie et le style de ses composants, pas sa mise en page ni ses icônes. Il y a 6 images, toutes des captures de sites web de 2003 à 2008 : trois designs du CSS Zen Garden (`CSS_Zen_Garden_2003.png`, `CSS_Zen_Garden_2003_blue.png`, `CSS_Zen_Garden_2003_orange.png`), deux versions de cubadust (`cubadust_2004.png`, `cubadust_2007.png`) et Twitter (`twitter_2008.png`).
 
