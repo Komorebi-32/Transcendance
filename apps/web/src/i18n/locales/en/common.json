@@ -21,5 +21,14 @@
   "actions": {
     "backHome": "Back to the home page",
     "retry": "Try again"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "tooShort_one": "Enter at least {{count}} character.",
+    "tooShort_other": "Enter at least {{count}} characters.",
+    "tooLong_one": "Enter at most {{count}} character.",
+    "tooLong_other": "Enter at most {{count}} characters.",
+    "invalidFormat": "This format is not valid.",
+    "invalid": "This value is not valid."
   }
 }

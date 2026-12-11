@@ -1,8 +1,10 @@
 import i18n from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
+import { z } from 'zod';
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from './languages';
 import { NAMESPACES, resources } from './resources';
+import { validationMessage } from './validation';
 
 // Screen readers pick their voice from <html lang>: keep it in step with the
 // language shown (WCAG 3.1.1). Registered before init, so the first language counts too.
@@ -29,4 +31,6 @@ void i18n
     initAsync: false, // translations are bundled: ready before the first render
   });
 
+// Form checks with Zod (shared schemas included) show their messages in the member's language
+z.config({ customError: (issue) => validationMessage(i18n.t, issue) });
 export default i18n;

@@ -21,5 +21,16 @@
   "actions": {
     "backHome": "Volver al inicio",
     "retry": "Reintentar"
+  },
+  "validation": {
+    "required": "Este campo es obligatorio.",
+    "tooShort_one": "Escribe al menos {{count}} carácter.",
+    "tooShort_many": "Escribe al menos {{count}} de caracteres.",
+    "tooShort_other": "Escribe al menos {{count}} caracteres.",
+    "tooLong_one": "Escribe como máximo {{count}} carácter.",
+    "tooLong_many": "Escribe como máximo {{count}} de caracteres.",
+    "tooLong_other": "Escribe como máximo {{count}} caracteres.",
+    "invalidFormat": "Este formato no es válido.",
+    "invalid": "Este valor no es válido."
   }
 }
