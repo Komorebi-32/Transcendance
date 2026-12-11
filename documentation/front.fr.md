@@ -196,7 +196,9 @@ Le module Custom design system (mineur, sujet p. 12) demande au moins 10 composa
 - Tous les prototypes partagent les mêmes mises en page, tirées de `design/inspirations/elements_layout/`, et le même style d'icônes, tiré de `design/inspirations/icons/` (§6.1). Seuls les couleurs, la typographie et le style des composants changent d'un prototype à l'autre.
 - Thème clair uniquement : pas de mode sombre.
 - Le dessin de la pièce n'est pas prêt, donc les prototypes utilisent une image de pièce provisoire. La pièce en pixel art la remplace plus tard.
-- Les prototypes sont rangés dans le dépôt, dans `design/prototypes/`, un dossier par prototype.
+- Les prototypes sont faits dans Figma, un fichier par prototype. Les fichiers Figma sont les originaux ; ce document garde leurs liens :
+  - Twitter 2008 : https://www.figma.com/design/1Z1490G7u4EmAY5Ua873Dx
+- Chaque fichier a quatre pages : Cover (couverture), Foundations (couleurs, typographie, espacements, effets, icônes), Components (composants) et Screens (les 4 pages de la v1 en version ordinateur, 1440 px de large, et en version mobile, 390 px de large, plus la page de la pièce avec son menu latéral ouvert).
 - L'équipe en choisit un (ou en mélange plusieurs), puis le construit en composants React dans `apps/web`.
 
 ### 6.1 Images d'inspiration

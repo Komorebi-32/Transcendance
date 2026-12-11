@@ -196,7 +196,9 @@ The Custom design system module (Minor, subject p. 12) asks for at least 10 reus
 - All prototypes share the same page layouts, taken from `design/inspirations/elements_layout/`, and the same icon style, taken from `design/inspirations/icons/` (§6.1). Only the colors, typography and component style change from one prototype to the next.
 - Light theme only: no dark mode.
 - The room artwork is not ready, so the prototypes use a mockup room image. The pixel-art room replaces it later.
-- Prototypes are stored in the repository, in `design/prototypes/`, one folder per prototype.
+- Prototypes are made in Figma, one file per prototype. The Figma files are the originals; this document keeps their links:
+  - Twitter 2008: https://www.figma.com/design/1Z1490G7u4EmAY5Ua873Dx
+- Each file has four pages: Cover, Foundations (colors, typography, spacing, effects, icons), Components, and Screens (the 4 v1 pages in a desktop version, 1440 px wide, and a mobile version, 390 px wide, plus the room page with its side menu open).
 - The team picks one (or mixes several), then builds it as React components in `apps/web`.
 
 ### 6.1 Inspiration pictures
