@@ -167,7 +167,7 @@ Les quatre images de `design/inspirations/showcase_room/design/` sont des modèl
 - Le rendu 3D reste une image plate, un PNG qui a seulement l'air en 3D. Ce n'est pas la vraie pièce en 3D du §1, que Matthieu construit s'il reste du temps. Les zones cliquables marchent de la même façon sur les quatre images.
 - Seule l'image en pixel art demande une mise à l'échelle entière et `image-rendering: pixelated` (§2, §3.3).
 - La pièce et le design system se choisissent ensemble : le menu d'icônes et le menu latéral sont posés sur l'image de la pièce (§4), donc leurs styles doivent bien aller ensemble. Le design system ajuste sa palette aux tons de l'image choisie (§6).
-- Les quatre images sont rangées dans `design/prototypes/showcase_room/`, un fichier par style.
+- Les quatre images sont rangées dans `design/prototypes/showcase_room/`, un fichier par style, à côté de `prompts.md` : les quatre prompts qui les génèrent, avec leur mode d'emploi.
 
 ### 3.3 La perspective et les zones cliquables
 
