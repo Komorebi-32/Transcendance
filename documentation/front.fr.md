@@ -34,7 +34,7 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 - On génère une image de la pièce par style : pixel art, illustration lo-fi, rendu 3D et briques de jeu, puis on en choisit une. Le pixel art, choisi le 24 nov., devient l'un des quatre (§3.2).
 - La machine à écrire posée sur le bureau est le hotspot de la page Ajout d'un contenu (§3.1).
 - Quel que soit son style, la pièce est un lieu douillet et chaleureux pour une séance de cocooning en hiver : une palette chaude, le soleil à travers la fenêtre et le feu dans la cheminée (§3.1). Le design system prend ensuite ses couleurs dans les tons de l'image choisie (§3.2).
-- Un chat noir, un fauteuil douillet et une vue sur un lac et des montagnes s'ajoutent au brouillon (§3.1).
+- Un chat noir et une vue sur un lac et des montagnes s'ajoutent au brouillon (§3.1).
 
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
@@ -112,7 +112,7 @@ La pièce est une seule image. Un brouillon dessiné à la main fixe ce qu'il y 
 
 ### 3.1 Mise en page et ambiance
 
-`design/inspirations/showcase_room/showcase_room_draft.jpeg` est un croquis au crayon de la pièce, annoté en français. Chaque image de la pièce le suit : les mêmes objets aux mêmes places, plus trois éléments ajoutés le 11 déc. : un chat noir près de la cheminée, un fauteuil douillet à côté du bureau, et un lac avec des montagnes vu par la fenêtre. Ses notes sont des consignes pour l'image ; elles n'y apparaissent jamais.
+`design/inspirations/showcase_room/showcase_room_draft.jpeg` est un croquis au crayon de la pièce, annoté en français. Chaque image de la pièce le suit : les mêmes objets aux mêmes places, plus deux éléments ajoutés le 11 déc. : un chat noir près de la cheminée et un lac avec des montagnes vu par la fenêtre. Ses notes sont des consignes pour l'image ; elles n'y apparaissent jamais.
 
 **Ambiance**
 - Un salon vraiment agréable et douillet, fait pour une séance de cocooning en hiver. L'ambiance est la même dans tous les styles (§3.2), du pixel art au rendu 3D.
@@ -132,9 +132,9 @@ La pièce est une seule image. Un brouillon dessiné à la main fixe ce qu'il y 
 | Mur de gauche, sous le tableau | Une cheminée où brûle un feu. Sur son manteau, à mi-hauteur environ : un porte-encens avec un bâton qui fume, une petite statue de Bouddha assis sur un socle rond, et une bougie | Méditation (les objets posés sur le manteau) |
 | Sol, à côté de la cheminée | Un chat noir couché, à la chaleur du feu | Aucune |
 | Mur du fond, en haut à gauche | Trois petits cadres photo en groupe libre : deux côte à côte, le troisième sous celui de droite | Photographie |
-| Sol, à gauche du bureau | Un fauteuil douillet, entre le bureau et la cheminée | Aucune |
+| Sol, à gauche du bureau | Une chaise de bureau vintage | Aucune |
 | Mur du fond, au centre droit | Une grande fenêtre à deux battants, avec les poignées au milieu, 8 carreaux (4 × 2). Une tringle en haut, un rideau rassemblé à droite. Par les carreaux : un lac, avec des montagnes enneigées au loin | Aucune : c'est la source de lumière |
-| Sous la fenêtre, à gauche | Un bureau en bois : un espace pour les jambes à gauche, une colonne de trois tiroirs à droite, une rangée de tiroirs sous le plateau. La note demande une chaise vintage | Aucune |
+| Sous la fenêtre, à gauche | Un bureau en bois : un espace pour les jambes à gauche, une colonne de trois tiroirs à droite, une rangée de tiroirs sous le plateau | Aucune |
 | Sur le bureau, à gauche | Une machine à écrire avec une feuille | Ajout d'un contenu (§5), pas une catégorie |
 | À droite du bureau | La chaîne hi-fi : une platine vinyle posée sur un grand meuble rempli de vinyles, entre deux enceintes sur de petits socles | Musique |
 | Bord droit, étagère du haut | Une grande bibliothèque vue de face, du sol presque jusqu'au plafond, avec une fleur en pot dessus. Étagère du haut : une rangée complète de livres | Livres |
@@ -150,7 +150,7 @@ Chacune des 7 catégories a un objet. La machine à écrire ouvre la page Ajout 
 - Format paysage 16:9, la forme de la plupart des écrans d'ordinateur. Le brouillon est sur une feuille A4, un peu moins large : l'image garde sa mise en page et s'élargit un peu.
 - Les deux coins du haut restent calmes : le titre du site et le menu latéral replié couvrent le coin en haut à gauche, le menu d'icônes celui en haut à droite (§4). Aucun objet cliquable dessous.
 - Un seul angle de caméra pour toute la pièce (§3.3).
-- Chaque objet cliquable (les 7 objets de catégorie et la machine à écrire) est entièrement visible : rien ne se tient devant, ni le chat ni le fauteuil, et il ne chevauche aucun autre, pour avoir sa propre zone cliquable. Les trois étagères de la bibliothèque sont trois zones : elles doivent être bien séparées.
+- Chaque objet cliquable (les 7 objets de catégorie et la machine à écrire) est entièrement visible : rien ne se tient devant, ni le chat ni la chaise, et il ne chevauche aucun autre, pour avoir sa propre zone cliquable. Les trois étagères de la bibliothèque sont trois zones : elles doivent être bien séparées.
 - Aucune vraie marque : pas de logo, pas de personnage protégé. Le brouillon cite Mario, Luigi et une Game Boy : l'image montre à la place des figurines et une console portable génériques.
 
 ### 3.2 Styles : un prototype par style
