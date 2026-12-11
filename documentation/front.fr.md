@@ -198,7 +198,13 @@ Le module Custom design system (mineur, sujet p. 12) demande au moins 10 composa
 - Le dessin de la pièce n'est pas prêt, donc les prototypes utilisent une image de pièce provisoire. La pièce en pixel art la remplace plus tard.
 - Les prototypes sont faits dans Figma, un fichier par prototype. Les fichiers Figma sont les originaux ; ce document garde leurs liens :
   - Twitter 2008 : https://www.figma.com/design/1Z1490G7u4EmAY5Ua873Dx
+  - CSS Zen Garden 2003 : https://www.figma.com/design/zl26ifbfQtLtE7cjUytsue
+  - cubadust 2004 : https://www.figma.com/design/mcnYPcC0S7jZoD5dX224Nb
+  - cubadust 2007 : https://www.figma.com/design/A5hCWuuwkBu1sjTwd7NCZE
+  - CSS Zen Garden 2003 Blue : https://www.figma.com/design/nnqHn5dtfOwlhMLVFpMv8n
+  - CSS Zen Garden 2003 Orange : https://www.figma.com/design/mKCTBLlp6DidqvINQvmnFV
 - Chaque fichier a quatre pages : Cover (couverture), Foundations (couleurs, typographie, espacements, effets, icônes), Components (composants) et Screens (les 4 pages de la v1 en version ordinateur, 1440 px de large, et en version mobile, 390 px de large, plus la page de la pièce avec son menu latéral ouvert).
+- Les cinq autres prototypes sont des copies du fichier Twitter 2008, avec leurs propres couleurs, polices et style de composants : ils partagent donc ses composants et ses mises en page. Pour l'instant, ils ne montrent que Welcome et Create and edit profile.
 - L'équipe en choisit un (ou en mélange plusieurs), puis le construit en composants React dans `apps/web`.
 
 ### 6.1 Images d'inspiration
