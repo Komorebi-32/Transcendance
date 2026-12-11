@@ -4,11 +4,11 @@
 
 Les modules que nous avons choisis pour le projet et l'estimation de la charge de travail, pour une équipe de 4. L'analyse de chaque module possible (et la raison pour laquelle les autres n'ont pas été choisis) est dans [modules_analysis.fr.md](modules_analysis.fr.md).
 
-Sources : `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.fr.md](modules_analysis.fr.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, 10 nov. 2026). Dernière mise à jour : 10 déc. 2026.
+Sources : `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.fr.md](modules_analysis.fr.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, 10 nov. 2026). Dernière mise à jour : 11 déc. 2026.
 
 # Modules et charge de travail
 
-Objectif : atteindre les **14 points requis** (majeur = 2, mineur = 1) avec des modules qui collent à notre idée, une **showcase room** où chaque membre partage livres, films, musique, photos, jeux et peintures à travers des objets cliquables, dans une pièce cosy en pixel art 2D. En plus, nous prévoyons **7 points de buffer** : ils protègent les 14 si un module échoue à l'évaluation, et ils rapportent le bonus (5 points au maximum).
+Objectif : atteindre les **14 points requis** (majeur = 2, mineur = 1) avec des modules qui collent à notre idée, une **showcase room** où chaque membre partage livres, films, musique, photos, jeux et peintures à travers des objets cliquables, dans une pièce cosy, dessinée comme une seule image 2D. En plus, nous prévoyons **7 points de buffer** : ils protègent les 14 si un module échoue à l'évaluation, et ils rapportent le bonus (5 points au maximum).
 
 ## 1. Comment lire les estimations
 
@@ -29,7 +29,7 @@ Objectif : atteindre les **14 points requis** (majeur = 2, mineur = 1) avec des 
 | ORM | Mineur | 1 | 1-2 | 1,5 | Accès à la base de données par des modèles typés |
 | Upload et gestion de fichiers | Mineur | 1 | 4-6 | 5 | Photos et œuvres : validation des deux côtés, contrôle d'accès, aperçu, progression, suppression |
 | OAuth 2.0 | Mineur | 1 | 1-3 | 2 | Connexion avec 42 (ou Google, GitHub) |
-| Design system personnalisé | Mineur | 1 | 4-6 | 5 | L'identité cosy en pixel art : 10+ composants réutilisables, palette, typographie, icônes |
+| Design system personnalisé | Mineur | 1 | 4-6 | 5 | L'identité visuelle du site : 10+ composants réutilisables, palette, typographie, icônes |
 | Recherche avancée | Mineur | 1 | 3-4 | 3,5 | Trouver des pièces, des membres et des éléments par catégorie ou par tag, avec filtres, tri et pagination |
 | Reconnaissance et tagging d'images | Mineur | 1 | 3-5 | 4 | Tags automatiques sur les photos et les peintures uploadées, qui alimentent la recherche |
 | **Total** | | **14** | **36-56** | **46** | |
@@ -165,7 +165,7 @@ Environ **20,75 j-p (≈ 125 h) par personne** en moyenne, mais les groupes ne s
 - **Périmètre des notifications.** La formulation dit « all creation, update, and deletion actions ». Définir le périmètre exact, en pensant à la lecture des évaluateurs, avant de le construire.
 - **Conditions du bonus.** Les points de bonus ne comptent qu'une fois les 14 points validés, et chaque module en plus demande une justification dans le README et une vraie valeur produit (§3).
 - **Les modules personnalisés peuvent être refusés** avec 0 point. Aucun n'est dans le plan.
-- **Coût du dessin 2D.** La proposition dit que la 2D demande un bon dessin pour ne pas ressembler à une simple galerie. Prévoir du temps pour l'illustration de la pièce (pas dans les estimations).
+- **Coût du dessin 2D.** La proposition dit que la 2D demande un bon dessin pour ne pas ressembler à une simple galerie. Prévoir du temps pour l'image de la pièce (pas dans les estimations). On la génère dans quatre styles et on en choisit un (voir [front.fr.md](front.fr.md) §3).
 - **Une pièce fixe, c'est peu en soi.** Sans objets à placer, la profondeur du produit vient des contenus : des types et des attributs bien modélisés, l'intégration des médias, la recherche et les tags. C'est là qu'il faut investir.
 - **Une démo multi-utilisateur sans histoire de conflit de disposition.** Montrer la concurrence autrement : des contraintes d'unicité sur les inscriptions et les demandes d'amis, et deux utilisateurs qui ajoutent des contenus ou envoient des messages en même temps, pendant qu'un visiteur voit les mises à jour et les notifications en direct.
 - **Le stretch ne doit pas manger le plan.** La pièce en 3D, le menu galaxie et le coffre au trésor ne commencent qu'une fois les modules core prêts pour la démo.
