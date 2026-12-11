@@ -167,7 +167,7 @@ The four pictures of `design/inspirations/showcase_room/design/` are style model
 - The 3D render is still a flat picture, a PNG that only looks 3D. It is not the real 3D room of §1, which Matthieu builds if there is time. The clickable zones work the same way on the four pictures.
 - Only the pixel-art picture needs integer scaling and `image-rendering: pixelated` (§2, §3.3).
 - The room and the design system are picked together: the icon menu and the side menu sit on the room picture (§4), so their styles must go well together. The design system adjusts its palette to the tones of the chosen picture (§6).
-- The four pictures are stored in `design/prototypes/showcase_room/`, one file per style.
+- The four pictures are stored in `design/prototypes/showcase_room/`, one file per style, next to `prompts.md`: the four prompts that generate them, with how to use them.
 
 ### 3.3 Perspective and clickable zones
 
