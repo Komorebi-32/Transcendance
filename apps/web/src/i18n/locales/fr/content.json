@@ -1,1 +1,10 @@
-{}
+{
+  "upload": {
+    "prompt": "Déposez un fichier ici, ou <browse>parcourez vos fichiers</browse>",
+    "progress": "Envoi de {{name}}",
+    "sent": "{{sent}} sur {{total}}",
+    "done": "{{size}} · envoyé",
+    "remove": "Supprimer",
+    "removeFile": "Supprimer {{name}}"
+  }
+}
