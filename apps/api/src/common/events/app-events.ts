@@ -1,5 +1,5 @@
 import type { Uuid } from '@ft/shared';
-import type { Content } from '../../generated/prisma/client';
+import type { Content, Note } from '../../generated/prisma/client';
 
 /**
  * Internal events between the API's modules: one module announces a change, others react.
@@ -12,4 +12,7 @@ import type { Content } from '../../generated/prisma/client';
 export interface AppEvents {
   /** A content was saved. Emitted by the content module (Samira); broadcast by the social module (Amandine). */
   'content.created': { content: Content; roomId: Uuid; ownerId: Uuid };
+
+  /** EXAMPLE feature, temporary: a note was saved. Emitted by the notes module (Merve); no listener yet. */
+  'note.created': { note: Note };
 }
