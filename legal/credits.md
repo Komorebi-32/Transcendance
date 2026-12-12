@@ -1,5 +1,3 @@
-
-
 Msn messenger icon chat_friends.png
 Msn messenger Icon by Double-J Design on <a href="https://icon-icons.com/authors/42-double-j-design">Icon-Icons.com</a>
 License CC BY 4.0
