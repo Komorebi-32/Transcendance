@@ -146,8 +146,8 @@ Deux éléments ne sont pas dessinés dans le croquis et s'ajoutent dans l'image
 | Sol, à gauche du bureau | Une chaise de bureau vintage | Aucune |
 | Mur du fond, au centre droit | Une grande fenêtre à deux battants, avec les poignées au milieu, 8 carreaux (4 × 2). Une tringle en haut, un rideau rassemblé à droite. Par les carreaux : un lac, avec des montagnes enneigées au loin. Une guirlande lumineuse entoure la fenêtre | Aucune : c'est la source de lumière |
 | Sous la fenêtre, à gauche | Un bureau en bois : un espace pour les jambes à gauche, une colonne de trois tiroirs à droite, une rangée de tiroirs sous le plateau | Aucune |
-| Sur le bureau, à gauche | Une machine à écrire avec une feuille | Ajout d'un contenu (§5), pas une catégorie |
-| Sur le bureau, à droite | Un pot à crayons, une tasse de thé chaud et une petite lampe de bureau | Aucune |
+| Sur le bureau, au milieu, devant | Une machine à écrire avec une feuille | Ajout d'un contenu (§5), pas une catégorie |
+| Sur le bureau, autour de la machine à écrire | Au fond, près du mur : un pot à crayons à gauche, et à droite une lampe vintage à abat-jour frangé (son modèle est `lamp.jpeg`, sans le câble). Devant, juste à droite de la machine à écrire : une tasse de thé chaud | Aucune |
 | À droite du bureau | La chaîne hi-fi : une platine vinyle posée sur un grand meuble rempli de vinyles, entre deux enceintes sur de petits socles | Musique |
 | Bord droit, deux étagères du haut | Une grande bibliothèque vue de face, du sol jusqu'aux trois quarts environ de la hauteur de l'image, avec une fleur en pot dessus. Étagère du haut et 2e étagère : des rangées complètes de livres | Livres (une seule zone pour les deux étagères) |
 | Bibliothèque, 3e étagère | Un projecteur de cinéma ancien à deux bobines, un pot de pop-corn, et quelques DVD de films à droite | Films |
