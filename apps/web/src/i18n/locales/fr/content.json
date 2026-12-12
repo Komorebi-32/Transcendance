@@ -1,4 +1,11 @@
 {
+  "addContent": {
+    "title": "Ajouter un contenu",
+    "file": {
+      "label": "Ajouter un fichier",
+      "hint": "JPG, PNG ou PDF · 10 Mo max"
+    }
+  },
   "upload": {
     "prompt": "Déposez un fichier ici, ou <browse>parcourez vos fichiers</browse>",
     "progress": "Envoi de {{name}}",
