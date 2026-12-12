@@ -37,6 +37,11 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 - A black cat and a view of a lake and mountains are added to the draft (§3.1).
 - The bookshelf changes order from the draft: books on the top two shelves, movies on the 3rd, video games on the 4th (§3.1).
 
+**Decisions (Dec 12)**
+
+- The ceiling is out of the picture: the left wall and the window wall go up to the top edge, for a more immersive room. A new sketch, redrawn from the draft, is now the layout to follow (§3.1).
+- Two rugs, string lights around the window and three objects on the desk (a pot of pencils, a cup of hot tea, a small lamp) are added to the room. The handheld console can look like a Game Boy, without its logo or its name (§3.1).
+
 ## 1. Why 2D is easier to explain than 3D
 
 **2D (a flat picture, whatever its style: §3.2)**
@@ -109,20 +114,25 @@ function Room() {
 
 ## 3. The room picture
 
-The room is one picture. A hand-drawn draft sets what is in the room and where (§3.1). Four style models give four versions of it, and we pick one (§3.2). The clickable zones then follow the objects of the chosen picture (§3.3).
+The room is one picture. A sketch, redrawn from a hand-drawn draft, sets what is in the room and where (§3.1). Four style models give four versions of it, and we pick one (§3.2). The clickable zones then follow the objects of the chosen picture (§3.3).
 
 ### 3.1 Layout and mood
 
-`design/inspirations/showcase_room/showcase_room_draft.jpeg` is a pencil sketch of the room, with notes in French. Every room picture follows it: the same objects in the same places, plus two things added on Dec 11: a black cat by the fireplace and a lake with mountains seen through the window. Only the bookshelf changes: its shelves are in a new order (see the table). Its notes are instructions for the picture; they never appear in it.
+Three pictures in `design/inspirations/showcase_room/` set the layout:
+- `showcase_room_sketch_v2.png` is the layout to follow. Every room picture has the same objects in the same places.
+- `showcase_room_sketch.png` is the first version of the sketch, without the rugs, the cat, the chair, the string lights and the small objects on the desk.
+- `showcase_room_draft.jpeg` is the original pencil draft, with notes in French. The sketch is redrawn from it, with four changes: no ceiling, no notes, the shelves of the bookshelf in their new order (see the table), and a 16:9 format.
+
+Two things are not drawn in the sketch and are added in the picture: the subject of the painting, and the lake with mountains seen through the window.
 
 **Mood**
 - A really nice, cosy living room, made for a winter cocooning session. The mood is the same in every style (§3.2), from pixel art to the 3D render.
 - A cosy, warm palette, with tones such as honey and walnut wood, amber, terracotta, deep red and cream. Cold colors only appear outside, in the winter view through the window: they make the inside feel even warmer.
-- Two warm lights strengthen the mood: the sun rays through the window and the fire in the fireplace.
+- Two warm lights strengthen the mood: the sun rays through the window and the fire in the fireplace. The string lights and the desk lamp only add small glows.
 
 **Camera and light**
 - One-point perspective: we stand in the room, facing the back wall. The back wall is seen from the front, the left wall recedes at an angle, and the right wall is out of view.
-- The ceiling is just a line at the top. The floor fills the bottom third: wooden parquet, the boards running toward the back wall.
+- The two walls fill the picture up to its top edge: the ceiling is out of view, so we feel inside the room. The floor only takes the bottom fifth: wooden parquet, the boards running toward the back wall.
 - Light: a low winter sun. The note on the draft says "a beautiful autumn or winter sun filtering through the panes"; we keep winter. Its rays cross the room and leave patches of light on the floor. The fire adds a warm glow at the bottom left, where the cat lies.
 
 **Objects, from left to right**
@@ -131,27 +141,29 @@ The room is one picture. A hand-drawn draft sets what is in the room and where (
 |---|---|---|
 | Left wall, top half | A large impressionist painting, in landscape format. The note says "for example": another painting style is possible | Paintings |
 | Left wall, under the painting | A fireplace with a fire burning in it. On its mantelpiece, at about mid-height: an incense holder with a smoking stick, a small seated Buddha statue on a round base, and a candle | Meditation (the objects on the mantelpiece) |
-| Floor, next to the fireplace | A black cat lying down, in the warmth of the fire | None |
+| Floor, next to the fireplace | A patterned rug in warm colors, with a black cat lying on it, in the warmth of the fire | None |
 | Back wall, top left | Three small photo frames in a loose group: two side by side, the third under the right one | Photography |
 | Floor, left of the desk | A vintage desk chair | None |
-| Back wall, centre right | A large window with two leaves and the handles in the middle, 8 panes (4 × 2). A curtain rod across the top, one curtain gathered on the right. Through the panes: a lake, with snowy mountains in the background | None: it is the light source |
+| Back wall, centre right | A large window with two leaves and the handles in the middle, 8 panes (4 × 2). A curtain rod across the top, one curtain gathered on the right. Through the panes: a lake, with snowy mountains in the background. String lights hang around the window | None: it is the light source |
 | Under the window, on the left | A wooden desk: knee space on the left, a column of three drawers on the right, a row of drawers under the top | None |
 | On the desk, on the left | A typewriter with a sheet of paper | Add a content (§5), not a category |
+| On the desk, on the right | A pot of pencils, a cup of hot tea and a small desk lamp | None |
 | Right of the desk | The hi-fi: a turntable on a tall cabinet full of vinyl records, between two speakers on low stands | Music |
-| Right edge, top two shelves | A tall bookshelf facing us, from the floor almost to the ceiling, with a flower in a pot on top. Top shelf and 2nd shelf: full rows of books | Books (one zone for the two shelves) |
+| Right edge, top two shelves | A tall bookshelf facing us, from the floor to about three quarters of the height of the picture, with a flower in a pot on top. Top shelf and 2nd shelf: full rows of books | Books (one zone for the two shelves) |
 | Bookshelf, 3rd shelf | A vintage film projector with two reels, a popcorn bucket, and a few movie DVDs on the right | Movies |
-| Bookshelf, 4th shelf | Two small video game figurines and a handheld game console | Video games |
+| Bookshelf, 4th shelf | Two small video game figurines and a handheld game console that looks like a Game Boy | Video games |
 | Bookshelf, bottom, at floor level | A treasure chest: domed lid, wooden boards, a lock | Treasure chest, after the modules (§4) |
+| Floor, bottom right | A second patterned rug, in the same warm colors | None |
 
 Each of the 7 categories has one object. The typewriter opens the Add a content page, and the chest waits for its hotspot (§4). In visitor mode the typewriter is not clickable: visitors do not add contents (§5).
 
 **Rules for every room picture**
 - Same layout in every style: only the style changes, so we compare styles and nothing else.
-- Landscape 16:9, the shape of most computer screens. The draft is on an A4 sheet, a little narrower: the picture keeps its layout and gets a little wider.
+- Landscape 16:9, the shape of most computer screens. The sketch is already in this format.
 - The two top corners stay calm: the site title and the folded side menu cover the top left corner, the icon menu the top right one (§4). No clickable object under them.
 - One camera angle for the whole room (§3.3).
 - Each clickable object (the 7 category objects and the typewriter) is fully visible: nothing stands in front of it, the cat and the chair included, and it does not overlap another one, so it gets its own clickable zone. The bookshelf holds three zones: books (the top two shelves), movies and video games. They must be clearly apart.
-- No real brand: no logo, no trademarked character. The draft names Mario, Luigi and a Game Boy: the picture shows generic figurines and a generic handheld console instead. Book spines and DVD cases show no real titles.
+- No logo, no brand name, no trademarked character. The draft names Mario and Luigi: the picture shows generic figurines instead. The handheld console can look like a Game Boy, without its logo or its name. Book spines and DVD cases are blank.
 
 ### 3.2 Styles: one prototype per style
 
@@ -159,7 +171,7 @@ The four pictures of `design/inspirations/showcase_room/design/` are style model
 
 | File | Style | Take from it | Leave out |
 |---|---|---|---|
-| `pixel_art.png` | Pixel art | Big square pixels (the model is 240 × 240 pixels, scaled up 20 times), a small palette (the model has 14 colors), flat colors without gradients, dark plum outlines instead of black | Its cool tones (sage green, dusty blue, mauve): our palette is warm. Its flat front view: the room keeps the perspective of the draft. The shop, its signs and its balloons |
+| `pixel_art.png` | Pixel art | Big square pixels (the model is 240 × 240 pixels, scaled up 20 times), a small palette (the model has 14 colors), flat colors without gradients, dark plum outlines instead of black | Its cool tones (sage green, dusty blue, mauve): our palette is warm. Its flat front view: the room keeps the perspective of the sketch. The shop, its signs and its balloons |
 | `lofi.png` | Lo-fi illustration, the cosy style of "lo-fi music" videos | A painted digital illustration with clean shapes, warm light inside against cold blue outside (here, the winter view through the window), string lights, plants, a rug, a cosy clutter | The night: our light is a low winter sun (§3.1). The record shop, the texts of the thumbnail |
 | `3D.png` | 3D render | The look of a rendered 3D scene: worn wood, metal and tiles that look real, one strong light with a visible beam and dust in the air (here, the sun through the panes, with the fire as a second, warmer light) | The dark, dirty atmosphere and its grey tones: our room is warm and sunny. The paper menu, which is part of the game's interface |
 | `Lego.png` | Toy bricks | A room built from plastic toy bricks with studs: shiny plastic, toy figurines | Its bright primary colors (blue, yellow, red): our bricks take the warm palette. The brand's logo and its minifigures (trademarks). The website around it |
@@ -184,7 +196,7 @@ The four pictures of `design/inspirations/showcase_room/design/` are style model
     Data becomes `{ id, label, points, route }`. The `viewBox` keeps it responsive.
   - Rectangles with `clip-path: polygon(...)` (the focus outline gets clipped too).
 - Boxy objects seen from the front can keep plain rectangles.
-- In the draft (§3.1), everything on the back wall and in the bookshelf faces us: rectangles are enough. The painting and the fireplace stand on the left wall, at an angle: they need polygons.
+- In the sketch (§3.1), everything on the back wall and in the bookshelf faces us: rectangles are enough. The painting and the fireplace stand on the left wall, at an angle: they need polygons.
 
 Things to watch:
 - **Overlap / depth:** order the zones back to front in the DOM so the front object wins the click.

@@ -37,6 +37,11 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 - Un chat noir et une vue sur un lac et des montagnes s'ajoutent au brouillon (§3.1).
 - La bibliothèque change d'ordre par rapport au brouillon : des livres sur les deux étagères du haut, les films sur la 3e, les jeux vidéo sur la 4e (§3.1).
 
+**Décisions (12 déc.)**
+
+- Le plafond sort de l'image : le mur de gauche et le mur de la fenêtre montent jusqu'au bord du haut, pour une pièce plus immersive. Un nouveau croquis, redessiné à partir du brouillon, est désormais la mise en page à suivre (§3.1).
+- Deux tapis, une guirlande lumineuse autour de la fenêtre et trois objets sur le bureau (un pot à crayons, une tasse de thé chaud, une petite lampe) s'ajoutent à la pièce. La console portable peut ressembler à une Game Boy, sans son logo ni son nom (§3.1).
+
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
 **2D (une image plate, quel que soit son style : §3.2)**
@@ -109,20 +114,25 @@ function Room() {
 
 ## 3. L'image de la pièce
 
-La pièce est une seule image. Un brouillon dessiné à la main fixe ce qu'il y a dans la pièce et où (§3.1). Quatre modèles de style en donnent quatre versions, et on en choisit une (§3.2). Les zones cliquables suivent ensuite les objets de l'image choisie (§3.3).
+La pièce est une seule image. Un croquis, redessiné à partir d'un brouillon fait à la main, fixe ce qu'il y a dans la pièce et où (§3.1). Quatre modèles de style en donnent quatre versions, et on en choisit une (§3.2). Les zones cliquables suivent ensuite les objets de l'image choisie (§3.3).
 
 ### 3.1 Mise en page et ambiance
 
-`design/inspirations/showcase_room/showcase_room_draft.jpeg` est un croquis au crayon de la pièce, annoté en français. Chaque image de la pièce le suit : les mêmes objets aux mêmes places, plus deux éléments ajoutés le 11 déc. : un chat noir près de la cheminée et un lac avec des montagnes vu par la fenêtre. Seule la bibliothèque change : ses étagères sont dans un nouvel ordre (voir le tableau). Ses notes sont des consignes pour l'image ; elles n'y apparaissent jamais.
+Trois images de `design/inspirations/showcase_room/` fixent la mise en page :
+- `showcase_room_sketch_v2.png` est la mise en page à suivre. Chaque image de la pièce a les mêmes objets aux mêmes places.
+- `showcase_room_sketch.png` est la première version du croquis, sans les tapis, le chat, la chaise, la guirlande lumineuse et les petits objets du bureau.
+- `showcase_room_draft.jpeg` est le brouillon d'origine au crayon, annoté en français. Le croquis est redessiné à partir de lui, avec quatre changements : pas de plafond, pas de notes, les étagères de la bibliothèque dans leur nouvel ordre (voir le tableau), et un format 16:9.
+
+Deux éléments ne sont pas dessinés dans le croquis et s'ajoutent dans l'image : le sujet du tableau, et le lac avec des montagnes vu par la fenêtre.
 
 **Ambiance**
 - Un salon vraiment agréable et douillet, fait pour une séance de cocooning en hiver. L'ambiance est la même dans tous les styles (§3.2), du pixel art au rendu 3D.
 - Une palette douillette et chaude, avec des tons comme le bois couleur miel et le noyer, l'ambre, la terracotta, le rouge profond et la crème. Les couleurs froides n'apparaissent que dehors, dans la vue d'hiver par la fenêtre : elles rendent l'intérieur encore plus chaleureux.
-- Deux lumières chaudes renforcent l'ambiance : les rayons du soleil à travers la fenêtre et le feu dans la cheminée.
+- Deux lumières chaudes renforcent l'ambiance : les rayons du soleil à travers la fenêtre et le feu dans la cheminée. La guirlande et la lampe du bureau n'ajoutent que de petites lueurs.
 
 **Caméra et lumière**
 - Perspective à un point de fuite : on est dans la pièce, face au mur du fond. Le mur du fond est vu de face, le mur de gauche s'enfonce en biais, et le mur de droite est hors champ.
-- Le plafond n'est qu'une ligne en haut. Le sol occupe le tiers du bas : un parquet en bois, les lames dirigées vers le mur du fond.
+- Les deux murs remplissent l'image jusqu'à son bord du haut : le plafond est hors champ, pour se sentir dans la pièce. Le sol n'occupe que le cinquième du bas : un parquet en bois, les lames dirigées vers le mur du fond.
 - La lumière : un soleil d'hiver bas. La note du brouillon dit « un beau soleil d'automne ou d'hiver qui filtre à travers les carreaux » ; on garde l'hiver. Ses rayons traversent la pièce et laissent des taches de lumière sur le sol. Le feu ajoute une lueur chaude en bas à gauche, là où le chat est couché.
 
 **Les objets, de gauche à droite**
@@ -131,27 +141,29 @@ La pièce est une seule image. Un brouillon dessiné à la main fixe ce qu'il y 
 |---|---|---|
 | Mur de gauche, moitié haute | Un grand tableau impressionniste, au format paysage. La note dit « par exemple » : un autre style de peinture est possible | Peintures |
 | Mur de gauche, sous le tableau | Une cheminée où brûle un feu. Sur son manteau, à mi-hauteur environ : un porte-encens avec un bâton qui fume, une petite statue de Bouddha assis sur un socle rond, et une bougie | Méditation (les objets posés sur le manteau) |
-| Sol, à côté de la cheminée | Un chat noir couché, à la chaleur du feu | Aucune |
+| Sol, à côté de la cheminée | Un tapis à motifs aux couleurs chaudes, avec un chat noir couché dessus, à la chaleur du feu | Aucune |
 | Mur du fond, en haut à gauche | Trois petits cadres photo en groupe libre : deux côte à côte, le troisième sous celui de droite | Photographie |
 | Sol, à gauche du bureau | Une chaise de bureau vintage | Aucune |
-| Mur du fond, au centre droit | Une grande fenêtre à deux battants, avec les poignées au milieu, 8 carreaux (4 × 2). Une tringle en haut, un rideau rassemblé à droite. Par les carreaux : un lac, avec des montagnes enneigées au loin | Aucune : c'est la source de lumière |
+| Mur du fond, au centre droit | Une grande fenêtre à deux battants, avec les poignées au milieu, 8 carreaux (4 × 2). Une tringle en haut, un rideau rassemblé à droite. Par les carreaux : un lac, avec des montagnes enneigées au loin. Une guirlande lumineuse entoure la fenêtre | Aucune : c'est la source de lumière |
 | Sous la fenêtre, à gauche | Un bureau en bois : un espace pour les jambes à gauche, une colonne de trois tiroirs à droite, une rangée de tiroirs sous le plateau | Aucune |
 | Sur le bureau, à gauche | Une machine à écrire avec une feuille | Ajout d'un contenu (§5), pas une catégorie |
+| Sur le bureau, à droite | Un pot à crayons, une tasse de thé chaud et une petite lampe de bureau | Aucune |
 | À droite du bureau | La chaîne hi-fi : une platine vinyle posée sur un grand meuble rempli de vinyles, entre deux enceintes sur de petits socles | Musique |
-| Bord droit, deux étagères du haut | Une grande bibliothèque vue de face, du sol presque jusqu'au plafond, avec une fleur en pot dessus. Étagère du haut et 2e étagère : des rangées complètes de livres | Livres (une seule zone pour les deux étagères) |
+| Bord droit, deux étagères du haut | Une grande bibliothèque vue de face, du sol jusqu'aux trois quarts environ de la hauteur de l'image, avec une fleur en pot dessus. Étagère du haut et 2e étagère : des rangées complètes de livres | Livres (une seule zone pour les deux étagères) |
 | Bibliothèque, 3e étagère | Un projecteur de cinéma ancien à deux bobines, un pot de pop-corn, et quelques DVD de films à droite | Films |
-| Bibliothèque, 4e étagère | Deux petites figurines de jeu vidéo et une console portable | Jeux vidéo |
+| Bibliothèque, 4e étagère | Deux petites figurines de jeu vidéo et une console portable qui ressemble à une Game Boy | Jeux vidéo |
 | Bibliothèque, en bas, au niveau du sol | Un coffre au trésor : couvercle bombé, planches de bois, une serrure | Coffre au trésor, après les modules (§4) |
+| Sol, en bas à droite | Un second tapis à motifs, aux mêmes couleurs chaudes | Aucune |
 
 Chacune des 7 catégories a un objet. La machine à écrire ouvre la page Ajout d'un contenu, et le coffre attend son hotspot (§4). En mode visiteur, la machine à écrire n'est pas cliquable : les visiteurs n'ajoutent pas de contenus (§5).
 
 **Règles pour chaque image de la pièce**
 - Même mise en page dans tous les styles : seul le style change, pour ne comparer que les styles.
-- Format paysage 16:9, la forme de la plupart des écrans d'ordinateur. Le brouillon est sur une feuille A4, un peu moins large : l'image garde sa mise en page et s'élargit un peu.
+- Format paysage 16:9, la forme de la plupart des écrans d'ordinateur. Le croquis est déjà à ce format.
 - Les deux coins du haut restent calmes : le titre du site et le menu latéral replié couvrent le coin en haut à gauche, le menu d'icônes celui en haut à droite (§4). Aucun objet cliquable dessous.
 - Un seul angle de caméra pour toute la pièce (§3.3).
 - Chaque objet cliquable (les 7 objets de catégorie et la machine à écrire) est entièrement visible : rien ne se tient devant, ni le chat ni la chaise, et il ne chevauche aucun autre, pour avoir sa propre zone cliquable. La bibliothèque porte trois zones : les livres (les deux étagères du haut), les films et les jeux vidéo. Elles doivent être bien séparées.
-- Aucune vraie marque : pas de logo, pas de personnage protégé. Le brouillon cite Mario, Luigi et une Game Boy : l'image montre à la place des figurines et une console portable génériques. Les dos des livres et les boîtiers de DVD ne montrent aucun vrai titre.
+- Pas de logo, pas de nom de marque, pas de personnage protégé. Le brouillon cite Mario et Luigi : l'image montre à la place des figurines génériques. La console portable peut ressembler à une Game Boy, sans son logo ni son nom. Les dos des livres et les boîtiers de DVD restent vierges.
 
 ### 3.2 Styles : un prototype par style
 
@@ -159,7 +171,7 @@ Les quatre images de `design/inspirations/showcase_room/design/` sont des modèl
 
 | Fichier | Style | Ce qu'on en prend | Ce qu'on laisse |
 |---|---|---|---|
-| `pixel_art.png` | Pixel art | De gros pixels carrés (le modèle fait 240 × 240 pixels, agrandi 20 fois), une petite palette (le modèle a 14 couleurs), des aplats sans dégradés, des contours prune foncé au lieu du noir | Ses tons froids (vert sauge, bleu gris, mauve) : notre palette est chaude. Sa vue de face, à plat : la pièce garde la perspective du brouillon. La boutique, ses enseignes et ses ballons |
+| `pixel_art.png` | Pixel art | De gros pixels carrés (le modèle fait 240 × 240 pixels, agrandi 20 fois), une petite palette (le modèle a 14 couleurs), des aplats sans dégradés, des contours prune foncé au lieu du noir | Ses tons froids (vert sauge, bleu gris, mauve) : notre palette est chaude. Sa vue de face, à plat : la pièce garde la perspective du croquis. La boutique, ses enseignes et ses ballons |
 | `lofi.png` | Illustration lo-fi, le style douillet des vidéos de musique « lo-fi » | Une illustration numérique peinte aux formes nettes, la lumière chaude de l'intérieur contre le bleu froid du dehors (ici, la vue d'hiver par la fenêtre), des guirlandes lumineuses, des plantes, un tapis, un fouillis douillet | La nuit : notre lumière est un soleil d'hiver bas (§3.1). Le magasin de disques, les textes de la miniature |
 | `3D.png` | Rendu 3D | L'aspect d'une scène 3D rendue : bois usé, métal et carrelage qui ont l'air réels, une seule lumière forte avec un faisceau visible et de la poussière dans l'air (ici, le soleil à travers les carreaux, avec le feu comme seconde lumière, plus chaude) | L'ambiance sombre et sale, et ses tons gris : notre pièce est chaude et ensoleillée. Le menu en papier, qui fait partie de l'interface du jeu |
 | `Lego.png` | Briques de jeu | Une pièce construite en briques de jeu en plastique à tenons : plastique brillant, figurines-jouets | Ses couleurs primaires vives (bleu, jaune, rouge) : nos briques prennent la palette chaude. Le logo de la marque et ses minifigurines (marques déposées). Le site autour |
@@ -184,7 +196,7 @@ Les quatre images de `design/inspirations/showcase_room/design/` sont des modèl
     Les données deviennent `{ id, label, points, route }`. Le `viewBox` garde le tout responsive.
   - Des rectangles avec `clip-path: polygon(...)` (le contour de focus est coupé aussi).
 - Les objets cubiques vus de face peuvent garder de simples rectangles.
-- Dans le brouillon (§3.1), tout ce qui est sur le mur du fond et dans la bibliothèque est vu de face : des rectangles suffisent. Le tableau et la cheminée sont sur le mur de gauche, en biais : il leur faut des polygones.
+- Dans le croquis (§3.1), tout ce qui est sur le mur du fond et dans la bibliothèque est vu de face : des rectangles suffisent. Le tableau et la cheminée sont sur le mur de gauche, en biais : il leur faut des polygones.
 
 Points d'attention :
 - **Chevauchement / profondeur :** ordonne les zones de l'arrière vers l'avant dans le DOM, pour que l'objet de devant gagne le clic.
