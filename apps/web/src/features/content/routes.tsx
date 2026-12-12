@@ -1,7 +1,8 @@
 import type { RouteObject } from 'react-router';
+import { AddContentPage } from './AddContentPage';
 
 /**
  * Pages of group D (Samira): content lists, details, add and edit.
  * Add your routes here: app/router.tsx already includes this list, inside the shared layout.
  */
-export const contentRoutes: RouteObject[] = [];
+export const contentRoutes: RouteObject[] = [{ path: 'content/new', element: <AddContentPage /> }];
