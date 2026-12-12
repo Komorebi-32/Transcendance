@@ -7,7 +7,7 @@ Four prompts for the room picture, one per style ([front.md](../../../documentat
 - With a tool that takes text only (Figma `generate_image`), delete the first paragraph, the one that starts with "Two images are attached".
 - Format: 16:9, for example 1920 × 1080, or the closest size the tool offers.
 - Save each result in this folder, under the name given above its prompt.
-- The current `lofi.png` (Dec 12, Nano Banana 2.1) comes from the first version of the sketch and of its prompt: it does not have the objects added since on the desk.
+- `old/lofi_old.png` and `old/3d_render_old.png` (Dec 12, Nano Banana 2.1) come from earlier versions of the sketch and of their prompt: their desk is different, and the 3D one looks like a modern render.
 - Pixel art: image models draw pixels of uneven sizes. The result is cleaned up afterwards: shrunk to 480 × 270, cut down to its palette, then enlarged 4 times.
 - If a picture misses an object or shows text, ask the tool to fix that one thing (for example "remove the titles on the DVD cases") rather than rewriting the prompt.
 
