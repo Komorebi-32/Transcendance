@@ -1,1 +1,10 @@
-{}
+{
+  "upload": {
+    "prompt": "Suelta un archivo aquí o <browse>explora tus archivos</browse>",
+    "progress": "Subiendo {{name}}",
+    "sent": "{{sent}} de {{total}}",
+    "done": "{{size}} · subido",
+    "remove": "Eliminar",
+    "removeFile": "Eliminar {{name}}"
+  }
+}
