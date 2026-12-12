@@ -146,8 +146,8 @@ Two things are not drawn in the sketch and are added in the picture: the subject
 | Floor, left of the desk | A vintage desk chair | None |
 | Back wall, centre right | A large window with two leaves and the handles in the middle, 8 panes (4 × 2). A curtain rod across the top, one curtain gathered on the right. Through the panes: a lake, with snowy mountains in the background. String lights hang around the window | None: it is the light source |
 | Under the window, on the left | A wooden desk: knee space on the left, a column of three drawers on the right, a row of drawers under the top | None |
-| On the desk, on the left | A typewriter with a sheet of paper | Add a content (§5), not a category |
-| On the desk, on the right | A pot of pencils, a cup of hot tea and a small desk lamp | None |
+| On the desk, in the middle, in front | A typewriter with a sheet of paper | Add a content (§5), not a category |
+| On the desk, around the typewriter | At the back, close to the wall: a pot of pencils on the left, and on the right a vintage lamp with a fringed shade (its model is `lamp.jpeg`, without the cable). In front, just to the right of the typewriter: a cup of hot tea | None |
 | Right of the desk | The hi-fi: a turntable on a tall cabinet full of vinyl records, between two speakers on low stands | Music |
 | Right edge, top two shelves | A tall bookshelf facing us, from the floor to about three quarters of the height of the picture, with a flower in a pot on top. Top shelf and 2nd shelf: full rows of books | Books (one zone for the two shelves) |
 | Bookshelf, 3rd shelf | A vintage film projector with two reels, a popcorn bucket, and a few movie DVDs on the right | Movies |
