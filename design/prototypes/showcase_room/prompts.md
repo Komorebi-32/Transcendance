@@ -81,7 +81,7 @@ Style: a cozy lo-fi illustration, like the artwork of lo-fi music videos. A pain
 
 ## 3. 3D render
 
-Style model: `design/inspirations/showcase_room/design/3D.png`. Save as: `3d_render.png`.
+Style model: `design/inspirations/showcase_room/design/3D.png`. Save as: `3D_render.png`.
 
 ```text
 Two images are attached. Image 1 is a pencil sketch of the room: follow its layout, its camera angle and the place of every object, but draw a finished picture, not a sketch. The subject of the painting and the view through the window are not in the sketch: add them as described below. The piece of furniture on the left is a fireplace, and the leaf-like shapes inside it are flames on logs. Image 2 is a style reference only: take its way of drawing, not its subject, its layout or its colors.
@@ -115,7 +115,7 @@ Style: real-time 3D graphics from a PC video game of 2002, like a screenshot tak
 
 ## 4. Toy bricks
 
-Style model: `design/inspirations/showcase_room/design/Lego.png`. Save as: `toy_bricks.png`.
+Style model: `design/inspirations/showcase_room/design/Lego.png`. Save as: `lego.png`.
 
 ```text
 Two images are attached. Image 1 is a pencil sketch of the room: follow its layout, its camera angle and the place of every object, but draw a finished picture, not a sketch. The subject of the painting and the view through the window are not in the sketch: add them as described below. The piece of furniture on the left is a fireplace, and the leaf-like shapes inside it are flames on logs. Image 2 is a style reference only: take its way of drawing, not its subject, its layout or its colors.
