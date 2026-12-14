@@ -226,3 +226,19 @@ model Message {
   @@index([recipientId, readAt])
   @@map("messages")
 }
+
+
+// ── EXAMPLE feature, group A (Merve): temporary ─────────────────────────────
+// The reference for documentation/platform/adding-a-feature.md. Removed (with a
+// migration) once every group has a real module to point to.
+
+model Note {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  /// Up to 280 characters, also checked by CreateNoteSchema in @ft/shared
+  text      String   @db.VarChar(280)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  /// The list is sorted by date, newest first
+  @@index([createdAt])
+  @@map("notes")
+}

@@ -121,7 +121,7 @@ Les groupes viennent de [modules_and_workload.fr.md](documentation/modules_and_w
 | `auth` | Inscription et connexion par email et mot de passe, sessions | B |
 | `oauth` | Connexion avec 42 | B |
 | `2fa` | Deuxième étape de connexion avec un code TOTP | B |
-| `profile` | Page de profil, modification du profil, avatar | B |
+| `profile` | Page de profil, modification du profil, avatar | C |
 | `ui` | Design system : composants, palette, typographie, icônes | B |
 | `room` | Page de la pièce, hotspots, menu texte | B |
 | `ws` | Hub WebSocket, présence, mises à jour en direct | C |

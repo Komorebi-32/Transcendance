@@ -8,4 +8,5 @@ export * from './common';
 export * from './enums';
 export * from './errors';
 export * from './health';
+export * from './notes'; // EXAMPLE feature, temporary (adding-a-feature.md)
 export * from './ws-events';

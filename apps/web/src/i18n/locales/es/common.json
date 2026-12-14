@@ -1,0 +1,59 @@
+{
+  "language": {
+    "label": "Idioma"
+  },
+  "home": {
+    "apiRunning": "API: en marcha (versión {{version}})",
+    "notesLink": "Funcionalidad de ejemplo: notas"
+  },
+  "footer": {
+    "label": "Información legal",
+    "privacy": "Política de privacidad",
+    "terms": "Términos del servicio"
+  },
+  "loading": "Cargando…",
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "Esta página no existe, o se ha movido."
+  },
+  "errorPage": {
+    "title": "Algo ha fallado"
+  },
+  "actions": {
+    "backHome": "Volver al inicio",
+    "retry": "Reintentar"
+  },
+  "validation": {
+    "required": "Este campo es obligatorio.",
+    "tooShort_one": "Escribe al menos {{count}} carácter.",
+    "tooShort_many": "Escribe al menos {{count}} de caracteres.",
+    "tooShort_other": "Escribe al menos {{count}} caracteres.",
+    "tooLong_one": "Escribe como máximo {{count}} carácter.",
+    "tooLong_many": "Escribe como máximo {{count}} de caracteres.",
+    "tooLong_other": "Escribe como máximo {{count}} caracteres.",
+    "invalidFormat": "Este formato no es válido.",
+    "invalid": "Este valor no es válido."
+  },
+  "notes": {
+    "title": "Notas (ejemplo)",
+    "intro": "Una funcionalidad de ejemplo para desarrolladores: publica una nota corta y aparecerá en la lista.",
+    "form": {
+      "label": "Tu nota",
+      "hint_one": "Hasta {{count}} carácter.",
+      "hint_many": "Hasta {{count}} de caracteres.",
+      "hint_other": "Hasta {{count}} caracteres.",
+      "submit": "Publicar",
+      "sending": "Publicando…"
+    },
+    "list": {
+      "count_one": "{{count}} nota",
+      "count_many": "{{count}} de notas",
+      "count_other": "{{count}} notas",
+      "empty": "Todavía no hay notas.",
+      "pages": "Páginas",
+      "page": "Página {{page}} de {{pageCount}}",
+      "previous": "Página anterior",
+      "next": "Página siguiente"
+    }
+  }
+}

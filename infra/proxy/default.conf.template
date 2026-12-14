@@ -47,7 +47,18 @@ server {
     root  /usr/share/nginx/html;
     index index.html;
 
+    # Built files have a fingerprint in their name (index-CL4UYSir.js): a new build
+    # gives new names, so browsers may keep them for a year. A missing one is a 404,
+    # never index.html.
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        try_files $uri =404;
+    }
+
+    # index.html (and every client-side route) must be checked on each visit,
+    # or browsers keep running an old build after a deploy.
     location / {
+        add_header Cache-Control "no-cache";
         try_files $uri $uri/ /index.html;
     }
 }

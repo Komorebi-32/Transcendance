@@ -121,7 +121,7 @@ The groups come from [modules_and_workload.md](documentation/modules_and_workloa
 | `auth` | Email and password sign-up and login, sessions | B |
 | `oauth` | Login with 42 | B |
 | `2fa` | Second login step with a TOTP code | B |
-| `profile` | Profile page, profile editing, avatar | B |
+| `profile` | Profile page, profile editing, avatar | C |
 | `ui` | Design system: components, palette, typography, icons | B |
 | `room` | Room page, hotspots, text menu | B |
 | `ws` | WebSocket hub, presence, live updates | C |

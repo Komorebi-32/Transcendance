@@ -4,7 +4,7 @@
 
 The modules we chose for the project and the estimated workload, for a team of 4. The analysis of every possible module (and why the others were not chosen) is in [modules_analysis.md](modules_analysis.md).
 
-Sources: `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.md](modules_analysis.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, Nov 10 2026). Last update: Nov 24 2026.
+Sources: `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.md](modules_analysis.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, Nov 10 2026). Last update: Dec 10 2026.
 
 # Modules and workload
 
@@ -46,7 +46,7 @@ The proposal planned an Advanced 3D room (2 pts). We build the room in 2D, so Ad
 | Additional browsers | Minor | 1 | 2-3 | 2.5 | Full support for 2 more browsers (e.g. Firefox, Safari), limits documented |
 | Notification system | Minor | 1 | 3-4 | 3.5 | A notification for every create, update and delete action, shown live. Scope to agree first |
 | Two-factor authentication (2FA) | Minor | 1 | 2-3 | 2.5 | A second login step with a code from an authenticator app (TOTP) |
-| Content moderation AI | Minor | 1 | 3-5 | 4 | Uploads and texts checked automatically; flagged content hidden, author warned |
+| Content moderation AI | Minor | 1 | 3-5 | 4 | Chat messages, profile texts and content texts checked by AI before being saved; a flagged text is refused and its author warned. No image check |
 | **Total** | | **7** | **18-25** | **21** | |
 
 ### 2.3 Stretch: only if there is time (not counted)
@@ -55,6 +55,7 @@ The proposal planned an Advanced 3D room (2 pts). We build the room in 2D, so Ad
 |---|---|---|---|---|---|
 | Advanced 3D graphics: a 3D version of the room | Major | 2 | 15-25 (≈ 20) | Matthieu | Reuses the hotspot data of the 2D room. Start only once the core is demo-ready. See §3 for when it actually adds points. |
 | Galaxy menu | not a module | - | not estimated | - | Animated menu where the category icons orbit like planets. The MVP ships a simple text menu (see [front.md](front.md)). |
+| Treasure chest | not a module | - | not estimated | - | Members add their own categories. The MVP ships the 7 fixed categories (see [front.md](front.md)). |
 
 ## 3. Bonus rules and how we use the buffer
 
@@ -69,7 +70,7 @@ What it means for us (our reading of the rules):
 - If every module passes, 5 buffer points count as bonus and **2 are spare**.
 - If a module fails, the buffer first fills the 14 points, and the rest still counts as bonus. We can lose up to 2 points (one Major or two Minors) and still reach 14 + 5.
 - The 3D stretch (2 pts) only adds points if fewer than 5 extra points are validated. It is a product choice more than a points choice.
-- Each buffer module needs a README justification in product terms. Ours have one: protecting personal data (GDPR), protecting accounts (2FA), keeping public uploads clean (moderation), following activity (notifications), reaching more members (languages, browsers, mobile app).
+- Each buffer module needs a README justification in product terms. Ours have one: protecting personal data (GDPR), protecting accounts (2FA), keeping the chat and the public texts clean (moderation), following activity (notifications), reaching more members (languages, browsers, mobile app).
 
 ## 4. Mandatory part
 
@@ -102,14 +103,14 @@ How the figures are built:
 - Full plan: 62 + 21 (all buffer modules) = 83 p-days.
 - Weeks: p-days × 6 h ÷ (4 people × hours per day × 5 days), then +30%. Example: 83 p-days at 6 h/day = 4.15 weeks, 5.4 with the margin.
 
-Not included: the room artwork, the galaxy menu, and learning time beyond what each module estimate already contains.
+Not included: the room artwork, the galaxy menu, the treasure chest, and learning time beyond what each module estimate already contains.
 
 ## 6. Workload split for 4 people
 
 ### 6.1 How the groups are built
 
 Each group owns one product area end to end: its database tables, API endpoints, WebSocket events and frontend pages. Groups talk to each other only through a few agreed contracts (§6.3), so they can work in parallel against stubs. Cut lines chosen to avoid overlap:
-- **Profile vs. friends.** Identity owns the profile data, the avatar and the profile page. Social owns friends, online status and chat.
+- **Accounts vs. profiles.** Identity owns the accounts: sign-up, log-in, OAuth and 2FA. Social owns the profile data, the avatar, the profile page, friends, online status and chat. Standard user management and User interaction both include friends, so one group holds both modules (decided Dec 10).
 - **Content vs. live updates.** Content owns the items users share. Social broadcasts the changes and turns them into notifications.
 
 Buffer modules go to the group whose core work they extend, then move if a group gets too heavy:
@@ -119,19 +120,19 @@ Buffer modules go to the group whose core work they extend, then move if a group
 - **Notifications → C.** They are delivered live over the WebSocket hub that Social owns.
 - **Additional browsers → C.** The module requires documenting browser limits, which fits the docs owner.
 - **GDPR → D.** It is about user data and uploads. Every group exports and deletes its own tables (§6.3).
-- **Content moderation AI → D.** It runs on the same upload pipeline as image recognition, and can share the same service call.
+- **Content moderation AI → D.** Since Dec 11 it checks texts only: chat messages, profile texts and the texts of contents, not images. One AI text check serves all three. D owns the content forms, so it can demo the module even if the chat (C) is late.
 
 ### 6.2 The split
 
 | Group | Owner | Theme | Core modules (p-days) | Buffer modules (p-days) | Mandatory items (p-days) | Total |
 |---|---|---|---|---|---|---|
 | **A. Platform and data** | Merve | Foundations everyone builds on | Frameworks front + back (8), ORM (1.5) | Multiple languages (2.5), PWA (2.5) | Docker Compose + HTTPS + CI (3.5), database schema and migrations (2), validation of its own forms (0.5) | **20.5** |
-| **B. Identity, UI kit and room** | Benjamin | Accounts, the visual identity and the room | Standard user management (5), OAuth 2.0 (2), Custom design system (5), room page + hotspots + text menu (3.5, not a module) | 2FA (2.5) | Email + password auth (2.5), validation of its own forms (0.5) | **21** |
-| **C. Social and docs** | to be decided | Everything live between users | Real-time features (5), User interaction: chat, friends (7) | Notifications (3.5), Additional browsers (2.5) | README (1.5), Privacy Policy and Terms of Service (1), validation of its own forms (0.5) | **21** |
+| **B. Identity, UI kit and room** | Benjamin | Accounts, the visual identity and the room | OAuth 2.0 (2), Custom design system (5), room page + hotspots + text menu (3.5, not a module) | 2FA (2.5) | Email + password auth (2.5), validation of its own forms (0.5) | **16** |
+| **C. Social and docs** | Amandine | Profiles, and everything live between users | Real-time features (5), User interaction: chat, friends (7), Standard user management: profile, avatar, online status (5) | Notifications (3.5), Additional browsers (2.5) | README (1.5), Privacy Policy and Terms of Service (1), validation of its own forms (0.5) | **26** |
 | **D. Content** | Samira | What users share and how it is browsed | File upload (5), Image recognition (4), Advanced search (3.5) | GDPR (3.5), Content moderation AI (4) | Validation of its own forms (0.5) | **20.5** |
 | | | | | | **Total** | **83** |
 
-About **20.75 p-days (≈ 125 h) per person**, with groups between 20.5 and 21. The 2 p-days of form validation are split evenly (0.5 per group), since each group validates its own forms and endpoints. Group B is the most exposed: the room artwork is not counted. If it overflows, D can take the content pages (lists and detail views) that the room links to. The 3D stretch comes on top, for Matthieu, only once the core is demo-ready.
+About **20.75 p-days (≈ 125 h) per person** on average, but the groups are not equal on purpose: from 16 (B) to 26 (C). Group B gets fewer p-days on paper for two reasons: the front will likely need more code than these estimates say, and Benjamin is also Project Manager and Product Owner (§6.4). The 2 p-days of form validation are split evenly (0.5 per group), since each group validates its own forms and endpoints. Group B is the most exposed: the room artwork is not counted. If it overflows, D can take the content pages (lists and detail views) that the room links to. The 3D stretch comes on top, for Matthieu, only once the core is demo-ready.
 
 ### 6.3 Contracts between groups
 
@@ -147,20 +148,19 @@ About **20.75 p-days (≈ 125 h) per person**, with groups between 20.5 and 21. 
 
 ### 6.4 Ownership of tables and demos
 
-- Each group owns its tables and writes its own migrations. Platform reviews them for consistency.
+- Each group owns its tables and writes its own migrations. Platform reviews them for consistency. One exception, decided Dec 11: the `users` table has two owners, B for the account and login columns and C for the profile columns ([platform/database.md](platform/database.md)).
 - Each module has one named owner who demos it at evaluation, and a second person from another group who has reviewed it and can explain it, because every member must be able to explain the whole project (subject p. 6).
-- Suggested role mapping, to be decided by the team: Technical Lead = Platform, Project Manager and Product Owner shared between the other groups.
+- Roles: Benjamin is Project Manager and Product Owner (decided Dec 10). Still to decide by the team: the Technical Lead, suggested = Platform.
 
 ### 6.5 What this split does not remove
 
 - **Integration.** Parallel work against stubs only works if the contracts above are written down in week 1. Plan a shared integration session for each module, not one at the end.
 - **Everyone must contribute to the mandatory part** (subject p. 4). Every group validates its own forms, but Content holds nothing else. Give it a visible share as well, for example the HTTPS demo. Make sure each member has commits there.
-- **Friends and online status** can be read by an evaluator as part of Standard user management. Identity's demo then depends on Social's work, so agree that both groups show it.
 
 ## 7. Risks and caveats
 
-- **Friends overlap.** User interaction and Standard user management both include friends. An evaluator may question it. The buffer exists partly for this.
-- **AI services vs. the stack.** Image recognition and content moderation both need a model. With NestJS, either call a hosted API (simplest, and one provider can do both), run a small Python container next to the backend, or use a Node-based model runtime (heavier to set up and explain). Decide before starting. A hosted API must be mentioned in the Privacy Policy.
+- **Friends overlap.** User interaction and Standard user management both include friends. An evaluator may question it. The buffer exists partly for this. Both modules are now in group C, so the same group shows friends for both.
+- **AI services vs. the stack.** Image recognition and content moderation both need a model. With NestJS, either call a hosted API (simplest, and one provider can do both), run a small Python container next to the backend, or use a Node-based model runtime (heavier to set up and explain). Decide before starting. A hosted API must be mentioned in the Privacy Policy. The moderation model must be real AI and handle our 3 languages: a list of forbidden words is not enough. It runs on every chat message, so it must answer fast.
 - **NestJS at evaluation.** Decorators and dependency injection hide a lot of behaviour. Everyone must be able to explain their part, so budget review time and avoid generated code nobody can walk through.
 - **Notification scope.** The wording says "all creation, update, and deletion actions". Agree the exact scope with the evaluators' reading in mind before building it.
 - **Bonus conditions.** Bonus points only count once the 14 points are validated, and each extra module needs a README justification and real product value (§3).
@@ -168,7 +168,7 @@ About **20.75 p-days (≈ 125 h) per person**, with groups between 20.5 and 21. 
 - **2D art cost.** The proposal says 2D needs good artwork to avoid looking like a plain gallery. Budget time for the room illustration (not in the estimates).
 - **A fixed room is thin on its own.** With no placeable objects, the depth of the product comes from the contents: well-modelled types and attributes, the media integration, search and tags. Invest there.
 - **Multi-user demo without a layout conflict story.** Show concurrency another way: unique constraints on sign-ups and friend requests, and two users adding contents or sending chat messages at the same time while a visitor sees live updates and notifications.
-- **The stretch must not eat the plan.** The 3D room and the galaxy menu only start once the core modules are demo-ready.
+- **The stretch must not eat the plan.** The 3D room, the galaxy menu and the treasure chest only start once the core modules are demo-ready.
 
 ## 8. Data model
 

@@ -73,7 +73,7 @@ Notre idée : une **showcase room** (une vitrine) où chaque utilisateur partage
 |---|---|---|---|---|---|---|---|
 | Reconnaissance et tagging d'images | 1 | Élevée | 3-5 | Moy. | Stretch | Core | Tague les œuvres et les photos uploadées et alimente la recherche. Une API hébergée ou un petit modèle ; peut demander un conteneur Python si le backend n'est pas en Python. |
 | Système de recommandation (ML) | 2 | Élevée (pour l'idée), coûteux | 8-12 | Élevée | Question ouverte | Non | « Des pièces qui pourraient te plaire » colle parfaitement, mais c'est le module d'IA le plus difficile. Demande des données et une histoire d'amélioration continue. |
-| IA de modération de contenu | 1 | Moyenne | 3-5 | Moy. | Question ouverte | Buffer | Les uploads publics la rendent légitime. Peut partager l'appel que fait la reconnaissance d'images à chaque upload. Une API de modération externe est la voie la moins chère. |
+| IA de modération de contenu | 1 | Moyenne | 3-5 | Moy. | Question ouverte | Buffer | Le chat et les textes publics la rendent légitime. Depuis le 11 déc., elle ne vérifie que des textes (chat, profil, contenus), pas les images. Une API de modération externe est la voie la moins chère. |
 | Analyse de sentiment | 1 | Faible à moyenne | 2-3 | Faible-Moy. | absent | Non | Par ex. sur les messages du chat ou les descriptions des contenus. |
 | Intégration voix / parole | 1 | Faible à moyenne | 3-4 | Moy. | absent | Non | Angle accessibilité (synthèse vocale des descriptions). |
 | Interface système LLM | 2 | Faible à moyenne | 6-8 | Élevée | absent | Non | Streaming, gestion des erreurs et limitation de débit obligatoires. Pas d'usage naturel dans le produit. |
