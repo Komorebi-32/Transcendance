@@ -38,7 +38,7 @@ Un hotspot est une entrée de la config du front : `platine vinyle → type "mus
 | Modules couverts | Partie obligatoire + les 14 points core | + les 7 modules du buffer |
 | Tables | 9 | 13 (les 9 du schéma A + 4 nouvelles) |
 | Nouvelles tables | - | `account_requests`, `notifications`, `user_totp`, `moderation_actions` |
-| Nouvelles colonnes sur les tables du schéma A | - | `users.locale`, `sessions.mfa_verified`, `contents.moderation_status` |
+| Nouvelles colonnes sur les tables du schéma A | - | `users.locale`, `sessions.mfa_verified` |
 
 Quel module a besoin de quoi :
 
@@ -54,7 +54,7 @@ Quel module a besoin de quoi :
 | Conformité RGPD | Buffer | **account_requests** |
 | Système de notifications | Buffer | **notifications** |
 | Authentification à deux facteurs | Buffer | **user_totp**, **sessions.mfa_verified** |
-| IA de modération de contenu | Buffer | **moderation_actions**, **contents.moderation_status** |
+| IA de modération de contenu | Buffer | **moderation_actions** |
 | Plusieurs langues | Buffer | **users.locale** (les traductions restent dans des fichiers du front) |
 | PWA, Navigateurs supplémentaires | Buffer | Rien : aucun changement dans la base |
 
@@ -103,7 +103,7 @@ Le schéma B garde toutes les tables du schéma A inchangées et ajoute ce qui s
 | account_requests | RGPD | id, user_id, kind, token_hash, created_at, expires_at, confirmed_at (nullable) | `kind` vaut export ou deletion. Le jeton est à usage unique, stocké haché, envoyé par email et valable peu de temps. Un export ou une suppression ne s'exécute qu'après confirmation. Une suppression retire les lignes de l'utilisateur dans toutes les tables et ses fichiers sur le disque. Ce qui arrive à ses messages dans l'historique de l'autre personne (suppression ou anonymisation) se décide avec ce module. |
 | notifications | Système de notifications | id, recipient_id, actor_id (nullable), type, payload (JSONB), created_at, read_at (nullable) | Une ligne par destinataire. `type` est un enum (demande d'ami, ami accepté, nouveau message, contenu créé, modifié ou supprimé, avertissement de modération...). `payload` contient ce que la notification affiche et ce vers quoi elle mène (par ex. l'id et le titre du contenu), pour qu'elle garde son sens après la suppression de l'élément. Créée dans la même transaction que l'action qui la provoque, puis poussée par le WebSocket. Index sur (recipient_id, read_at, created_at) pour la liste des non lues. Supprimée avec le destinataire ; `actor_id` passe à null si le compte de l'auteur de l'action est supprimé. |
 | user_totp | 2FA | user_id (clé primaire), secret_encrypted, enabled_at (nullable), last_used_step (nullable), created_at | Au plus une par utilisateur. Le secret TOTP est chiffré avec une clé de `.env`, jamais stocké en clair et jamais renvoyé après la configuration. `enabled_at` n'est rempli qu'une fois que l'utilisateur a confirmé un premier code, pour qu'une configuration inachevée ne le bloque pas. `last_used_step` refuse un code déjà utilisé dans la même fenêtre de 30 secondes. Supprimée avec l'utilisateur. Les codes de récupération (une petite table `recovery_codes` avec des codes hachés) sont optionnels. |
-| moderation_actions | IA de modération de contenu | id, user_id, target_kind, content_id (nullable), action, reason, score (nullable), created_at | Une ligne par décision automatique : le journal derrière « auto moderation, auto deletion, auto warning ». `target_kind` vaut content, message ou avatar. `content_id` n'est rempli que pour les contenus. `action` vaut hidden, rejected ou warned. `reason` est la catégorie renvoyée par le modèle (par ex. violence, nudité, haine). Le texte d'un message refusé n'est pas stocké. Quand le module de notifications existe, chaque avertissement crée aussi une notification pour l'auteur. |
+| moderation_actions | IA de modération de contenu | id, user_id, target_kind, content_id (nullable), action, reason, score (nullable), created_at | Une ligne par décision automatique : le journal derrière « auto moderation, auto deletion, auto warning ». `target_kind` vaut message, profile ou content. `content_id` n'est rempli que quand le texte d'un contenu existant est modifié. `action` vaut rejected ou warned. `reason` est la catégorie renvoyée par le modèle (par ex. violence, haine, harcèlement). Un texte refusé n'est pas stocké. Quand le module de notifications existe, chaque avertissement crée aussi une notification pour l'auteur. |
 
 ### 4.2 Nouvelles colonnes sur les tables du schéma A
 
@@ -111,9 +111,8 @@ Le schéma B garde toutes les tables du schéma A inchangées et ajoute ce qui s
 |---|---|---|
 | users.locale (nullable) | Plusieurs langues | La langue préférée du membre (par ex. `fr`, `en`, `es`), utilisée par l'interface et par les emails comme les confirmations RGPD. Null signifie « utiliser la langue du navigateur ». |
 | sessions.mfa_verified | 2FA | Faux après l'étape du mot de passe pour un utilisateur qui a activé la 2FA. Tant qu'il n'est pas vrai, la session ne peut appeler que l'endpoint « vérifier le code ». Toujours vrai pour les utilisateurs sans 2FA. |
-| contents.moderation_status | IA de modération de contenu | pending, approved ou hidden. Un nouveau contenu est pending jusqu'à ce que la vérification (lancée en même temps que la reconnaissance d'images) l'approuve, et seul son propriétaire le voit en attendant. Les contenus masqués restent visibles par leur propriétaire, avec la raison. Indexe cette colonne, puisque chaque liste publique filtre sur approved. |
 
-Les messages du chat et les avatars n'ont pas de colonne de statut : ils sont vérifiés avant d'être enregistrés, et refusés s'ils sont signalés (c'est journalisé dans `moderation_actions`).
+Aucune colonne de statut n'est nécessaire : les messages du chat, les textes du profil et les textes des contenus sont vérifiés avant d'être enregistrés, et refusés s'ils sont signalés (c'est journalisé dans `moderation_actions`). Les images ne sont pas vérifiées (décidé le 11 déc.).
 
 ### 4.3 Diagramme
 

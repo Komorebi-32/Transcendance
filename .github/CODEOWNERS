@@ -42,6 +42,11 @@
 /apps/web/src/i18n/                 @OWNER_A
 /.github/                           @OWNER_A
 
+# Translations: each group owns its namespace, in every language
+/apps/web/src/i18n/locales/*/identity.json   @OWNER_B
+/apps/web/src/i18n/locales/*/social.json     @OWNER_C
+/apps/web/src/i18n/locales/*/content.json    @OWNER_D
+
 # Docs: social & docs group owns the README; each group owns its own docs
 /README.md                          @OWNER_C
 /documentation/platform/            @OWNER_A

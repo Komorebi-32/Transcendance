@@ -27,12 +27,12 @@ Both show "Showcase Room" and "API: ok".
 
 **Where your code goes**
 
-| Group                                       | API (NestJS)                              | Web (React)                                         |
-| ------------------------------------------- | ----------------------------------------- | --------------------------------------------------- |
-| A · Platform and data (Merve)               | `apps/api/src/common/`, `modules/system/` | `apps/web/src/app/`, `src/i18n/`                    |
-| B · Identity, UI kit and room (Benjamin)    | `apps/api/src/modules/identity/`          | `apps/web/src/features/identity/`, `features/room/` |
-| C · Social and docs (Amandine)              | `apps/api/src/modules/social/`            | `apps/web/src/features/social/`                     |
-| D · Content (Samira)                        | `apps/api/src/modules/content/`           | `apps/web/src/features/content/`                    |
+| Group                                    | API (NestJS)                              | Web (React)                                         |
+| ---------------------------------------- | ----------------------------------------- | --------------------------------------------------- |
+| A · Platform and data (Merve)            | `apps/api/src/common/`, `modules/system/` | `apps/web/src/app/`, `src/i18n/`                    |
+| B · Identity, UI kit and room (Benjamin) | `apps/api/src/modules/identity/`          | `apps/web/src/features/identity/`, `features/room/` |
+| C · Social and docs (Amandine)           | `apps/api/src/modules/social/`            | `apps/web/src/features/social/`                     |
+| D · Content (Samira)                     | `apps/api/src/modules/content/`           | `apps/web/src/features/content/`                    |
 
 Types and Zod schemas that both sides need go in `packages/shared/src/` — but that folder is a **contract**: agree on a change with the groups that use it first (the **Contract change** issue form helps), then follow CONTRIBUTING §3.2 for breaking changes.
 
@@ -40,7 +40,7 @@ Types and Zod schemas that both sides need go in `packages/shared/src/` — but 
 
 - Use `pnpm`, never `npm install`.
 - Never push to `main` — branch, then open a PR (Pull Request), as in CONTRIBUTING §1.
-- No hard-coded UI text (i18n arrives on Day 5) and no secrets in git.
+- No hard-coded UI text (every text goes through i18n: [i18n.md](i18n.md)) and no secrets in git.
 
 ---
 
@@ -70,7 +70,7 @@ Empty folders contain a `.gitkeep` file — git doesn't track empty folders, so 
 
 **`pnpm-workspace.yaml`** — tells pnpm this repo holds several packages (`apps/*`, `packages/*`) and links them together, so the API can `import … from '@ft/shared'` as if it were an npm library. It also lists which dependencies may run install scripts (pnpm 10 blocks them by default for security; esbuild needs one).
 
-**Root `package.json`** — the team's shared commands: `pnpm build`, `dev`, `lint`, `typecheck`, `test`, `format`. `build` compiles `@ft/shared` first because the other two depend on it. `packageManager` pins the exact pnpm version and `engines` requires Node 22.12+.
+**Root `package.json`** — the team's shared commands: `pnpm build`, `dev`, `lint`, `typecheck`, `test`, `format`. `build` compiles `@ft/shared` first because the other two depend on it. `packageManager` pins the exact pnpm version and `engines` requires Node 22.22+ (React Router 8 needs it).
 
 **`pnpm-lock.yaml`** — generated, never edited by hand. Records the exact version of every dependency so everyone and CI install the same thing.
 
@@ -137,9 +137,12 @@ Read the files as a chain:
 | File                                      | Role                                                                                                                                                                                                                          |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/main.ts`                             | Starts the app: creates it from `AppModule`, prefixes every route with `/api`, listens on port 3000 over IPv4 and IPv6. The `/api` prefix is what lets the proxy send `/api/*` to the API and everything else to the web app. |
+| `src/app.setup.ts`                        | The `/api` prefix and the error filter, shared by `main.ts` and the API tests, so tests run the app as in production.                                                                                                         |
 | `src/app.module.ts`                       | Root module. Each group plugs its module in here: `IdentityModule`, `SocialModule`, `ContentModule`.                                                                                                                          |
 | `src/modules/system/system.module.ts`     | A feature module (owned by A). A module groups related controllers and services.                                                                                                                                              |
 | `src/modules/system/health.controller.ts` | Handles `GET /api/health`.                                                                                                                                                                                                    |
+| `src/modules/notes/`                      | The example feature, temporary: module, controller, service and their tests. Walked through in [adding-a-feature.md](adding-a-feature.md).                                                                                    |
+| `vitest.config.mts`                       | API tests (`*.spec.ts`) with Vitest; SWC compiles them so NestJS keeps its decorator metadata.                                                                                                                                |
 | `nest-cli.json`, `tsconfig.build.json`    | Tell `nest build` how to compile.                                                                                                                                                                                             |
 
 **What a controller is:** a class that receives HTTP requests for a URL and returns the response.
@@ -165,18 +168,24 @@ The `@Something` lines are **decorators**: labels that tell NestJS what to do wi
 request → Controller (route + input validation) → Service (business logic) → Prisma (database)
 ```
 
-This pattern arrives with a full example on Days 3–6.
+The full example, layer by layer: [adding-a-feature.md](adding-a-feature.md).
 
 ---
 
 ## 5. `apps/web` — React + Vite
 
-| File              | Role                                                                                                                                                                       |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index.html`      | The single page; loads `src/main.tsx`.                                                                                                                                     |
-| `src/main.tsx`    | Mounts React into the `#root` div.                                                                                                                                         |
-| `src/app/App.tsx` | Temporary page (replaced on Day 5 by the router + layout). Calls `/api/health` and checks the answer with `HealthResponseSchema.parse()` — the other half of the contract. |
-| `vite.config.ts`  | React plugin; in local dev, forwards `/api` to `localhost:3000` so the browser talks to one address.                                                                       |
+| File                             | Role                                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `index.html`                     | The single page; loads `src/main.tsx`.                                                                                                                                                                                                                                                                                                                                               |
+| `src/main.tsx`                   | Starts i18n first, then mounts the router into the `#root` div.                                                                                                                                                                                                                                                                                                                      |
+| `src/app/router.tsx`             | Every page, inside the shared layout. Groups don't edit it: it includes each `features/<area>/routes.tsx`.                                                                                                                                                                                                                                                                           |
+| `src/app/layout/RootLayout.tsx`  | The frame of every page: `<main>`, then the footer (Privacy Policy, Terms of Service, language switcher). No shared header: each kind of page has its own top area. Its `layout.css` holds structure only (the footer stays at the bottom of short pages, the footer links sit on one line): no colors, fonts or spacing, so the design system (Benjamin) can restyle or replace it. |
+| `src/app/pages/`                 | The temporary home page (its loader calls `/api/health`), and the loading, not-found and error pages.                                                                                                                                                                                                                                                                                |
+| `src/app/api/client.ts`          | `api.get/post/patch/put/delete`: calls `/api`, checks the response with the shared schema, throws `ApiRequestError` on any failure ([contracts.md](contracts.md#the-web-app-pages-and-api-calls)).                                                                                                                                                                                   |
+| `src/features/<area>/routes.tsx` | Each group's pages.                                                                                                                                                                                                                                                                                                                                                                  |
+| `src/features/notes/`            | The example feature's page, temporary: loader and action, component, route, tests.                                                                                                                                                                                                                                                                                                   |
+| `src/i18n/`                      | Translations in English, French and Spanish ([i18n.md](i18n.md)).                                                                                                                                                                                                                                                                                                                    |
+| `vite.config.ts`                 | React plugin; in local dev, forwards `/api` and `/socket.io` to `localhost:3000` so the browser talks to one address; runs the tests with Vitest.                                                                                                                                                                                                                                    |
 
 **So how does the front end know the API returns the right data?** The API's return type is checked against the shared type at compile time, and the web app validates the actual response against the same schema at runtime.
 
@@ -215,17 +224,17 @@ This pattern arrives with a full example on Days 3–6.
 
 One command (`make`) starts three services. Only the proxy is published on the host; the reasons are in [decision 0004](../decisions/0004-docker-stack.md).
 
-| File                                | Role                                                                                                                                                 |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `docker-compose.yml`                | The services `db` (Postgres 18), `api` and `proxy`, their volumes, and the startup order through healthchecks: db → api → proxy.                     |
-| `apps/api/Dockerfile`               | Two stages: build the API with pnpm, then run only `dist/` and production dependencies (`pnpm deploy`) as the non-root `node` user.                  |
-| `infra/proxy/Dockerfile`            | Two stages: build the React app, then nginx serves `dist/`.                                                                                          |
-| `infra/proxy/default.conf.template` | nginx config: HTTP → HTTPS redirect, `/api` and `/socket.io` to the API, `index.html` for client-side routes. `${HTTPS_PORT}` is filled in at start. |
-| `infra/proxy/30-generate-cert.sh`   | Creates a self-signed certificate on first start, kept in the `certs` volume.                                                                        |
-| `infra/proxy/31-ipv6-fallback.sh`   | Removes the IPv6 `listen` lines on kernels without IPv6.                                                                                             |
-| `.env.example`                      | Every variable the stack needs; `make` copies it to `.env` on the first run.                                                                         |
-| `.dockerignore`                     | Keeps `node_modules`, builds, docs and secrets out of the images.                                                                                    |
-| `Makefile`                          | Shortcuts: `make`, `make ps`, `make logs`, `make down`, `make db`, `make clean`, `make re`.                                                          |
+| File                                | Role                                                                                                                                                                                                                                                                                                  |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docker-compose.yml`                | The services `db` (Postgres 18), `api` and `proxy`, their volumes, and the startup order through healthchecks: db → api → proxy.                                                                                                                                                                      |
+| `apps/api/Dockerfile`               | Two stages: build the API with pnpm, then run only `dist/` and production dependencies (`pnpm deploy`) as the non-root `node` user.                                                                                                                                                                   |
+| `infra/proxy/Dockerfile`            | Two stages: build the React app, then nginx serves `dist/`.                                                                                                                                                                                                                                           |
+| `infra/proxy/default.conf.template` | nginx config: HTTP → HTTPS redirect, `/api` and `/socket.io` to the API, `index.html` for client-side routes, cache headers (browsers check `index.html` on every visit, so nobody keeps an old build; fingerprinted files in `/assets/` are kept for a year). `${HTTPS_PORT}` is filled in at start. |
+| `infra/proxy/30-generate-cert.sh`   | Creates a self-signed certificate on first start, kept in the `certs` volume.                                                                                                                                                                                                                         |
+| `infra/proxy/31-ipv6-fallback.sh`   | Removes the IPv6 `listen` lines on kernels without IPv6.                                                                                                                                                                                                                                              |
+| `.env.example`                      | Every variable the stack needs; `make` copies it to `.env` on the first run.                                                                                                                                                                                                                          |
+| `.dockerignore`                     | Keeps `node_modules`, builds, docs and secrets out of the images.                                                                                                                                                                                                                                     |
+| `Makefile`                          | Shortcuts: `make`, `make ps`, `make logs`, `make down`, `make db`, `make clean`, `make re`.                                                                                                                                                                                                           |
 
 ---
 
@@ -242,7 +251,7 @@ One command (`make`) starts three services. Only the proxy is published on the h
 
 ## Coming next from group A (Merve)
 
-Done: Day 1 (monorepo, shared package, CI) and Day 2 (Docker stack with HTTPS).
+Done: Day 1 (monorepo, shared package, CI), Day 2 (Docker stack with HTTPS), Days 3–4 (NestJS base, database), Day 5 (i18n, router, API client, layout) and Day 6 (example feature, [adding-a-feature.md](adding-a-feature.md), API tests).
 
 | Day | Delivers                                                                                 | Unblocks                                 |
 | --- | ---------------------------------------------------------------------------------------- | ---------------------------------------- |

@@ -46,7 +46,7 @@ La proposition prévoyait une pièce en 3D avancée (2 pts). Nous construisons l
 | Navigateurs supplémentaires | Mineur | 1 | 2-3 | 2,5 | Support complet de 2 navigateurs de plus (par ex. Firefox, Safari), limites documentées |
 | Système de notifications | Mineur | 1 | 3-4 | 3,5 | Une notification pour chaque action de création, de modification et de suppression, affichée en direct. Périmètre à définir d'abord |
 | Authentification à deux facteurs (2FA) | Mineur | 1 | 2-3 | 2,5 | Une deuxième étape de connexion avec un code d'une app d'authentification (TOTP) |
-| IA de modération de contenu | Mineur | 1 | 3-5 | 4 | Uploads et textes vérifiés automatiquement ; contenu signalé masqué, auteur averti |
+| IA de modération de contenu | Mineur | 1 | 3-5 | 4 | Messages du chat, textes du profil et textes des contenus vérifiés par IA avant d'être enregistrés ; un texte signalé est refusé et son auteur averti. Pas de vérification d'image |
 | **Total** | | **7** | **18-25** | **21** | |
 
 ### 2.3 Stretch : seulement s'il reste du temps (non compté)
@@ -70,7 +70,7 @@ Ce que ça signifie pour nous (notre lecture des règles) :
 - Si tous les modules passent, 5 points du buffer comptent en bonus et **2 sont en réserve**.
 - Si un module échoue, le buffer complète d'abord les 14 points, et le reste compte quand même en bonus. Nous pouvons perdre jusqu'à 2 points (un majeur ou deux mineurs) et atteindre quand même 14 + 5.
 - Le stretch 3D (2 pts) n'ajoute des points que si moins de 5 points en plus sont validés. C'est un choix produit plus qu'un choix de points.
-- Chaque module du buffer demande une justification produit dans le README. Les nôtres en ont une : protéger les données personnelles (RGPD), protéger les comptes (2FA), garder les uploads publics propres (modération), suivre l'activité (notifications), toucher plus de membres (langues, navigateurs, app mobile).
+- Chaque module du buffer demande une justification produit dans le README. Les nôtres en ont une : protéger les données personnelles (RGPD), protéger les comptes (2FA), garder le chat et les textes publics propres (modération), suivre l'activité (notifications), toucher plus de membres (langues, navigateurs, app mobile).
 
 ## 4. Partie obligatoire
 
@@ -120,7 +120,7 @@ Les modules du buffer vont au groupe dont ils prolongent le travail core, puis c
 - **Notifications → C.** Elles sont livrées en direct par le hub WebSocket que Social possède.
 - **Navigateurs supplémentaires → C.** Le module demande de documenter les limites des navigateurs, ce qui va bien au responsable des docs.
 - **RGPD → D.** Il porte sur les données des utilisateurs et les uploads. Chaque groupe exporte et supprime ses propres tables (§6.3).
-- **IA de modération de contenu → D.** Elle tourne sur le même pipeline d'upload que la reconnaissance d'images, et peut partager le même appel de service.
+- **IA de modération de contenu → D.** Depuis le 11 déc., elle ne vérifie que des textes : les messages du chat, les textes du profil et ceux des contenus, pas les images. Une seule vérification de texte par IA sert aux trois. D porte les formulaires des contenus, donc il peut faire la démo du module même si le chat (C) a du retard.
 
 ### 6.2 La répartition
 
@@ -148,7 +148,7 @@ Environ **20,75 j-p (≈ 125 h) par personne** en moyenne, mais les groupes ne s
 
 ### 6.4 Propriété des tables et des démos
 
-- Chaque groupe possède ses tables et écrit ses propres migrations. Plateforme les relit pour la cohérence.
+- Chaque groupe possède ses tables et écrit ses propres migrations. Plateforme les relit pour la cohérence. Une exception, décidée le 11 déc. : la table `users` a deux propriétaires, B pour les colonnes du compte et de la connexion, C pour les colonnes du profil ([platform/database.fr.md](platform/database.fr.md)).
 - Chaque module a un responsable nommé qui en fait la démo à l'évaluation, et une deuxième personne d'un autre groupe qui l'a relu et peut l'expliquer, car chaque membre doit pouvoir expliquer tout le projet (sujet p. 6).
 - Rôles : Benjamin est Project Manager et Product Owner (décidé le 10 déc.). Reste à décider en équipe : le Technical Lead, suggéré = Plateforme.
 
@@ -160,7 +160,7 @@ Environ **20,75 j-p (≈ 125 h) par personne** en moyenne, mais les groupes ne s
 ## 7. Risques et mises en garde
 
 - **Recouvrement sur les amis.** Interaction utilisateur et Gestion utilisateur standard incluent toutes deux les amis. Un évaluateur peut le contester. Le buffer existe en partie pour ça. Les deux modules sont maintenant dans le groupe C, donc le même groupe montre les amis pour les deux.
-- **Les services d'IA face à la stack.** La reconnaissance d'images et la modération de contenu demandent toutes deux un modèle. Avec NestJS, on peut appeler une API hébergée (le plus simple, et un seul fournisseur peut faire les deux), faire tourner un petit conteneur Python à côté du backend, ou utiliser un runtime de modèle en Node (plus lourd à mettre en place et à expliquer). À décider avant de commencer. Une API hébergée doit être mentionnée dans la politique de confidentialité.
+- **Les services d'IA face à la stack.** La reconnaissance d'images et la modération de contenu demandent toutes deux un modèle. Avec NestJS, on peut appeler une API hébergée (le plus simple, et un seul fournisseur peut faire les deux), faire tourner un petit conteneur Python à côté du backend, ou utiliser un runtime de modèle en Node (plus lourd à mettre en place et à expliquer). À décider avant de commencer. Une API hébergée doit être mentionnée dans la politique de confidentialité. Le modèle de modération doit être une vraie IA et gérer nos 3 langues : une liste de mots interdits ne suffit pas. Il tourne à chaque message du chat, donc il doit répondre vite.
 - **NestJS à l'évaluation.** Les décorateurs et l'injection de dépendances cachent beaucoup de comportement. Chacun doit pouvoir expliquer sa partie, donc prévoir du temps de review et éviter le code généré que personne ne sait expliquer.
 - **Périmètre des notifications.** La formulation dit « all creation, update, and deletion actions ». Définir le périmètre exact, en pensant à la lecture des évaluateurs, avant de le construire.
 - **Conditions du bonus.** Les points de bonus ne comptent qu'une fois les 14 points validés, et chaque module en plus demande une justification dans le README et une vraie valeur produit (§3).

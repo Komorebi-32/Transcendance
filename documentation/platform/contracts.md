@@ -25,15 +25,16 @@ import { ApiErrorSchema, PageQuerySchema, type Uuid } from '@ft/shared';
 
 After changing a shared file, rebuild it with `pnpm --filter @ft/shared build`. `pnpm dev` rebuilds it on every save.
 
-| File                       | Contains                                                                        | Owner                                        | Used by            |
-| -------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------- | ------------------ |
-| `errors.ts`                | Error codes, HTTP status per code, the `ApiError` shape                         | Merve                                        | Everyone           |
-| `common.ts`                | `Uuid`, `IsoDateTime`, `SortOrder`, pagination query and result                 | Merve                                        | Everyone           |
-| `ws-events.ts`             | Socket.IO event maps and the `Ack` reply type                                   | Amandine (pattern by Merve)                  | Benjamin, Samira   |
-| `health.ts`                | `GET /api/health` response                                                      | Merve                                        | Docker, CI         |
-| `enums.ts` _(Day 4)_       | `ContentType`, `RoomVisibility`, `FriendshipStatus`… mirrored from the database | Merve creates it, each group owns its values | Everyone           |
-| `content/*.ts` _(to come)_ | One Zod schema per content type (`details`)                                     | Samira                                       | Benjamin, Amandine |
-| `auth.ts` _(to come)_      | The logged-in user on a request                                                 | Benjamin                                     | Amandine, Samira   |
+| File                              | Contains                                                                                                                      | Owner                                        | Used by                         |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------- |
+| `errors.ts`                       | Error codes, HTTP status per code, the `ApiError` shape                                                                       | Merve                                        | Everyone                        |
+| `common.ts`                       | `Uuid`, `IsoDateTime`, `SortOrder`, pagination query and result                                                               | Merve                                        | Everyone                        |
+| `ws-events.ts`                    | Socket.IO event maps and the `Ack` reply type                                                                                 | Amandine (pattern by Merve)                  | Benjamin, Samira                |
+| `health.ts`                       | `GET /api/health` response                                                                                                    | Merve                                        | Docker, CI                      |
+| `notes.ts` _(example, temporary)_ | The example feature of [adding-a-feature.md](adding-a-feature.md): `Note`, `CreateNote`, `NotePage`. Removed with the example | Merve                                        | Nobody: not part of the product |
+| `enums.ts` _(Day 4)_              | `ContentType`, `RoomVisibility`, `FriendshipStatus`… mirrored from the database                                               | Merve creates it, each group owns its values | Everyone                        |
+| `content/*.ts` _(to come)_        | One Zod schema per content type (`details`)                                                                                   | Samira                                       | Benjamin, Amandine              |
+| `auth.ts` _(to come)_             | The logged-in user on a request                                                                                               | Benjamin                                     | Amandine, Samira                |
 
 Naming in every file: a Zod schema `XxxSchema` and its type `Xxx = z.infer<typeof XxxSchema>`.
 
@@ -52,12 +53,12 @@ Every error from the API, REST or WebSocket, has this shape:
 }
 ```
 
-| Field        | Meaning                                                                   |
-| ------------ | ------------------------------------------------------------------------- |
-| `statusCode` | The HTTP status                                                           |
-| `code`       | One of the codes below. The web app shows the translation `errors.<code>` |
-| `message`    | English, for developers and logs. **Never shown to users as is**          |
-| `details`    | Validation errors only: one entry per invalid field, for forms            |
+| Field        | Meaning                                                                                            |
+| ------------ | -------------------------------------------------------------------------------------------------- |
+| `statusCode` | The HTTP status                                                                                    |
+| `code`       | One of the codes below. The web app shows `t('errors:<code>')` ([i18n.md](i18n.md#error-messages)) |
+| `message`    | English, for developers and logs. **Never shown to users as is**                                   |
+| `details`    | Validation errors only: one entry per invalid field, for forms                                     |
 
 | Code                     | Status | When                                                        |
 | ------------------------ | ------ | ----------------------------------------------------------- |
@@ -90,7 +91,7 @@ Your handler receives the parsed value: defaults applied, query text turned into
 
 **In the web app:** check failed responses with `ApiErrorSchema`, show `t('errors.' + error.code)`, and show each `details` entry next to its form field.
 
-**Need a new code?** Add it to `ErrorCodeSchema` **and** `ERROR_STATUS` in `errors.ts` (the build fails if one is missing), plus its translation. Adding a code breaks nobody, so a small pull request is enough.
+**Need a new code?** Add it to `ErrorCodeSchema` **and** `ERROR_STATUS` in `errors.ts` (the build fails if one is missing), plus its message in `errors.json` in the 3 languages (`pnpm test` fails if one is missing). Adding a code breaks nobody, so a small pull request is enough.
 
 ---
 
@@ -105,6 +106,30 @@ Your handler receives the parsed value: defaults applied, query text turned into
 ```
 
 The web app computes the number of pages from `total`. Describe the response with `paginatedSchema(YourItemSchema)`. A feed that changes all the time, such as chat history, may use its own cursor instead.
+
+## The web app: pages and API calls
+
+**Pages.** Each group adds its pages to its own `apps/web/src/features/<area>/routes.tsx`. `apps/web/src/app/router.tsx` includes the four lists inside the shared layout (the page, then the footer), so nobody edits it to add a page.
+
+```tsx
+// apps/web/src/features/social/routes.tsx
+export const socialRoutes: RouteObject[] = [{ path: 'privacy', element: <PrivacyPage /> }];
+```
+
+Paths already taken: `/` (a temporary home page, until Benjamin's welcome page replaces it), `/privacy` and `/terms` (linked from the footer of every page: Amandine's legal pages use them). Any unknown path shows the not-found page.
+
+**API calls.** Use `api` from `apps/web/src/app/api/client.ts`, never `fetch` directly. Give it the shared schema of the response: the data is checked before the page uses it.
+
+```tsx
+export function roomLoader({ params, request }: LoaderFunctionArgs) {
+  return api.get(`/rooms/${params.id}`, RoomSchema, { signal: request.signal });
+}
+```
+
+- `api.get(path, schema)`, `api.post(path, body, schema?)`, and the same for `patch`, `put` and `delete`. The path has no `/api` prefix. A `FormData` body is sent as is, for uploads.
+- Load a page's data in its route's `loader`. If the call fails, the error page shows the translated message inside the layout. Passing `request.signal` cancels the call when the member leaves the page.
+- Every failure throws an `ApiRequestError`, with the fields of the [error format](#errors): `statusCode`, `code`, `message`, `details`. Show `t(errorMessageKey(error))`, with `'errors'` listed in `useTranslation`. For `validation_failed`, show each `details` message next to its field.
+- The web app adds one code of its own: `network`, when the browser never reached the API (`statusCode` 0). An error body that is not an `ApiError`, such as a proxy error page, becomes `internal`.
 
 ---
 
@@ -223,16 +248,17 @@ The other variables in `.env.example` (`HTTPS_PORT`, `HTTP_PORT`) are for Docker
 
 ## Other contracts
 
-| Contract                                                               | Where                                                                                                                                                        | Owner                  | Used by                                     |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------- | ------------------------------------------- |
-| Routes through the proxy: `/` web, `/api` REST, `/socket.io` WebSocket | `infra/proxy/default.conf.template`                                                                                                                          | Merve                  | Everyone                                    |
-| Services, ports, volumes                                               | `docker-compose.yml`                                                                                                                                         | Merve                  | Everyone (Samira adds the `uploads` volume) |
-| Environment variables                                                  | `.env.example` and `EnvSchema` ([Environment variables](#environment-variables))                                                                             | Each group for its own | Everyone                                    |
-| Database schema _(Day 4)_                                              | Prisma schema; each group changes only its own tables, through migrations                                                                                    | Merve reviews          | Everyone                                    |
-| Translations _(Day 5)_                                                 | One file per group and language                                                                                                                              | Each group for its own | —                                           |
-| The logged-in user on a request                                        | Auth guard                                                                                                                                                   | Benjamin               | Amandine, Samira                            |
-| Internal events between modules                                        | `AppEvents` in `apps/api/src/common/events/app-events.ts`                                                                                                    | Merve                  | Everyone                                    |
-| A live update and a notification for each create, update and delete    | Each group announces its changes through `AppEventsService`; only Amandine's module sends them over Socket.IO ([Live updates](#live-updates-who-sends-what)) | Amandine               | Everyone                                    |
+| Contract                                                               | Where                                                                                                                                                        | Owner                                                | Used by                                     |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- | ------------------------------------------- |
+| Routes through the proxy: `/` web, `/api` REST, `/socket.io` WebSocket | `infra/proxy/default.conf.template`                                                                                                                          | Merve                                                | Everyone                                    |
+| Services, ports, volumes                                               | `docker-compose.yml`                                                                                                                                         | Merve                                                | Everyone (Samira adds the `uploads` volume) |
+| Environment variables                                                  | `.env.example` and `EnvSchema` ([Environment variables](#environment-variables))                                                                             | Each group for its own                               | Everyone                                    |
+| Database schema _(Day 4)_                                              | Prisma schema; each group changes only its own tables, through migrations                                                                                    | Merve reviews                                        | Everyone                                    |
+| Page URLs                                                              | Each group's `apps/web/src/features/<area>/routes.tsx`; the footer links to `/privacy` and `/terms` ([The web app](#the-web-app-pages-and-api-calls))        | Each group for its own pages                         | Everyone                                    |
+| Translations                                                           | `apps/web/src/i18n/locales/<language>/<namespace>.json`, one namespace per group ([i18n.md](i18n.md))                                                        | Each group for its own; `common` and `errors`: Merve | Everyone                                    | —   |
+| The logged-in user on a request                                        | Auth guard                                                                                                                                                   | Benjamin                                             | Amandine, Samira                            |
+| Internal events between modules                                        | `AppEvents` in `apps/api/src/common/events/app-events.ts`                                                                                                    | Merve                                                | Everyone                                    |
+| A live update and a notification for each create, update and delete    | Each group announces its changes through `AppEventsService`; only Amandine's module sends them over Socket.IO ([Live updates](#live-updates-who-sends-what)) | Amandine                                             | Everyone                                    |
 
 Overview slide 18 and [modules_and_workload.md](../modules_and_workload.md) §6.3 list the same contracts from the team's point of view.
 
