@@ -280,11 +280,11 @@ These are states or panels rather than full pages, but each one needs a design. 
 
 The Custom design system module (Minor, subject p. 12) asks for at least 10 reusable components, a color palette, typography and icons. Before building it, we compare several prototypes.
 
-- Each prototype starts from one picture of `design/inspirations/design_system_inspirations/` (§6.1).
+- The first six prototypes each start from one picture of `design/inspirations/design_system_inspirations/` (§6.1). The last two start from a room picture instead (§3.2): `pixel_art.png` and `lego.png` in `design/prototypes/showcase_room/`. Their colors are picked from the picture, and their fonts and component style follow its way of drawing.
 - Each one shows the 4 v1 pages (§5), built only from its own components, so we judge the style on real pages and not on a list of components.
 - All prototypes share the same page layouts, taken from `design/inspirations/elements_layout/`, and the same icon style, taken from `design/inspirations/icons/` (§6.1). Only the colors, typography and component style change from one prototype to the next.
 - Light theme only: no dark mode.
-- The room picture is not chosen yet (§3), so the prototypes use a mockup room image. The chosen room picture replaces it later, and the prototypes then adjust their colors to its warm tones (§3.2).
+- The room picture is not chosen yet (§3), so the prototypes use a mockup room image. The chosen room picture replaces it later, and the prototypes then adjust their colors to its warm tones (§3.2). The two prototypes made from a room picture already show their own picture.
 - Prototypes are made in Figma, one file per prototype. The Figma files are the originals; this document keeps their links:
   - Twitter 2008: https://www.figma.com/design/1Z1490G7u4EmAY5Ua873Dx
   - CSS Zen Garden 2003: https://www.figma.com/design/zl26ifbfQtLtE7cjUytsue
@@ -292,8 +292,10 @@ The Custom design system module (Minor, subject p. 12) asks for at least 10 reus
   - cubadust 2007: https://www.figma.com/design/A5hCWuuwkBu1sjTwd7NCZE
   - CSS Zen Garden 2003 Blue: https://www.figma.com/design/nnqHn5dtfOwlhMLVFpMv8n
   - CSS Zen Garden 2003 Orange: https://www.figma.com/design/mKCTBLlp6DidqvINQvmnFV
+  - Pixel art room: https://www.figma.com/design/tRaHFXfxqnjhX1RTQd5VRl
+  - Toy bricks room: https://www.figma.com/design/8y3gcvJmxqYaaiKc65vmYI
 - Each file has four pages: Cover, Foundations (colors, typography, spacing, effects, icons), Components, and Screens (the 4 v1 pages in a desktop version, 1440 px wide, and a mobile version, 390 px wide, plus the room page with its side menu open).
-- The five other prototypes are copies of the Twitter 2008 file with their own colors, fonts and component style, so they share its components and page layouts.
+- The seven other prototypes are copies of the Twitter 2008 file with their own colors, fonts and component style, so they share its components and page layouts.
 - The team picks one (or mixes several), then builds it as React components in `apps/web`.
 
 ### 6.1 Inspiration pictures
