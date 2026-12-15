@@ -11,12 +11,14 @@ import { databaseUrl } from '../env';
 const EnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   API_PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+  UPLOAD_DIR: z.string().min(1).default('uploads'),
 });
 
 export interface AppConfig {
   nodeEnv: z.infer<typeof EnvSchema>['NODE_ENV'];
   apiPort: number;
   databaseUrl: string;
+  uploadDir: string;
 }
 
 /** The injection token: `@Inject(APP_CONFIG)`. */
@@ -33,5 +35,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     nodeEnv: result.data.NODE_ENV,
     apiPort: result.data.API_PORT,
     databaseUrl: databaseUrl(env),
+    uploadDir: result.data.UPLOAD_DIR,
   };
 }

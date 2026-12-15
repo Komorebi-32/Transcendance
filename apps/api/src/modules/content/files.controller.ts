@@ -1,0 +1,43 @@
+import {
+  Controller,
+  FileTypeValidator,
+  HttpStatus,
+  ParseFilePipe,
+  Post,
+  UploadedFile,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import type {} from 'multer';
+import { FILE_MAX_SIZE, FILE_MIME_TYPES, type Uuid } from '@ft/shared';
+import { FilesService } from './files.service';
+
+/**
+ * The HTTP routes of uploaded files, under /api/files.
+ * Multer refuses a file over FILE_MAX_SIZE (413); the pipe reads the file content
+ * to check its real type (415), so a renamed file is caught.
+ */
+@Controller('files')
+export class FilesController {
+  constructor(private readonly files: FilesService) {}
+
+  @Post()
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: FILE_MAX_SIZE } }))
+  upload(
+    @UploadedFile(
+      new ParseFilePipe({
+        validators: [
+          new FileTypeValidator({
+            // PNG, JPEG or PDF: the shared list as one pattern
+            fileType: new RegExp(`^(${FILE_MIME_TYPES.join('|')})$`),
+            overrideMimeType: true,
+          }),
+        ],
+        errorHttpStatusCode: HttpStatus.UNSUPPORTED_MEDIA_TYPE,
+      }),
+    )
+    file: Express.Multer.File,
+  ): Promise<{ id: Uuid }> {
+    return this.files.create(file);
+  }
+}
