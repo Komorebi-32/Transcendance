@@ -42,6 +42,6 @@ Other groups must use AppEventsService to announce relevant changes to the inter
 
 Group C will listen to internal events and decide which connected users should receive each update.
 
-Room visibility and access permissions *(public, friends or private)* must be checked by the server before sending updates.
+Room visibility and access permissions _(public, friends or private)_ must be checked by the server before sending updates.
 
 WebSocket events and internal events remain separate contracts: internal events contain server-side information, while WebSocket events contain only data intended for clients.

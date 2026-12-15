@@ -12,6 +12,13 @@ import { NotesModule } from './modules/notes/notes.module';
  *   B → IdentityModule   C → SocialModule   D → ContentModule
  */
 @Module({
-  imports: [AppConfigModule, AppEventsModule, PrismaModule, SystemModule, NotesModule, SocialModule],
+  imports: [
+    AppConfigModule,
+    AppEventsModule,
+    PrismaModule,
+    SystemModule,
+    NotesModule,
+    SocialModule,
+  ],
 })
 export class AppModule {}

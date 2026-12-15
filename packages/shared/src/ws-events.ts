@@ -41,7 +41,6 @@ export interface ServerToClientEvents {
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- group C adds the first events
 export interface ClientToServerEvents {
-
   //'chat.send': (input: ChatSendInput, ack: (reply: Ack<ChatMessage>) => void) => void;
 
   //'room.join' :
