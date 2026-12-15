@@ -49,19 +49,33 @@ export function UploadTestPage() {
   const [log, setLog] = useState<LogEntry[]>([]);
   const [outcome, setOutcome] = useState<Outcome>('success');
 
-  const addLog = (message: string) => setLog((entries) => [{ time: new Date(), message }, ...entries]);
+  const addLog = (message: string) =>
+    setLog((entries) => [{ time: new Date(), message }, ...entries]);
 
   // TS: this function has the exact type UploadField expects for its `upload` prop:
   // (file: File, options: UploadOptions) => Promise<UploadedFile>.
   // Remove the return type or return `{ id: 42 }` and the <UploadField> below goes red.
-  async function fakeUpload(file: File, { onProgress, signal }: UploadOptions): Promise<UploadedFile> {
-    addLog(`Picked "${file.name}" (${file.type || 'unknown type'}, ${formatFileSize(file.size, i18n.resolvedLanguage)})`);
+  async function fakeUpload(
+    file: File,
+    { onProgress, signal }: UploadOptions,
+  ): Promise<UploadedFile> {
+    addLog(
+      `Picked "${file.name}" (${file.type || 'unknown type'}, ${formatFileSize(file.size, i18n.resolvedLanguage)})`,
+    );
 
     // The same checks as uploadFile in upload.data.ts, with the shared rules.
     if (!FILE_MIME_TYPES.includes(file.type))
-      throw new ApiRequestError({ statusCode: 415, code: 'unsupported_media_type', message: 'Unsupported file type' });
+      throw new ApiRequestError({
+        statusCode: 415,
+        code: 'unsupported_media_type',
+        message: 'Unsupported file type',
+      });
     if (file.size > FILE_MAX_SIZE)
-      throw new ApiRequestError({ statusCode: 413, code: 'payload_too_large', message: 'File too large' });
+      throw new ApiRequestError({
+        statusCode: 413,
+        code: 'payload_too_large',
+        message: 'File too large',
+      });
 
     // Ten steps of 200 ms: a two-second fake upload.
     for (let step = 1; step <= 10; step++) {
@@ -72,9 +86,17 @@ export function UploadTestPage() {
     // TS: narrowing. Inside each `case`, TS knows `outcome` is that one literal.
     switch (outcome) {
       case 'server-error':
-        throw new ApiRequestError({ statusCode: 500, code: 'internal', message: 'Simulated server error' });
+        throw new ApiRequestError({
+          statusCode: 500,
+          code: 'internal',
+          message: 'Simulated server error',
+        });
       case 'network-error':
-        throw new ApiRequestError({ statusCode: 0, code: 'network', message: 'Simulated network error' });
+        throw new ApiRequestError({
+          statusCode: 0,
+          code: 'network',
+          message: 'Simulated network error',
+        });
       case 'success': {
         const id = crypto.randomUUID();
         addLog(`Uploaded, id ${id}`);
@@ -93,7 +115,10 @@ export function UploadTestPage() {
   return (
     <section>
       <h1>Upload field test</h1>
-      <p>No file is sent: the upload is simulated. PNG, JPEG or PDF, up to {formatFileSize(FILE_MAX_SIZE, i18n.resolvedLanguage)}.</p>
+      <p>
+        No file is sent: the upload is simulated. PNG, JPEG or PDF, up to{' '}
+        {formatFileSize(FILE_MAX_SIZE, i18n.resolvedLanguage)}.
+      </p>
 
       <fieldset>
         <legend>After the progress bar, the upload…</legend>
@@ -101,7 +126,12 @@ export function UploadTestPage() {
             so we tell TS these strings are really Outcomes. Use it sparingly: TS trusts you. */}
         {(Object.keys(outcomeLabels) as Outcome[]).map((value) => (
           <label key={value} style={{ display: 'block' }}>
-            <input type="radio" name="outcome" checked={outcome === value} onChange={() => setOutcome(value)} />{' '}
+            <input
+              type="radio"
+              name="outcome"
+              checked={outcome === value}
+              onChange={() => setOutcome(value)}
+            />{' '}
             {outcomeLabels[value]}
           </label>
         ))}
