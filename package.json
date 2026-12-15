@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "pnpm -r --if-present test"
+    "test": "pnpm -r --if-present test",
+    "learn": "pnpm --filter @ft/learn exercises"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -35,6 +35,21 @@ export default tseslint.config(
     languageOptions: { globals: globals.browser },
   },
   {
+    // The TypeScript course (learning branch only): unfinished exercises leave parameters unused.
+    files: ['learn/**/*.ts'],
+    languageOptions: { globals: globals.node },
+    rules: { '@typescript-eslint/no-unused-vars': 'off' },
+  },
+  {
+    // Playgrounds show mistakes on purpose, to run and look at.
+    files: ['learn/**/playground.ts'],
+    rules: {
+      'no-useless-assignment': 'off',
+      'prefer-const': 'off',
+      '@typescript-eslint/no-unused-expressions': 'off',
+    },
+  },
+  {
     // The rules of hooks: hooks called at the top level only, complete effect dependencies.
     files: ['apps/web/**/*.{ts,tsx}'],
     ...reactHooks.configs.flat.recommended,

@@ -1,0 +1,15 @@
+{
+  "name": "@ft/learn",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A TypeScript course built on the project's own code. Learning branch only: never merged.",
+  "type": "module",
+  "scripts": {
+    "exercises": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
