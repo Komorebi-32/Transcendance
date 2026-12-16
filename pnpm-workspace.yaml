@@ -7,3 +7,7 @@ onlyBuiltDependencies:
   - esbuild
   - prisma
   - '@prisma/engines'
+
+# Their install script isn't needed: the binary for each system comes as its own package.
+ignoredBuiltDependencies:
+  - '@swc/core'
