@@ -17,6 +17,15 @@ export interface RequestOptions {
 
 type Method = 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
 
+const url = (path: string) => `/${API_PREFIX}${path}`;
+
+/** The browser never reached the API. */
+const networkError = (cause: unknown) =>
+  new ApiRequestError(
+    { statusCode: 0, code: NETWORK_ERROR, message: 'The API could not be reached' },
+    { cause },
+  );
+
 /**
  * Calls the API at `/api<path>`. Owner: A (platform).
  * Success: the response checked with `schema` (or nothing without a schema, e.g. 204).
@@ -38,15 +47,20 @@ async function request<T>(
 
   let response: Response;
   try {
-    response = await fetch(`/${API_PREFIX}${path}`, { method, headers, body: payload, signal });
+    response = await fetch(url(path), { method, headers, body: payload, signal });
   } catch (error) {
     if (signal?.aborted) throw error; // cancelled on purpose: not an API error
-    throw new ApiRequestError(
-      { statusCode: 0, code: NETWORK_ERROR, message: 'The API could not be reached' },
-      { cause: error },
-    );
+    throw networkError(error);
   }
+  return readResponse(response, `${method} ${path}`, schema);
+}
 
+/** After the answer: the status, the error body, the schema check. */
+async function readResponse<T>(
+  response: Response,
+  call: string,
+  schema?: ResponseSchema<T>,
+): Promise<T> {
   if (!response.ok) throw await readError(response);
   if (!schema || response.status === 204) return undefined as T;
 
@@ -54,7 +68,7 @@ async function request<T>(
     return schema.parse(await response.json());
   } catch (error) {
     // The API answered, but not with what the contract says: a bug, not the member's fault.
-    console.error(`${method} ${path}: the response does not match its schema`, error);
+    console.error(`${call}: the response does not match its schema`, error);
     throw new ApiRequestError(
       { statusCode: response.status, code: 'internal', message: 'Unexpected response' },
       { cause: error },
