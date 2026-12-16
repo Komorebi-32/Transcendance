@@ -15,6 +15,13 @@ export interface RequestOptions {
   signal?: AbortSignal;
 }
 
+export interface UploadOptions extends RequestOptions {
+  /** Called as the file is sent, with the part already sent: from 0 to 1. */
+  onProgress?: (progress: number) => void;
+  /** POST by default; PUT or PATCH to replace a file (e.g. an avatar). */
+  method?: 'POST' | 'PUT' | 'PATCH';
+}
+
 type Method = 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
 
 const url = (path: string) => `/${API_PREFIX}${path}`;
@@ -55,7 +62,57 @@ async function request<T>(
   return readResponse(response, `${method} ${path}`, schema);
 }
 
-/** After the answer: the status, the error body, the schema check. */
+/**
+ * Sends a file with progress. `fetch` can't report how much of a request is sent,
+ * so this one uses XMLHttpRequest; everything after the answer is shared with
+ * `request`, so errors and the schema check work the same way.
+ */
+function upload<T>(
+  path: string,
+  form: FormData,
+  schema: ResponseSchema<T>,
+  { signal, onProgress, method = 'POST' }: UploadOptions = {},
+): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    if (signal?.aborted) return reject(signal.reason);
+
+    const xhr = new XMLHttpRequest();
+    const cancel = () => xhr.abort();
+    signal?.addEventListener('abort', cancel, { once: true });
+    const done = () => signal?.removeEventListener('abort', cancel);
+
+    xhr.open(method, url(path));
+    xhr.setRequestHeader('Accept', 'application/json');
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable) onProgress?.(event.loaded / event.total);
+    };
+    xhr.upload.onload = () => onProgress?.(1); // the whole file is sent
+    xhr.onload = () => {
+      done();
+      // Same answer as fetch would give, so readResponse handles both
+      const body = xhr.status === 204 ? null : xhr.responseText;
+      const headers = { 'Content-Type': xhr.getResponseHeader('Content-Type') ?? '' };
+      resolve(
+        readResponse(
+          new Response(body, { status: xhr.status, headers }),
+          `${method} ${path}`,
+          schema,
+        ),
+      );
+    };
+    xhr.onerror = () => {
+      done();
+      reject(networkError(new Error('XMLHttpRequest failed')));
+    };
+    xhr.onabort = () => {
+      done();
+      reject(signal?.reason ?? new DOMException('Aborted', 'AbortError')); // cancelled on purpose
+    };
+    xhr.send(form); // the browser sets the multipart Content-Type itself
+  });
+}
+
+/** After the answer, for `request` and `upload` alike. */
 async function readResponse<T>(
   response: Response,
   call: string,
@@ -111,4 +168,6 @@ export const api = {
   ) => request('PUT', path, { body, schema, ...options }),
   delete: <T = void>(path: string, schema?: ResponseSchema<T>, options?: RequestOptions) =>
     request('DELETE', path, { schema, ...options }),
+  /** A file with a progress bar: `api.upload('/files', form, Schema, { signal, onProgress })`. */
+  upload,
 };
