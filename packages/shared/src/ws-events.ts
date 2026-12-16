@@ -25,7 +25,6 @@ export type Ack<T = void> = { ok: true; data: T } | { ok: false; error: ApiError
 export interface ServerToClientEvents {
   /** An error outside any acknowledgement. Same shape as REST errors. */
   'app.error': (error: ApiError) => void;
-
 }
 
 /**
@@ -33,8 +32,4 @@ export interface ServerToClientEvents {
  *   'chat.send': (input: ChatSendInput, ack: (reply: Ack<ChatMessage>) => void) => void;
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- group C adds the first events
-export interface ClientToServerEvents {
-  
-  //'chat.send': (input: ChatSendInput, ack: (reply: Ack<ChatMessage>) => void) => void;
-
-}
+export interface ClientToServerEvents {}

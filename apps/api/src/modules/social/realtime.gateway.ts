@@ -8,10 +8,8 @@ import {
 import type { Server, Socket } from 'socket.io';
 import type { ClientToServerEvents, ServerToClientEvents } from '@ft/shared';
 
-
 @WebSocketGateway()
 export class RealtimeGateway implements OnGatewayConnection, OnGatewayDisconnect {
-
   @WebSocketServer()
   server!: Server<ClientToServerEvents, ServerToClientEvents>;
 
