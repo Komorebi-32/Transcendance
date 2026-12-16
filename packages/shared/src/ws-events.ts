@@ -26,13 +26,6 @@ export interface ServerToClientEvents {
   /** An error outside any acknowledgement. Same shape as REST errors. */
   'app.error': (error: ApiError) => void;
 
-  //'user.online' :
-  //'user.offline' :
-  //'notification.created' :
-  //'content.created' :
-  //'content.updated'
-  //'chat.message_received' :
-  //friend.request_received' :
 }
 
 /**
@@ -41,10 +34,7 @@ export interface ServerToClientEvents {
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- group C adds the first events
 export interface ClientToServerEvents {
+  
   //'chat.send': (input: ChatSendInput, ack: (reply: Ack<ChatMessage>) => void) => void;
 
-  //'room.join' :
-  //'room.leave' :
-  //'chat.send' : //maybe not needed
-  //'friend.request' :
 }
