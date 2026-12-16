@@ -42,7 +42,7 @@ export default tseslint.config(
   },
   {
     // Playgrounds show mistakes on purpose, to run and look at.
-    files: ['learn/**/playground.ts'],
+    files: ['learn/**/*_playground.ts'],
     rules: {
       'no-useless-assignment': 'off',
       'prefer-const': 'off',

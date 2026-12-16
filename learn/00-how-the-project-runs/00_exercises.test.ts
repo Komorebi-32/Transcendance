@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { maxUploadMegabytes, moduleCount, projectName } from './exercises';
+import { maxUploadMegabytes, moduleCount, projectName } from './00_exercises';
 
 it('1. projectName is "Showcase Room"', () => {
   expect(projectName).toBe('Showcase Room');

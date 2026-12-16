@@ -7,7 +7,7 @@ them. This module also covers `if` and loops, which live inside functions, and t
 syntax you'll see on nearly every line of the project: **destructuring** and **`...`**.
 
 ```bash
-node learn/02-functions/playground.ts
+node learn/02-functions/02_playground.ts
 ```
 
 ## 1. Declaring and calling a function

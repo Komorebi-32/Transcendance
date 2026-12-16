@@ -10,7 +10,7 @@ import {
   simulateProgress,
   toKilobytes,
   toMegabytes,
-} from './exercises';
+} from './02_exercises';
 
 const MB = 1024 * 1024;
 

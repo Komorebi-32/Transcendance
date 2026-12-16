@@ -12,7 +12,7 @@ import {
   roomVolume,
   nicknameLength,
   progressText,
-} from './exercises';
+} from './01_exercises';
 
 describe('1. sizes', () => {
   it('MB is 1024 kilobytes', () => expect(MB).toBe(1024 * KB));

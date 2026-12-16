@@ -135,13 +135,13 @@ That's React's JSX, covered in Module 12.
 
 Run them in VS Code's terminal (**Ctrl+`**), from the `Transcendence` folder.
 
-| Command                                            | What it does                                          |
-| -------------------------------------------------- | ----------------------------------------------------- |
-| `node --version`                                   | Shows that Node.js works (you want 22 or more)        |
-| `pnpm install`                                     | Downloads all the libraries. After each `git pull`    |
-| `pnpm learn 00`                                    | Runs this module's exercise tests, again at each save |
-| `node learn/01-values-and-variables/playground.ts` | Runs a file                                           |
-| `cd apps/web && pnpm dev`                          | Starts the front end: open the address it shows       |
+| Command                                               | What it does                                          |
+| ----------------------------------------------------- | ----------------------------------------------------- |
+| `node --version`                                      | Shows that Node.js works (you want 22 or more)        |
+| `pnpm install`                                        | Downloads all the libraries. After each `git pull`    |
+| `pnpm learn 00`                                       | Runs this module's exercise tests, again at each save |
+| `node learn/01-values-and-variables/01_playground.ts` | Runs a file                                           |
+| `cd apps/web && pnpm dev`                             | Starts the front end: open the address it shows       |
 
 **`pnpm: command not found`?** See "No pnpm?" in
 [getting-started.md](../../documentation/platform/getting-started.md).
@@ -163,7 +163,7 @@ Read it as: "you gave a string where a number was expected".
 **In the tests.** A failing test shows what it expected and what it got:
 
 ```
-FAIL  00-how-the-project-runs/exercises.test.ts > 1. projectName is "Showcase Room"
+FAIL  00-how-the-project-runs/00_exercises.test.ts > 1. projectName is "Showcase Room"
 AssertionError: expected 'TODO' to be 'Showcase Room'
 
 - Expected  "Showcase Room"
@@ -224,7 +224,7 @@ No. The back end runs in Node.js on the server. The browser only talks to it ove
 
 ## Exercises
 
-Open [`exercises.ts`](exercises.ts) next to this lesson, then in the terminal:
+Open [`00_exercises.ts`](00_exercises.ts) next to this lesson, then in the terminal:
 
 ```bash
 pnpm learn 00

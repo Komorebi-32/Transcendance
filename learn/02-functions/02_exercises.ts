@@ -1,6 +1,6 @@
 /**
  * Module 02 exercises. Run `pnpm learn 02` and make every test green.
- * Hints are at the end of lesson.md.
+ * Hints are at the end of 02_lesson.md.
  */
 
 const MB = 1024 * 1024;

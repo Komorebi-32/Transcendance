@@ -1,7 +1,7 @@
 /**
  * Module 02 playground. Run it, change something, run it again:
  *
- *   node learn/02-functions/playground.ts
+ *   node learn/02-functions/02_playground.ts
  */
 
 // --- Declaring and calling ---

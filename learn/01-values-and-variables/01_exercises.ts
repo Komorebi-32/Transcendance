@@ -2,7 +2,7 @@
  * Module 01 exercises. Run `pnpm learn 01` and make every test green.
  *
  * Each function is already written except its result, after `return`: replace what follows
- * `return` (or the value after `=`) with the right expression. Hints are at the end of lesson.md.
+ * `return` (or the value after `=`) with the right expression. Hints are at the end of 01_lesson.md.
  */
 
 // 1. KB is the number of bytes in a kilobyte. Write MB from KB (a megabyte is 1024 kilobytes),

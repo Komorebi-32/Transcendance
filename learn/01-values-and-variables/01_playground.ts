@@ -1,7 +1,7 @@
 /**
  * Module 01 playground. Run it, change something, run it again:
  *
- *   node learn/01-values-and-variables/playground.ts
+ *   node learn/01-values-and-variables/01_playground.ts
  *
  * Nothing here is checked: break it, it's the point.
  */
@@ -60,6 +60,9 @@ let nickname: string | undefined;
 console.log(nickname?.length ?? 0); // 0
 nickname = 'Alex';
 console.log(nickname?.length ?? 0); // 4
+
+const type = '';
+console.log(type ?? 'unknown type');
 
 // Your turn: write the quiz expressions of the lesson here and check your answers.
 

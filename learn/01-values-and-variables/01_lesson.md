@@ -7,7 +7,7 @@ combine them. Almost every line of the project uses these.
 Keep the playground open while you read and run it after each section:
 
 ```bash
-node learn/01-values-and-variables/playground.ts
+node learn/01-values-and-variables/01_playground.ts
 ```
 
 ## 1. Statements, comments and `console.log`
@@ -119,7 +119,7 @@ But most of the time you don't need to: TypeScript **infers** (guesses) the type
 const maxSize = 10 * 1024 * 1024; // TypeScript knows it's a number
 ```
 
-**Try it:** in [`playground.ts`](playground.ts), hover over a variable name. VS Code shows the
+**Try it:** in [`01_playground.ts`](01_playground.ts), hover over a variable name. VS Code shows the
 type it inferred.
 
 Once the type is known, TypeScript stops you from mixing things up:
@@ -313,6 +313,16 @@ It's "the length of the name, or 0 if there's no name".
 
 Write down your answers, then check them by adding `console.log(…)` lines to the playground.
 
+If you copy questions 3 and 4 exactly as written, VS Code underlines them in red, for example
+"This kind of expression is always falsy". With a fixed value like `''`, TypeScript already
+knows the answer, and code like that is usually a mistake. Node still runs these lines. To avoid
+the underline, put the value in a variable first, as the playground does:
+
+```ts
+const type = '';
+console.log(type ?? 'unknown type');
+```
+
 <details>
 <summary><b>1.</b> <code>'10' + 5</code></summary>
 
@@ -331,6 +341,8 @@ Write down your answers, then check them by adding `console.log(…)` lines to t
 <summary><b>3.</b> <code>'' || 'unknown type'</code> and <code>'' ?? 'unknown type'</code></summary>
 
 `'unknown type'` and `''`. `||` replaces any falsy value, `??` only `null` and `undefined`.
+
+In the terminal, `console.log('')` prints an empty line. That blank line is the empty string.
 
 </details>
 
@@ -356,7 +368,7 @@ allowed in numbers to make them easier to read.)
 pnpm learn 01
 ```
 
-Open [`exercises.ts`](exercises.ts). Each exercise is a small function already written for you,
+Open [`01_exercises.ts`](01_exercises.ts). Each exercise is a small function already written for you,
 except the part after `return`: **`return` gives back the result**. You write that result. How
 functions work is the subject of Module 02; for now, just fill in the blank.
 
