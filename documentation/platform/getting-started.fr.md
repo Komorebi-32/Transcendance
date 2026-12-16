@@ -40,7 +40,7 @@ Ouvre **https://localhost:8443**. Le navigateur prévient que le certificat n'es
 | `make db`    | Démarre uniquement la base de données et applique les migrations (pour le développement local)   |
 | `make dev`   | `make db`, puis `pnpm dev` : le développement local en une commande                              |
 | `make seed`  | Remplit la base avec les données de démo (Ada, Bao, Chloé). Sans risque si on le lance deux fois |
-| `make clean` | Arrête tout et **supprime** les données de la base et le certificat                              |
+| `make clean` | Arrête tout et **supprime** les données de la base, le certificat et les fichiers uploadés       |
 | `make re`    | `clean`, puis `make`                                                                             |
 
 Seul le proxy est accessible depuis ta machine : `https://localhost:8443`, et `http://localhost:8080`, qui ne fait que rediriger vers HTTPS. L'API et la base de données restent sur le réseau Docker interne (la base est aussi publiée sur `127.0.0.1` pour le développement local).
