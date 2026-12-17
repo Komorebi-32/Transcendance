@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { INestApplication } from '@nestjs/common';
@@ -12,13 +12,19 @@ import { FilesController } from './files.controller';
 import { FilesService } from './files.service';
 
 /**
- * HTTP tests of POST /api/files. The real controller, upload limits and error filter
- * run; the database is replaced by an in-memory list and the files go to a
- * temporary folder, so the tests need no Postgres.
+ * HTTP tests of POST and GET /api/files. The real controller, upload limits and
+ * error filter run; the database is replaced by in-memory data and the files go
+ * to a temporary folder, so the tests need no Postgres.
  */
 
 /** The demo member who owns the files until login exists. */
 const ADA = { id: '0193b5d4-0000-7000-8000-00000000ada0', email: 'ada@example.com' };
+
+/** Another member, whose room visibility changes from test to test. */
+const BAO = '0193b5d4-0000-7000-8000-000000000ba0';
+
+/** A visibility for Bao's room, and whether Ada is Bao's friend. */
+const world = { visibility: 'public', friends: false };
 
 /** One row of the files table, as the service writes it. */
 interface FileRow {
@@ -43,6 +49,15 @@ function fakePrisma(rows: FileRow[]) {
         rows.push(row);
         return row;
       },
+      findUnique: async ({ where }: { where: { id: string } }) =>
+        rows.find((row) => row.id === where.id) ?? null,
+    },
+    room: {
+      findUnique: async ({ where }: { where: { ownerId: string } }) =>
+        where.ownerId === BAO ? { ownerId: BAO, visibility: world.visibility } : null,
+    },
+    friendship: {
+      findFirst: async () => (world.friends ? { status: 'accepted' } : null),
     },
   };
 }
@@ -86,6 +101,7 @@ describe('/api/files', () => {
   beforeEach(async () => {
     rows.splice(0, rows.length);
     await rm(dir, { recursive: true, force: true });
+    Object.assign(world, { visibility: 'public', friends: false });
   });
 
   /** Sends one file the way the upload field does: a form with a "file" part. */
@@ -121,5 +137,55 @@ describe('/api/files', () => {
     expect(ApiErrorSchema.parse(await res.json()).code).toBe('unsupported_media_type');
     expect(rows).toHaveLength(0);
     expect(await readdir(dir).catch(() => [])).toEqual([]);
+  });
+
+  /** Puts a PNG on disk and in the table, owned by `ownerId`, and returns its id. */
+  const stored = async (ownerId: string) => {
+    const row = {
+      id: crypto.randomUUID(),
+      ownerId,
+      mimeType: 'image/png',
+      size: PNG.length,
+      storagePath: crypto.randomUUID(),
+      checksum: 'unused',
+    };
+    rows.push(row);
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, row.storagePath), PNG);
+    return row.id;
+  };
+
+  it('sends back an own file with its type', async () => {
+    const res = await fetch(`${url}/${await stored(ADA.id)}`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toBe('image/png');
+    expect(Buffer.from(await res.arrayBuffer())).toEqual(PNG);
+  });
+
+  it('refuses an id that is not a UUID with a 400', async () => {
+    const res = await fetch(`${url}/..%2F..%2Fetc%2Fpasswd`);
+    expect(res.status).toBe(400);
+    expect(ApiErrorSchema.parse(await res.json()).code).toBe('validation_failed');
+  });
+
+  it('answers 404 for an unknown file', async () => {
+    const res = await fetch(`${url}/${crypto.randomUUID()}`);
+    expect(res.status).toBe(404);
+    expect(ApiErrorSchema.parse(await res.json()).code).toBe('not_found');
+  });
+
+  it('answers 403 when the room showing the file is private', async () => {
+    world.visibility = 'private';
+    const res = await fetch(`${url}/${await stored(BAO)}`);
+    expect(res.status).toBe(403);
+    expect(ApiErrorSchema.parse(await res.json()).code).toBe('forbidden');
+  });
+
+  it('lets only friends see a file of a friends-only room', async () => {
+    world.visibility = 'friends_only';
+    const id = await stored(BAO);
+    expect((await fetch(`${url}/${id}`)).status).toBe(403);
+    world.friends = true;
+    expect((await fetch(`${url}/${id}`)).status).toBe(200);
   });
 });

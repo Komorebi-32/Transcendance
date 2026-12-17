@@ -1,15 +1,19 @@
 import {
   Controller,
   FileTypeValidator,
+  Get,
   HttpStatus,
+  Param,
   ParseFilePipe,
   Post,
+  StreamableFile,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import type {} from 'multer';
-import { FILE_MAX_SIZE, FILE_MIME_TYPES, type Uuid } from '@ft/shared';
+import { FILE_MAX_SIZE, FILE_MIME_TYPES, UuidSchema, type Uuid } from '@ft/shared';
+import { ZodValidationPipe } from '../../common/validation/zod-validation.pipe';
 import { FilesService } from './files.service';
 
 /**
@@ -39,5 +43,11 @@ export class FilesController {
     file: Express.Multer.File,
   ): Promise<{ id: Uuid }> {
     return this.files.create(file);
+  }
+
+  @Get(':id')
+  async get(@Param('id', new ZodValidationPipe(UuidSchema)) id: Uuid): Promise<StreamableFile> {
+    const file = await this.files.get(id);
+    return new StreamableFile(file.content, { type: file.mimeType });
   }
 }
