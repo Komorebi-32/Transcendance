@@ -1,7 +1,9 @@
 import {
   Controller,
+  Delete,
   FileTypeValidator,
   Get,
+  HttpCode,
   HttpStatus,
   Param,
   ParseFilePipe,
@@ -49,5 +51,11 @@ export class FilesController {
   async get(@Param('id', new ZodValidationPipe(UuidSchema)) id: Uuid): Promise<StreamableFile> {
     const file = await this.files.get(id);
     return new StreamableFile(file.content, { type: file.mimeType });
+  }
+
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  remove(@Param('id', new ZodValidationPipe(UuidSchema)) id: Uuid): Promise<void> {
+    return this.files.remove(id);
   }
 }

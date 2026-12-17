@@ -12,9 +12,9 @@ import { FilesController } from './files.controller';
 import { FilesService } from './files.service';
 
 /**
- * HTTP tests of POST and GET /api/files. The real controller, upload limits and
- * error filter run; the database is replaced by in-memory data and the files go
- * to a temporary folder, so the tests need no Postgres.
+ * HTTP tests of POST, GET and DELETE /api/files. The real controller, upload
+ * limits and error filter run; the database is replaced by in-memory data and
+ * the files go to a temporary folder, so the tests need no Postgres.
  */
 
 /** The demo member who owns the files until login exists. */
@@ -51,6 +51,11 @@ function fakePrisma(rows: FileRow[]) {
       },
       findUnique: async ({ where }: { where: { id: string } }) =>
         rows.find((row) => row.id === where.id) ?? null,
+      delete: async ({ where }: { where: { id: string } }) =>
+        rows.splice(
+          rows.findIndex((row) => row.id === where.id),
+          1,
+        )[0],
     },
     room: {
       findUnique: async ({ where }: { where: { ownerId: string } }) =>
@@ -187,5 +192,34 @@ describe('/api/files', () => {
     expect((await fetch(`${url}/${id}`)).status).toBe(403);
     world.friends = true;
     expect((await fetch(`${url}/${id}`)).status).toBe(200);
+  });
+
+  it('deletes an own file: its row and the file on disk', async () => {
+    const id = await stored(ADA.id);
+    const res = await fetch(`${url}/${id}`, { method: 'DELETE' });
+    expect(res.status).toBe(204);
+    expect(rows).toHaveLength(0);
+    expect(await readdir(dir)).toEqual([]);
+  });
+
+  it('refuses to delete with an id that is not a UUID', async () => {
+    const res = await fetch(`${url}/abc`, { method: 'DELETE' });
+    expect(res.status).toBe(400);
+    expect(ApiErrorSchema.parse(await res.json()).code).toBe('validation_failed');
+  });
+
+  it('answers 404 when deleting an unknown file', async () => {
+    const res = await fetch(`${url}/${crypto.randomUUID()}`, { method: 'DELETE' });
+    expect(res.status).toBe(404);
+    expect(ApiErrorSchema.parse(await res.json()).code).toBe('not_found');
+  });
+
+  it("refuses to delete another member's file, and keeps it", async () => {
+    const id = await stored(BAO);
+    const res = await fetch(`${url}/${id}`, { method: 'DELETE' });
+    expect(res.status).toBe(403);
+    expect(ApiErrorSchema.parse(await res.json()).code).toBe('forbidden');
+    expect(rows).toHaveLength(1);
+    expect(await readdir(dir)).toHaveLength(1);
   });
 });

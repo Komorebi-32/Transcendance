@@ -24,8 +24,7 @@ export class FilesService {
 
   /** Saves the file under a generated name and returns its id. */
   async create(file: Express.Multer.File): Promise<{ id: Uuid }> {
-    const owner = await this.prisma.user.findUnique({ where: { email: DEMO_OWNER_EMAIL } });
-    if (!owner) throw new ApiException('internal', 'Demo member missing: run make seed');
+    const owner = await this.demoMember();
 
     const name = randomUUID();
     const dir = resolve(this.config.uploadDir);
@@ -51,9 +50,7 @@ export class FilesService {
 
   /** Reads a file the demo member may see, with its type. */
   async get(id: Uuid): Promise<{ mimeType: string; content: Buffer }> {
-    const viewer = await this.prisma.user.findUnique({ where: { email: DEMO_OWNER_EMAIL } });
-    if (!viewer) throw new ApiException('internal', 'Demo member missing: run make seed');
-
+    const viewer = await this.demoMember();
     const row = await this.prisma.file.findUnique({ where: { id } });
     if (!row) throw new ApiException('not_found', `File ${id} not found`);
     if (!(await this.canSee(viewer.id, row.ownerId))) {
@@ -63,6 +60,26 @@ export class FilesService {
     // The path comes from the database, never from the request
     const content = await readFile(join(resolve(this.config.uploadDir), row.storagePath));
     return { mimeType: row.mimeType, content };
+  }
+
+  /** Deletes a file of the demo member: its row, then the file on disk. */
+  async remove(id: Uuid): Promise<void> {
+    const owner = await this.demoMember();
+    const row = await this.prisma.file.findUnique({ where: { id } });
+    if (!row) throw new ApiException('not_found', `File ${id} not found`);
+    if (row.ownerId !== owner.id) {
+      throw new ApiException('forbidden', 'Only the owner can delete this file');
+    }
+
+    await this.prisma.file.delete({ where: { id } });
+    await rm(join(resolve(this.config.uploadDir), row.storagePath), { force: true });
+  }
+
+  /** TEMPORARY until login exists: the member who sends and sees files. */
+  private async demoMember() {
+    const member = await this.prisma.user.findUnique({ where: { email: DEMO_OWNER_EMAIL } });
+    if (!member) throw new ApiException('internal', 'Demo member missing: run make seed');
+    return member;
   }
 
   /** A file follows the visibility of its owner's room (database_schema.md). */
