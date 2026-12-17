@@ -43,6 +43,22 @@ The type is read from the content of the file, not from its name: a GIF renamed 
 
 The file is saved under a generated name (a UUID) in the folder `UPLOAD_DIR` (default `uploads`, outside the web root). Its row in `files` keeps the type read from the content, the size, the generated name and a SHA-256 checksum.
 
-Known limit: through the proxy (https://localhost:8443), requests over 1 MB are refused until the proxy limit is raised (Merve).
+Through the proxy (https://localhost:8443), nginx accepts requests up to 11 MB on `/api/` (PR #40), and `make` keeps the files in the `uploads` volume.
 
-`GET` and `DELETE /api/files/:id` come next (sub-issues #33 and #34).
+### `GET /api/files/:id`
+
+Sends one file back, so a page can show it. Code: `apps/api/src/modules/content/` (sub-issue #33).
+
+- **Response:** `200` with the file itself, its type in `Content-Type` (`image/png`, `image/jpeg` or `application/pdf`).
+- **Who may see it:** a file follows the visibility of its owner's room. The owner always sees it; for a `public` room, everyone; for a `friends_only` room, accepted friends only; for a `private` room, nobody else. Until login exists, the viewer is the demo member Ada.
+
+| Problem                               | Error code          | Status |
+| ------------------------------------- | ------------------- | ------ |
+| The id is not a UUID                  | `validation_failed` | 400    |
+| The room is not visible to the viewer | `forbidden`         | 403    |
+| No file with this id                  | `not_found`         | 404    |
+
+The file is read from `UPLOAD_DIR`, under the name kept in its row: never from a path sent in the request.
+
+`DELETE /api/files/:id` comes next (sub-issue #34).
+
