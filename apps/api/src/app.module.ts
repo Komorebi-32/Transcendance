@@ -3,6 +3,7 @@ import { PrismaModule } from './common/prisma/prisma.module';
 import { SystemModule } from './modules/system/system.module';
 import { AppEventsModule } from './common/events/app-events.module';
 import { AppConfigModule } from './common/config/app-config.module';
+import { SocialModule } from './modules/social/social.module';
 import { NotesModule } from './modules/notes/notes.module';
 
 /**
@@ -11,6 +12,13 @@ import { NotesModule } from './modules/notes/notes.module';
  *   B → IdentityModule   C → SocialModule   D → ContentModule
  */
 @Module({
-  imports: [AppConfigModule, AppEventsModule, PrismaModule, SystemModule, NotesModule],
+  imports: [
+    AppConfigModule,
+    AppEventsModule,
+    PrismaModule,
+    SystemModule,
+    NotesModule,
+    SocialModule,
+  ],
 })
 export class AppModule {}
