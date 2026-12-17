@@ -60,5 +60,18 @@ Sends one file back, so a page can show it. Code: `apps/api/src/modules/content/
 
 The file is read from `UPLOAD_DIR`, under the name kept in its row: never from a path sent in the request.
 
-`DELETE /api/files/:id` comes next (sub-issue #34).
+### `DELETE /api/files/:id`
+
+Deletes one file. Code: `apps/api/src/modules/content/` (sub-issue #34). The remove button of the upload field calls it (`deleteFile` in `upload.data.ts`).
+
+- **Response:** `204` with no body.
+- **Who may delete it:** only its owner. Until login exists, the demo member Ada.
+
+| Problem                     | Error code          | Status |
+| --------------------------- | ------------------- | ------ |
+| The id is not a UUID        | `validation_failed` | 400    |
+| The member is not the owner | `forbidden`         | 403    |
+| No file with this id        | `not_found`         | 404    |
+
+The row in `files` is deleted first, then the file in `UPLOAD_DIR`. Contents and avatars that showed the file keep their row: their `file_id` becomes empty (`ON DELETE SET NULL`).
 
