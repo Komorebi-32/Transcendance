@@ -1,6 +1,4 @@
-*This project has been created as part of the 42 curriculum by bkaras-g, meelma, agouin, Samira Haddad.*
-
-<!-- Before the evaluation: replace "Samira Haddad" above with her 42 login. -->
+*This project has been created as part of the 42 curriculum by bkaras-g, meelma, agouin, hsamira and mgingast.*
 
 **English** · [Français](README.fr.md)
 
@@ -12,7 +10,7 @@
 
 Showcase Room is a web app where each member has a cosy 2D room and uses it to share what they love. The objects in the room are clickable: the bookshelf opens the books, the vinyl player opens the music, and so on. Visitors explore the room of a friend, see new contents appear live and chat with them.
 
-It is the last project of the 42 common core, built by a team of four.
+It is the last project of the 42 common core, built by a team of five.
 
 **Key features planned**
 
@@ -57,12 +55,11 @@ More details and solutions to common problems: [getting-started.md](documentatio
 
 | Member | Roles | Responsibilities |
 |---|---|---|
-| Benjamin (bkaras-g) | Project Manager, Product Owner, developer | Accounts and login, design system, room page |
-| Merve (meelma) | Developer | Platform: Docker, database, shared code, translations, installable app |
 | Amandine (agouin) | Developer | Profiles, friends, chat, live updates, notifications, final README |
-| Samira Haddad | Developer | Contents, file upload, search, image tags, moderation, personal data |
-
-The Technical Lead is not chosen yet. Matthieu may add a 3D version of the room if there is time.
+| Benjamin (bkaras-g) | Project Manager, Product Owner, Developer | Accounts and login, frontend: design system and room page |
+| Matthieu (mgingast) | Developer | 3D version of the room |
+| Merve (meelma) | Technical lead, Developer | Platform: Docker, database, shared code, translations, installable app |
+| Samira (hsamira) | Developer | Contents, file upload, search, image tags, moderation, personal data |
 
 ## Project Management
 
@@ -147,7 +144,7 @@ The subject requires 14 points. We plan 21: the 7 extra points protect the proje
 
 | Module | Type | Points | Why we chose it | Who | Status |
 |---|---|---|---|---|---|
-| Frameworks, front and back | Major | 2 | A common structure for four people | Merve | Base ready |
+| Frameworks, front and back | Major | 2 | A common structure for five people | Merve | Base ready |
 | Real-time features | Major | 2 | See new contents and messages live | Amandine | In progress |
 | User interaction | Major | 2 | Chat, profiles and friends are the heart of sharing | Amandine | Planned |
 | Standard user management | Major | 2 | Each member needs a profile and an avatar | Amandine | Planned |
@@ -192,6 +189,6 @@ The team will add the challenges it faced, and how it solved them, at the end of
 
 ### How AI was used
 
-- **Benjamin** uses AI as a teaching assistant, and to generate drafts of the room picture from written prompts. Apart from some rare boilerplate, his code is not generated with AI.
+- **Benjamin** uses AI as a teaching assistant, and to generate code with AI. The generated code is read and understood. 
 - **This README** was drafted with Claude (Anthropic) from the documentation and the Git history of the project.
 - The other members will describe their own use before the evaluation.
