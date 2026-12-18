@@ -1,4 +1,4 @@
-*Ce projet a été réalisé dans le cadre du cursus de 42 par bkaras-g, meelma, agouin, Samira Haddad.*
+*Ce projet a été réalisé dans le cadre du cursus de 42 par bkaras-g, meelma, agouin, hsamira et mgingast.*
 
 [English](README.md) · **Français** (traduction : la version anglaise fait foi)
 
@@ -10,7 +10,7 @@
 
 Showcase Room est une application web où chaque membre a une pièce 2D chaleureuse, dans laquelle il partage ce qu'il aime. Les objets de la pièce sont cliquables : la bibliothèque ouvre les livres, le tourne-disque ouvre la musique, etc. Les visiteurs explorent la pièce d'un ami, voient les nouveaux contenus apparaître en direct et discutent avec lui.
 
-C'est le dernier projet du tronc commun de 42, réalisé par une équipe de quatre personnes.
+C'est le dernier projet du tronc commun de 42, réalisé par une équipe de cinq personnes.
 
 **Fonctionnalités prévues**
 
@@ -55,12 +55,12 @@ Plus de détails et solutions aux problèmes courants : [getting-started.fr.md](
 
 | Membre | Rôles | Responsabilités |
 |---|---|---|
-| Benjamin (bkaras-g) | Project Manager, Product Owner, développement | Comptes et connexion, design system, page de la pièce |
-| Merve (meelma) | Développement | Plateforme : Docker, base de données, code partagé, traductions, application installable |
 | Amandine (agouin) | Développement | Profils, amis, chat, mises à jour en direct, notifications, README final |
-| Samira Haddad | Développement | Contenus, envoi de fichiers, recherche, tags d'images, modération, données personnelles |
+| Benjamin (bkaras-g) | Project Manager, Product Owner, développement | Comptes et connexion, frontend : design system et page de la pièce |
+| Matthieu (mgingast) | Développement | Version 3D de la pièce |
+| Merve (meelma) | Technical lead, développement | Plateforme : Docker, base de données, code partagé, traductions, application installable |
+| Samira (hsamira) | Développement | Contenus, envoi de fichiers, recherche, tags d'images, modération, données personnelles |
 
-Le Technical Lead n'est pas encore choisi. Matthieu ajoutera peut-être une version 3D de la pièce s'il reste du temps.
 
 ## Gestion de projet
 
@@ -145,7 +145,7 @@ Le sujet demande 14 points. Nous en prévoyons 21 : les 7 points en plus protèg
 
 | Module | Type | Points | Pourquoi ce choix | Qui | État |
 |---|---|---|---|---|---|
-| Frameworks, front et back | Majeur | 2 | Une structure commune pour quatre personnes | Merve | Base prête |
+| Frameworks, front et back | Majeur | 2 | Une structure commune pour cinq personnes | Merve | Base prête |
 | Temps réel | Majeur | 2 | Voir les nouveaux contenus et les messages en direct | Amandine | En cours |
 | Interactions entre membres | Majeur | 2 | Le chat, les profils et les amis sont au cœur du partage | Amandine | Prévu |
 | Gestion standard des utilisateurs | Majeur | 2 | Chaque membre a besoin d'un profil et d'un avatar | Amandine | Prévu |
@@ -190,6 +190,6 @@ L'équipe ajoutera les difficultés rencontrées, et leurs solutions, à la fin 
 
 ### Utilisation de l'IA
 
-- **Benjamin** utilise l'IA comme assistant pédagogique, et pour générer des brouillons de l'image de la pièce à partir de prompts écrits. À part de rares morceaux de code répétitif, son code n'est pas généré par IA.
+- **Benjamin** utilise l'IA comme assistant pédagogique, et pour générer du code avec l'IA. Le code généré est relu et compris.
 - **Ce README** a été rédigé avec Claude (Anthropic) à partir de la documentation et de l'historique Git du projet.
 - Les autres membres décriront leur propre utilisation avant l'évaluation.
