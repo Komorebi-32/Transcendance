@@ -144,6 +144,13 @@ describe('/api/files', () => {
     expect(await readdir(dir).catch(() => [])).toEqual([]);
   });
 
+  it('refuses a request without a file with a 400, and saves nothing', async () => {
+    const res = await fetch(url, { method: 'POST', body: new FormData() });
+    expect(res.status).toBe(400);
+    expect(ApiErrorSchema.parse(await res.json()).code).toBe('validation_failed');
+    expect(rows).toHaveLength(0);
+  });
+
   /** Puts a PNG on disk and in the table, owned by `ownerId`, and returns its id. */
   const stored = async (ownerId: string) => {
     const row = {

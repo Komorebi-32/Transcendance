@@ -34,10 +34,11 @@ Uploads one file. Code: `apps/api/src/modules/content/` (sub-issue #32).
 
 The API checks the file again, whatever the web app did:
 
-| Problem                                                       | Error code               | Status |
-| ------------------------------------------------------------- | ------------------------ | ------ |
-| Larger than `FILE_MAX_SIZE`                                   | `payload_too_large`      | 413    |
-| No file, or a type read from the content not in the list      | `unsupported_media_type` | 415    |
+| Problem                                      | Error code               | Status |
+| -------------------------------------------- | ------------------------ | ------ |
+| No part named `file`                         | `validation_failed`      | 400    |
+| Larger than `FILE_MAX_SIZE`                  | `payload_too_large`      | 413    |
+| A type read from the content not in the list | `unsupported_media_type` | 415    |
 
 The type is read from the content of the file, not from its name: a GIF renamed `photo.png` is refused.
 
