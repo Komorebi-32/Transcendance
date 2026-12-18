@@ -7,3 +7,5 @@ infra/proxy/certs
 .env
 .env.*
 *.log
+# Files uploaded during pnpm dev (UPLOAD_DIR defaults to apps/api/uploads)
+apps/api/uploads

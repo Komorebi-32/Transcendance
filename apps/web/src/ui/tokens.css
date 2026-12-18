@@ -1,0 +1,36 @@
+/*
+ * Design tokens, with the names of the Figma variables. Owner: Benjamin (design system).
+ * Values: the cubadust 2004 prototype, until the team picks the design system (front.md §6).
+ * Components use only these variables, so a new look changes this file and nothing else.
+ */
+:root {
+  --color-text-primary: #2b2b2b;
+  --color-text-secondary: #5e5e5a;
+  --color-text-link: #c24e00;
+  --color-text-error: #a12f23;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #f7f7f3;
+  --color-bg-band: #e2e2da;
+  --color-border-default: #9e9e96;
+  --color-border-error: #c0392b;
+  --color-border-focus: #c24e00;
+  --color-action-primary: #5e5e5a;
+  --color-action-secondary: #e2e2da;
+
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+
+  --radius-md: 0;
+  --radius-full: 999px;
+
+  /* Text styles: weight, size/line height, family */
+  --font-family: 'Noto Sans', system-ui, sans-serif;
+  --font-body: 400 13px/19px var(--font-family);
+  --font-body-strong: 700 13px/19px var(--font-family);
+  --font-body-small: 400 11px/16px var(--font-family);
+  --font-label: 400 11px/15px var(--font-family);
+}

@@ -1,0 +1,79 @@
+[English](content.md) · **Français** (traduction : la version anglaise fait foi)
+
+# Contrats des contenus
+
+_Responsable : groupe D, Contenus (Samira)_
+
+Les schémas, les routes et les limites d'envoi du groupe des contenus. Vue d'ensemble de tous les contrats : [contracts.fr.md](../platform/contracts.fr.md).
+
+## Limites d'envoi
+
+Définies une seule fois dans `packages/shared/src/content/files.ts`, et utilisées par l'application web et par l'API.
+
+| Règle           | Valeur                                                        | Constante         |
+| --------------- | ------------------------------------------------------------- | ----------------- |
+| Taille maximale | 10 Mo (10 485 760 octets)                                     | `FILE_MAX_SIZE`   |
+| Types acceptés  | PNG, JPEG, PDF (`image/png`, `image/jpeg`, `application/pdf`) | `FILE_MIME_TYPES` |
+
+Un fichier qui ne respecte pas une règle est refusé avant d'être envoyé :
+
+| Problème     | Code d'erreur            | Statut |
+| ------------ | ------------------------ | ------ |
+| Mauvais type | `unsupported_media_type` | 415    |
+| Trop gros    | `payload_too_large`      | 413    |
+
+L'application web vérifie chaque fichier dans `uploadFile` (`apps/web/src/features/content/upload.data.ts`), y compris les fichiers déposés sur le champ : l'attribut `accept` ne filtre que le sélecteur de fichiers.
+
+## Routes
+
+### `POST /api/files`
+
+Envoie un fichier. Code : `apps/api/src/modules/content/` (sous-issue #32).
+
+- **Requête :** `multipart/form-data` avec une partie nommée `file`.
+- **Réponse :** `201` avec `{ "id": "<uuid>" }`, vérifiée avec `UploadedFileSchema`.
+- **Propriétaire du fichier :** le membre qui l'envoie. Tant que la connexion n'existe pas, chaque fichier appartient au membre de démo Ada (`make seed`).
+
+L'API vérifie de nouveau le fichier, quoi qu'ait fait l'application web :
+
+| Problème                                       | Code d'erreur            | Statut |
+| ---------------------------------------------- | ------------------------ | ------ |
+| Pas de partie nommée `file`                    | `validation_failed`      | 400    |
+| Plus gros que `FILE_MAX_SIZE`                  | `payload_too_large`      | 413    |
+| Un type lu dans le contenu, absent de la liste | `unsupported_media_type` | 415    |
+
+Le type est lu dans le contenu du fichier, pas dans son nom : un GIF renommé `photo.png` est refusé.
+
+Le fichier est enregistré sous un nom généré (un UUID) dans le dossier `UPLOAD_DIR` (par défaut `uploads`, hors de la racine web). Sa ligne dans `files` garde le type lu dans le contenu, la taille, le nom généré et une somme de contrôle SHA-256.
+
+À travers le proxy (https://localhost:8443), nginx accepte les requêtes jusqu'à 11 Mo sur `/api/` (PR #40), et `make` garde les fichiers dans le volume `uploads`.
+
+### `GET /api/files/:id`
+
+Renvoie un fichier, pour qu'une page puisse l'afficher. Code : `apps/api/src/modules/content/` (sous-issue #33).
+
+- **Réponse :** `200` avec le fichier lui-même, et son type dans `Content-Type` (`image/png`, `image/jpeg` ou `application/pdf`).
+- **Qui peut le voir :** un fichier suit la visibilité de la pièce de son propriétaire. Le propriétaire le voit toujours ; pour une pièce `public`, tout le monde ; pour une pièce `friends_only`, seulement les amis acceptés ; pour une pièce `private`, personne d'autre. Tant que la connexion n'existe pas, le membre qui regarde est le membre de démo Ada.
+
+| Problème                                  | Code d'erreur       | Statut |
+| ----------------------------------------- | ------------------- | ------ |
+| L'id n'est pas un UUID                    | `validation_failed` | 400    |
+| La pièce n'est pas visible pour ce membre | `forbidden`         | 403    |
+| Aucun fichier avec cet id                 | `not_found`         | 404    |
+
+Le fichier est lu dans `UPLOAD_DIR`, sous le nom gardé dans sa ligne : jamais depuis un chemin envoyé dans la requête.
+
+### `DELETE /api/files/:id`
+
+Supprime un fichier. Code : `apps/api/src/modules/content/` (sous-issue #34). Le bouton « Supprimer » du champ d'envoi l'appelle (`deleteFile` dans `upload.data.ts`).
+
+- **Réponse :** `204` sans corps.
+- **Qui peut le supprimer :** seulement son propriétaire. Tant que la connexion n'existe pas, le membre de démo Ada.
+
+| Problème                            | Code d'erreur       | Statut |
+| ----------------------------------- | ------------------- | ------ |
+| L'id n'est pas un UUID              | `validation_failed` | 400    |
+| Le membre n'est pas le propriétaire | `forbidden`         | 403    |
+| Aucun fichier avec cet id           | `not_found`         | 404    |
+
+La ligne dans `files` est supprimée d'abord, puis le fichier dans `UPLOAD_DIR`. Les contenus et les avatars qui montraient le fichier gardent leur ligne : leur `file_id` devient vide (`ON DELETE SET NULL`).
