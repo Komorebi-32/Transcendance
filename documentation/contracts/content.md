@@ -1,3 +1,5 @@
+**English** · [Français](content.fr.md)
+
 # Content contracts
 
 _Owner: group D, Content (Samira)_
