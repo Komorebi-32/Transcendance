@@ -1,0 +1,165 @@
+.upload-field {
+  max-width: 360px;
+}
+
+.upload-field__label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+}
+
+/* The box: one look per step */
+.upload-field__box {
+  display: flex;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+.upload-field__box--empty {
+  position: relative; /* holds the hidden input */
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  border-style: dashed;
+  background: var(--color-bg-subtle);
+  text-align: center;
+  cursor: pointer;
+}
+
+.upload-field__box--empty[data-invalid] {
+  border-color: var(--color-border-error);
+}
+
+.upload-field__box--empty:has(:focus-visible) {
+  outline: 2px solid var(--color-border-focus);
+}
+
+.upload-field__box--uploading {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+}
+
+.upload-field__box--done {
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+/* Invisible, but still there for the keyboard and screen readers */
+.upload-field__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* The icon is a mask, so it takes its color from the tokens */
+.upload-field__icon {
+  width: 24px;
+  height: 24px;
+  background: var(--color-text-secondary);
+  mask: url('./icons/upload.svg');
+}
+
+.upload-field__prompt {
+  color: var(--color-text-primary);
+  font: var(--font-body);
+}
+
+.upload-field__link {
+  color: var(--color-text-link);
+}
+
+.upload-field__small {
+  color: var(--color-text-secondary);
+  font: var(--font-body-small);
+}
+
+/* A long file name is cut with "…" */
+.upload-field__name {
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font: var(--font-body-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload-field__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+/* Each browser has its own names for the two parts of <progress> */
+.upload-field__progress {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-action-secondary);
+  appearance: none;
+}
+
+.upload-field__progress::-webkit-progress-bar {
+  background: var(--color-action-secondary);
+}
+
+.upload-field__progress::-webkit-progress-value {
+  border-radius: var(--radius-full);
+  background: var(--color-action-primary);
+}
+
+.upload-field__progress::-moz-progress-bar {
+  border-radius: var(--radius-full);
+  background: var(--color-action-primary);
+}
+
+.upload-field__preview {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  background: var(--color-bg-band);
+}
+
+.upload-field__preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.upload-field__details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-width: 0; /* lets a long file name shrink */
+}
+
+.upload-field__remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-link);
+  font: var(--font-body-small);
+  cursor: pointer;
+}
+
+.upload-field__remove:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.upload-field__error {
+  display: block;
+  margin-top: var(--space-xs);
+  color: var(--color-text-error);
+  font: var(--font-body-small);
+}

@@ -15,7 +15,23 @@ export interface RequestOptions {
   signal?: AbortSignal;
 }
 
+export interface UploadOptions extends RequestOptions {
+  /** Called as the file is sent, with the part already sent: from 0 to 1. */
+  onProgress?: (progress: number) => void;
+  /** POST by default; PUT or PATCH to replace a file (e.g. an avatar). */
+  method?: 'POST' | 'PUT' | 'PATCH';
+}
+
 type Method = 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
+
+const url = (path: string) => `/${API_PREFIX}${path}`;
+
+/** The browser never reached the API. */
+const networkError = (cause: unknown) =>
+  new ApiRequestError(
+    { statusCode: 0, code: NETWORK_ERROR, message: 'The API could not be reached' },
+    { cause },
+  );
 
 /**
  * Calls the API at `/api<path>`. Owner: A (platform).
@@ -38,15 +54,70 @@ async function request<T>(
 
   let response: Response;
   try {
-    response = await fetch(`/${API_PREFIX}${path}`, { method, headers, body: payload, signal });
+    response = await fetch(url(path), { method, headers, body: payload, signal });
   } catch (error) {
     if (signal?.aborted) throw error; // cancelled on purpose: not an API error
-    throw new ApiRequestError(
-      { statusCode: 0, code: NETWORK_ERROR, message: 'The API could not be reached' },
-      { cause: error },
-    );
+    throw networkError(error);
   }
+  return readResponse(response, `${method} ${path}`, schema);
+}
 
+/**
+ * Sends a file with progress. `fetch` can't report how much of a request is sent,
+ * so this one uses XMLHttpRequest; everything after the answer is shared with
+ * `request`, so errors and the schema check work the same way.
+ */
+function upload<T>(
+  path: string,
+  form: FormData,
+  schema: ResponseSchema<T>,
+  { signal, onProgress, method = 'POST' }: UploadOptions = {},
+): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    if (signal?.aborted) return reject(signal.reason);
+
+    const xhr = new XMLHttpRequest();
+    const cancel = () => xhr.abort();
+    signal?.addEventListener('abort', cancel, { once: true });
+    const done = () => signal?.removeEventListener('abort', cancel);
+
+    xhr.open(method, url(path));
+    xhr.setRequestHeader('Accept', 'application/json');
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable) onProgress?.(event.loaded / event.total);
+    };
+    xhr.upload.onload = () => onProgress?.(1); // the whole file is sent
+    xhr.onload = () => {
+      done();
+      // Same answer as fetch would give, so readResponse handles both
+      const body = xhr.status === 204 ? null : xhr.responseText;
+      const headers = { 'Content-Type': xhr.getResponseHeader('Content-Type') ?? '' };
+      resolve(
+        readResponse(
+          new Response(body, { status: xhr.status, headers }),
+          `${method} ${path}`,
+          schema,
+        ),
+      );
+    };
+    xhr.onerror = () => {
+      done();
+      reject(networkError(new Error('XMLHttpRequest failed')));
+    };
+    xhr.onabort = () => {
+      done();
+      reject(signal?.reason ?? new DOMException('Aborted', 'AbortError')); // cancelled on purpose
+    };
+    xhr.send(form); // the browser sets the multipart Content-Type itself
+  });
+}
+
+/** After the answer, for `request` and `upload` alike. */
+async function readResponse<T>(
+  response: Response,
+  call: string,
+  schema?: ResponseSchema<T>,
+): Promise<T> {
   if (!response.ok) throw await readError(response);
   if (!schema || response.status === 204) return undefined as T;
 
@@ -54,7 +125,7 @@ async function request<T>(
     return schema.parse(await response.json());
   } catch (error) {
     // The API answered, but not with what the contract says: a bug, not the member's fault.
-    console.error(`${method} ${path}: the response does not match its schema`, error);
+    console.error(`${call}: the response does not match its schema`, error);
     throw new ApiRequestError(
       { statusCode: response.status, code: 'internal', message: 'Unexpected response' },
       { cause: error },
@@ -97,4 +168,6 @@ export const api = {
   ) => request('PUT', path, { body, schema, ...options }),
   delete: <T = void>(path: string, schema?: ResponseSchema<T>, options?: RequestOptions) =>
     request('DELETE', path, { schema, ...options }),
+  /** A file with a progress bar: `api.upload('/files', form, Schema, { signal, onProgress })`. */
+  upload,
 };
