@@ -279,30 +279,55 @@ Ce sont des états ou des panneaux plutôt que des pages entières, mais chacun 
 
 Le module Custom design system (mineur, sujet p. 12) demande au moins 10 composants réutilisables, une palette de couleurs, une typographie et des icônes. Avant de le construire, on compare plusieurs prototypes.
 
-- Chaque prototype part d'une image de `design/inspirations/design_system_inspirations/` (§6.1).
+- Les six premiers prototypes partent chacun d'une image de `design/inspirations/design_system_inspirations/` (§6.1). Les deux derniers partent plutôt d'une image de la pièce (§3.2) : `pixel_art.png` et `lego.png`, dans `design/prototypes/showcase_room/`. Leurs couleurs sont prises dans l'image, et leurs polices et leur style de composants suivent sa façon de dessiner.
 - Chacun montre les 4 pages de la v1 (§5), construites uniquement avec ses propres composants, pour juger le style sur de vraies pages et pas sur une liste de composants.
-- Tous les prototypes partagent les mêmes mises en page, tirées de `design/inspirations/elements_layout/` (§6.1). Seul le style change d'un prototype à l'autre.
+- Tous les prototypes partagent les mêmes mises en page, tirées de `design/inspirations/elements_layout/`, et le même style d'icônes, tiré de `design/inspirations/icons/` (§6.1). Seuls les couleurs, la typographie et le style des composants changent d'un prototype à l'autre.
 - Thème clair uniquement : pas de mode sombre.
-- L'image de la pièce n'est pas encore choisie (§3), donc les prototypes utilisent une image de pièce provisoire. L'image choisie la remplace plus tard, et les prototypes ajustent alors leurs couleurs à ses tons chauds (§3.2).
-- Les prototypes sont rangés dans le dépôt, dans `design/prototypes/`, un dossier par prototype.
+- L'image de la pièce n'est pas encore choisie (§3), donc les prototypes utilisent une image de pièce provisoire. L'image choisie la remplace plus tard, et les prototypes ajustent alors leurs couleurs à ses tons chauds (§3.2). Les deux prototypes tirés d'une image de la pièce montrent déjà leur propre image.
+- Les prototypes sont faits dans Figma, un fichier par prototype. Les fichiers Figma sont les originaux ; ce document garde leurs liens :
+  - Twitter 2008 : https://www.figma.com/design/1Z1490G7u4EmAY5Ua873Dx
+  - CSS Zen Garden 2003 : https://www.figma.com/design/zl26ifbfQtLtE7cjUytsue
+  - cubadust 2004 : https://www.figma.com/design/mcnYPcC0S7jZoD5dX224Nb
+  - cubadust 2007 : https://www.figma.com/design/A5hCWuuwkBu1sjTwd7NCZE
+  - CSS Zen Garden 2003 Blue : https://www.figma.com/design/nnqHn5dtfOwlhMLVFpMv8n
+  - CSS Zen Garden 2003 Orange : https://www.figma.com/design/mKCTBLlp6DidqvINQvmnFV
+  - Pixel art room : https://www.figma.com/design/tRaHFXfxqnjhX1RTQd5VRl
+  - Toy bricks room : https://www.figma.com/design/8y3gcvJmxqYaaiKc65vmYI
+- Chaque fichier a quatre pages : Cover (couverture), Foundations (couleurs, typographie, espacements, effets, icônes), Components (composants) et Screens (les 4 pages de la v1 en version ordinateur, 1440 px de large, et en version mobile, 390 px de large, plus la page de la pièce avec son menu latéral ouvert).
+- Les sept autres prototypes sont des copies du fichier Twitter 2008, avec leurs propres couleurs, polices et style de composants : ils partagent donc ses composants et ses mises en page.
 - L'équipe en choisit un (ou en mélange plusieurs), puis le construit en composants React dans `apps/web`.
 
 ### 6.1 Images d'inspiration
 
-Les images sont dans `design/inspirations/`. Deux dossiers aux rôles différents guident les prototypes du design system ; le troisième, `showcase_room/`, guide l'image de la pièce (§3). Les captures ne sont que des références : leurs logos, photos et textes n'entrent jamais dans le site.
+Les images sont dans `design/inspirations/`. Trois dossiers aux rôles différents guident les prototypes du design system ; le quatrième, `showcase_room/`, guide l'image de la pièce (§3). Les captures ne sont que des références : leurs logos, photos et textes n'entrent jamais dans le site.
 
-**`design_system_inspirations/` : le style.** Chaque image inspire un prototype : sa palette de couleurs, sa typographie, ses icônes et le style de ses composants, pas sa mise en page. Il y a 6 images, toutes des captures de sites web de 2003 à 2008 : trois designs du CSS Zen Garden (`CSS_Zen_Garden_2003.png`, `CSS_Zen_Garden_2003_blue.png`, `CSS_Zen_Garden_2003_orange.png`), deux versions de cubadust (`cubadust_2004.png`, `cubadust_2007.png`) et Twitter (`twitter_2008.png`).
+**`design_system_inspirations/` : le style.** Chaque image inspire un prototype : sa palette de couleurs, sa typographie et le style de ses composants, pas sa mise en page ni ses icônes. Il y a 6 images, toutes des captures de sites web de 2003 à 2008 : trois designs du CSS Zen Garden (`CSS_Zen_Garden_2003.png`, `CSS_Zen_Garden_2003_blue.png`, `CSS_Zen_Garden_2003_orange.png`), deux versions de cubadust (`cubadust_2004.png`, `cubadust_2007.png`) et Twitter (`twitter_2008.png`).
 
-**`elements_layout/` : la place des éléments.** Chaque image montre où vont les éléments à l'écran pour un type de page. Elle guide la mise en page de tous les prototypes, jamais leurs couleurs, leur typographie ou le style de leurs contenus.
+**`elements_layout/` : la place des éléments.** Chaque image montre où vont les éléments à l'écran, pour une page entière ou pour une partie d'une page. Elle guide la mise en page de tous les prototypes, jamais leurs couleurs, leur typographie ou le style de leurs contenus.
+
+- La page Accueil suit `welcome.png` en entier.
+- Toutes les autres pages, sauf la Showcase room, ont l'en-tête et le menu latéral gauche de `left_side_menu_and_header.png`, avec le contenu de la page à droite.
+- Dans ce contenu, les formulaires suivent `forms.png` et la liste des contenus suit `content_list.png`. Ces deux images sont recadrées sur la partie à suivre : elles ne disent rien du reste de la page.
 
 | Image | Sert pour | Mise en page montrée |
 |---|---|---|
 | `welcome.png` | Accueil | Logo en haut à gauche, sélecteur de langue en haut à droite. Une carte : la présentation et un grand bouton d'inscription à gauche, le formulaire de connexion à droite. Liens de pied de page en bas. Même image que `twitter_2008.png` |
-| `forms.png` | Création et modification du profil, ajout d'un contenu | Une colonne latérale avec la navigation à gauche, le formulaire dans une carte à droite : un champ avec son label par ligne, les champs obligatoires signalés, un compteur de caractères, le bouton en bas |
-| `content_list.png` | Liste des contenus | Une barre en haut avec les sections, les liens profil et connexion à droite, et un champ de recherche. Les catégories dans une colonne à gauche, un contenu mis en avant, puis les contenus en listes, chacun avec une image, un titre et son créateur |
+| `left_side_menu_and_header.png` | L'en-tête et le menu latéral gauche de toutes les pages, sauf Accueil et Showcase room | Un en-tête sur toute la largeur : le titre du site à gauche, un court slogan à droite. En dessous, une colonne de menu à gauche : quelques sections, chacune avec un titre et une liste de liens. Le contenu de la page occupe le reste de la largeur |
+| `forms.png` | Les formulaires seulement (création et modification du profil, ajout d'un contenu), pas la page autour | Le formulaire dans une carte avec une barre de titre. Un champ par ligne, avec son label au-dessus. Les champs obligatoires sont signalés et une légende explique le signe ; les champs facultatifs le disent dans leur label. Une grande zone de texte avec un compteur de caractères en dessous. Le bouton en bas à gauche |
+| `content_list.png` | La partie de la page Liste des contenus qui liste les contenus, pas la page autour | Une liste sous une barre de titre. Un contenu par ligne : son image à gauche ; son titre, son créateur et de petits boutons d'action à droite. Une ligne pointillée entre deux contenus |
 | `responsive_menu.png` | Menu galaxie (§4) | Les éléments tournent en orbite autour d'un logo central, chacun avec son label. Liens légaux en bas |
 
-La page de la pièce n'a pas d'image de mise en page : sa mise en page est au §4.
+La page Showcase room n'a pas d'image de mise en page : l'image de la pièce remplit la page, avec le titre du site et le menu latéral replié dans le coin en haut à gauche, et le menu d'icônes dans le coin en haut à droite (§4).
+
+**`icons/` : le style des icônes.** Chaque prototype dessine ses icônes dans le style de ces modèles, quelles que soient ses couleurs : le style brillant de la fin des années 2000 appelé Frutiger Aero, avec des dégradés vifs, un reflet blanc et une ombre douce. Il y a un modèle pour chaque icône du menu d'icônes (§4), sauf l'avatar, qui est la photo du membre.
+
+| Fichier | Icône | Source |
+|---|---|---|
+| `chat_friends.png` | Amis et chat | Icône « Msn messenger » de Double-J Design, sur [Icon-Icons.com](https://icon-icons.com/authors/42-double-j-design) |
+| `search.png` | Recherche | Icône « Xmag search find export » d'Everaldo, sur [Icon-Icons.com](https://icon-icons.com/authors/28-everaldo) |
+| `notifications.svg`, `notifications.png` | Notifications | Dessinée pour le projet dans le même style : une cloche dorée avec un battant bleu aqua. Le SVG est la source modifiable |
+
+Les deux icônes téléchargées restent sous la licence de leurs auteurs : la vérifier avant que l'un de ces fichiers entre dans le site.
 
 ## 7. Arguments pour l'évaluation
 
