@@ -3,6 +3,7 @@
 Four prompts for the room picture, one per style ([front.md](../../../documentation/front.md) §3.2, issue #29). Each prompt is complete: copy it whole, from the first line to the last. The scene part is the same, word for word, in the four prompts, so the pictures differ by style only.
 
 **How to use them**
+
 - Attach two images, in this order: `design/inspirations/showcase_room/showcase_room_sketch_v2.png` (the layout), then the style model named above the prompt. Crop two of these models first: `lofi.png` to its illustration, without the YouTube texts, and `3D.png` to its right part, without the game menu.
 - With a tool that takes text only (Figma `generate_image`), delete the first paragraph, the one that starts with "Two images are attached".
 - Format: 16:9, for example 1920 × 1080, or the closest size the tool offers.
