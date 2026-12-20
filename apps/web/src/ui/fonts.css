@@ -1,0 +1,12 @@
+/*
+ * The two fonts of the design system, self-hosted: Vite copies the font files into the build,
+ * so no page sends a request to Google Fonts (the visitor's IP address stays with us).
+ * Only the weights the text styles of tokens.css use. Fonts under SIL Open Font License 1.1.
+ * Each file covers several alphabets: the browser downloads only the ones a page needs.
+ */
+@import '@fontsource/nunito/400.css';
+@import '@fontsource/nunito/400-italic.css';
+@import '@fontsource/nunito/700.css';
+@import '@fontsource/fredoka/500.css';
+@import '@fontsource/fredoka/600.css';
+@import '@fontsource/fredoka/700.css';

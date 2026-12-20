@@ -12,6 +12,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
     "@ft/shared": "workspace:*",
     "i18next": "^27.2.11",
     "i18next-browser-languagedetector": "^8.3.1",
