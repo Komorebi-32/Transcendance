@@ -187,6 +187,16 @@ A step built "when needed" can also be split by component: if only the avatar is
 
 Steps 5a, 6 and 7 only need step 4: if two people work on the toolkit, they can run in parallel.
 
+### Changes in the files of Merve (platform)
+
+Three steps touch files that belong to Merve. `CODEOWNERS` still has placeholders, so GitHub doesn't ask for the review by itself: request it by hand on these PRs.
+
+| Point | The situation | Choice | When |
+|---|---|---|---|
+| 1. Gallery route | `/kit` must be registered in `app/router.tsx`, whose comment says "Groups don't edit this file" | Ask Merve to accept a one-line exception | Step 2 |
+| 2. Footer | `app/layout/RootLayout.tsx` contains plain footer HTML, to be replaced by the styled `Footer` | Nothing to decide: [platform/base-overview.md](platform/base-overview.md) already says the design system can "restyle or replace it". Tell Merve | Step 8 |
+| 3. Header and side menu | The comment of `RootLayout.tsx` says "No shared header", but [front.md](front.md) §4 and §6.1 give most pages the same header and side menu | **The router adds them once**: `AppLayout` is a parent route, and the pages are its children. To confirm with Merve | Agreed before step 9 |
+
 ### Step 0. Docs
 
 - `front.md` and `front.fr.md`: the toy bricks picture and design system are approved (Dec 20).
@@ -211,7 +221,7 @@ Steps 5a, 6 and 7 only need step 4: if two people work on the toolkit, they can 
 **Goal:** one page shows everything the toolkit has, and each later PR adds to it.
 
 - `ui/gallery/GalleryPage.tsx`: a page with one section per family. In this step: colors (a swatch per color token, with its name, read with `getComputedStyle` so the value shown is the real one), text styles (a sample line per style), spacing, radius and shadows.
-- `ui/gallery/routes.tsx` exports `kitRoutes` (`/kit`). `app/router.tsx` belongs to Merve (platform): adding `...kitRoutes` to it is a one-line change, agreed with her in the PR.
+- `ui/gallery/routes.tsx` exports `kitRoutes` (`/kit`). `app/router.tsx` belongs to Merve (platform): adding `...kitRoutes` to it is a one-line exception to its "Groups don't edit this file" rule, to agree with Merve first.
 - Each section is a small component (`ColorsSection`, `ButtonSection`…), so a later PR adds one file and one line.
 - Available in every build, not linked from any menu: evaluators can open it to check the design system module (only fully demonstrable modules count, subject p. 11). Its texts are not translated: it is a tool, not a page of the site.
 
@@ -292,7 +302,7 @@ The biggest step. If its PR goes past ~400 lines, split it: 8a (menu item, side 
 - `MenuItem`: a React Router `NavLink`, so the `current` state (`aria-current="page"`) is automatic.
 - `IconMenu`: the icon menu of the room page and of the header (search, notifications, friends and chat, the member's avatar). Each item is a link or a button with a label shown on hover and focus ([front.md](front.md) §4). The notification count is a prop: group C feeds it.
 - `Header`: `type` = `welcome` (logo and language switcher, `welcome.png`) | `member` (site title, tagline, icon menu, `left_side_menu_and_header.png`).
-- `Footer`: the Privacy Policy and Terms of Service links and the language switcher, styled. `app/layout/RootLayout.tsx` (Merve) already renders the footer markup: it switches to this component, in this PR or in a follow-up agreed with her.
+- `Footer`: the Privacy Policy and Terms of Service links and the language switcher, styled. `app/layout/RootLayout.tsx` (Merve) already renders the footer markup: it switches to this component in this PR. Tell Merve.
 - `PageBackground` (`Background/Page` in Figma): the background of the pages, desktop and mobile.
 
 **Done when:** each component is in the gallery, the side menu works with the keyboard only (open, move, close with Escape), and the mobile variants show below 768 px.
@@ -304,10 +314,21 @@ The biggest step. If its PR goes past ~400 lines, split it: 8a (menu item, side 
 - `AppLayout`: the member header across the top, the unfolded side menu on the left, the page content on the right. On phones, the side menu becomes the overlay, opened from the header.
 - `WelcomeLayout`: the welcome header, one centred card area (`welcome.png`).
 - `RoomLayout`: the content (the room picture) fills the screen; the site title and the folded side menu in the top left corner, the icon menu in the top right corner. The room picture and its hotspots are not part of it: the room page passes them as children (§7).
-- Layouts are components that a page puts around its content (`<AppLayout title=…>…</AppLayout>`), or `element`s of a parent route in `features/<area>/routes.tsx`. They don't replace `RootLayout`: the footer stays there.
+- **The router adds `AppLayout` once.** In `app/router.tsx`, it is the `element` of a parent route, inside `RootLayout`, and the pages are its `children`:
+
+  ```tsx
+  {
+    element: <AppLayout><Outlet /></AppLayout>, // header + side menu; the page goes in <Outlet />
+    children: [...socialRoutes, ...contentRoutes],
+  }
+  ```
+
+  A page can't forget the header and the side menu, and they stay in place when the member moves from one page to another. Pages don't wrap themselves in `AppLayout`.
+- **Welcome and the room stay outside this group**, each with its own layout (`WelcomeLayout`, `RoomLayout`). The other pages of group B (the profile, for example) go inside it, so `identityRoutes` has to be split in two lists.
+- The layouts don't replace `RootLayout`: the footer stays there.
 - The data the layouts need (the member, the side menu links, the notification count) comes in as props. A small `useLayoutData()` hook can fill them later, once the API endpoints exist; until then, the mock data of step 10 fills them.
 
-`RootLayout.tsx` says "no shared header: each kind of page has its own top area". That was written before the Dec 10 decision of one side menu on every page except Welcome ([front.md](front.md) §4). The layouts follow the decision; the comment and `base-overview.md` get updated with Merve in this PR.
+`RootLayout.tsx` and `base-overview.md` say "No shared header: each kind of page has its own top area". This no longer matches [front.md](front.md) §4 and §6.1. The layouts follow `front.md`, and both texts get corrected with Merve in this PR.
 
 **Done when:** the three layouts are in the gallery at desktop and mobile width, and match the Screens page of Figma.
 
@@ -316,7 +337,7 @@ The biggest step. If its PR goes past ~400 lines, split it: 8a (menu item, side 
 **Goal:** a teammate who never opened the toolkit builds a test page from the README alone.
 
 - `ui/mocks/`: example data, typed with the types of `@ft/shared` so it stays in line with the API: a few members (with and without avatar, online and offline), contents for each of the 7 categories ([database_schema.md](database_schema.md)), friend requests, notifications, the side menu links. Avatars and pictures are small images in `ui/mocks/images/`, made for the project or free of rights (credited). Mocks are for test pages and the gallery only: a real page fetches its data.
-- **Example page:** `ui/gallery/ExamplePage.tsx`, at `/kit/example`, a page made the way a test page should be: `AppLayout`, a `FormCard` with fields and validation through a `@ft/shared` schema, a list of contents from the mocks, a loading and an empty state. Short, commented, made to be copied.
+- **Example page:** `ui/gallery/ExamplePage.tsx`, at `/kit/example`, a page made the way a test page should be: its route is a child of `AppLayout` (step 9), and it contains a `FormCard` with fields and validation through a `@ft/shared` schema, a list of contents from the mocks, a loading and an empty state. Short, commented, made to be copied.
 - `ui/README.md`, completed from the first version of step 5a (English and French, like the other docs): how to import, the list of components with one line each and a link to `/kit`, the rules of §3 a page must follow (tokens only, no hard-coded text, labels on icon buttons), how to add a component (folder, test, gallery section, `index.ts`), and who to ask.
 - Link the README from [platform/adding-a-feature.md](platform/adding-a-feature.md), step 7 (Page).
 
