@@ -1,0 +1,12 @@
+/*
+ * The design system's styles for the whole page, imported once by main.tsx:
+ * the fonts, the tokens, and the default text and background of every page.
+ */
+@import './fonts.css';
+@import './tokens.css';
+
+body {
+  font: var(--font-body);
+  color: var(--color-text-primary);
+  background: var(--color-bg-page);
+}
