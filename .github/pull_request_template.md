@@ -25,6 +25,7 @@ This description becomes that commit's body: keep the footers at the end.
 - [ ] UI text goes through i18n, never hard-coded
 - [ ] A schema change comes with its migration
 - [ ] Changes a contract (shared types, API route, WebSocket event, shared table)? → `!` in the title, a `BREAKING CHANGE:` footer, and the group told directly (§3.2)
+- [ ] The code follows `documentation/clean-code.md`: clear names, one goal per function, no new lint warning
 - [ ] The reviewer understands the code well enough to explain it at evaluation
 
 Closes #
