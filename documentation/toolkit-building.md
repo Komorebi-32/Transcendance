@@ -185,7 +185,19 @@ Most of the "when needed" steps still come early, because the 4 pages of the v1 
 
 A step built "when needed" can also be split by component: if only the avatar is needed now, step 6 can deliver the avatar alone, and the rest of the step later.
 
-Steps 5a, 6 and 7 only need step 4: if two people work on the toolkit, they can run in parallel.
+Steps 5a and 6 only need step 4: if two people work on the toolkit, they can run in parallel. Step 7 waits for step 6, because `ErrorState` is built from `Notice`.
+
+### Recommended order after step 5a
+
+The step numbers match the sub-issues, not the calendar. The Welcome page and the room page need the navigation and the layouts early, so the likely order is:
+
+1. **6, avatar only:** the icon menu of step 8 shows it.
+2. **8b, header (`welcome` type), footer and page background:** for the Welcome page. `WelcomeLayout` (step 9) can follow right away.
+3. **8a, menu item, side menu and icon menu:** for the room page. The `member` type of the header comes with it, because it contains the icon menu.
+4. **9, the other layouts:** `AppLayout` and `RoomLayout`.
+5. **5b, the rest of 6, 7 and 10:** when a page needs them.
+
+If a page needs one of the last steps earlier, it moves up, as long as the steps it depends on are done.
 
 ### Which effort level to use with Claude
 
