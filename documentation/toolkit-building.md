@@ -187,6 +187,35 @@ A step built "when needed" can also be split by component: if only the avatar is
 
 Steps 5a, 6 and 7 only need step 4: if two people work on the toolkit, they can run in parallel.
 
+### Which effort level to use with Claude
+
+For the steps built with Claude Code and Opus 5.5. The effort level sets how much the model thinks and checks, so it also sets the time and the tokens spent. **Default: `medium`**, because this spec already settles most of the difficult decisions (props, tokens, accessibility rules, "done when").
+
+| Level | Use it when | Examples |
+|---|---|---|
+| `low` | There is nothing to decide | Renames, moving files, small text changes |
+| `medium` | The task is clearly specified and mistakes are easy to see | Building a component from this spec |
+| `high` | Several parts interact, or mistakes are easy to miss | Focus handling, routing, a bug with an unclear cause |
+| `xhigh` | `high` was tried and fell short | A very hard bug, a large risky refactor |
+
+If a result is wrong because the model lacked information, improve the prompt or this spec. If it had everything and reasoned badly, raise the effort.
+
+The levels below are a starting point, not a measurement: adjust them as the steps go.
+
+| Step | Effort | Why |
+|---|---|---|
+| 1 Tokens, 2 Gallery, 3 Icons | `medium` | Mostly transcription from Figma; `low` may be enough for the icons |
+| 4 Buttons | `medium` | Only the keyboard behavior of `Tabs` is tricky, and tests cover it |
+| 5a Text fields | `medium`, or `high` to design `Field` | Every form depends on the props of `Field` |
+| 5b Choices, 6 Display, 7 States | `medium` | Small, independent components; check `useToast()` closely |
+| 8 Navigation | `high` | Focus moving in and out, Escape, scroll lock, three states, mobile |
+| 9 Layouts | `medium`, or `high` for the router change | It touches Merve's files and every page |
+| 10 Mock data, example page, README | `medium` | Mostly assembly and writing |
+
+- **One session per step**, with the effort set at the start (`/effort`): changing it mid-session can invalidate the prompt cache, which makes the next message cost more.
+- **Review separately:** run `/code-review high` on the steps that matter most (5a, 8, 9). Do this before raising the effort of the build: a fresh review can catch what the first pass missed.
+- **Compare with Figma by eye in `/kit`:** a visual mismatch is quicker to spot than to prevent with more thinking.
+
 ### Changes in the files of Merve (platform)
 
 Three steps touch files that belong to Merve. `CODEOWNERS` still has placeholders, so GitHub doesn't ask for the review by itself: request it by hand on these PRs.

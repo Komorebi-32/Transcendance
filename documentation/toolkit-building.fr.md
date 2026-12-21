@@ -187,6 +187,35 @@ Une étape construite « quand une page en a besoin » peut aussi être découp�
 
 Les étapes 5a, 6 et 7 n'ont besoin que de l'étape 4 : si deux personnes travaillent sur la boîte à outils, elles peuvent avancer en parallèle.
 
+### Quel niveau d'effort utiliser avec Claude
+
+Pour les étapes construites avec Claude Code et Opus 5.5. Le niveau d'effort règle combien le modèle réfléchit et vérifie, donc aussi le temps et les tokens dépensés. **Par défaut : `medium`**, car cette spec tranche déjà la plupart des décisions difficiles (props, tokens du design, règles d'accessibilité, « terminé quand »).
+
+| Niveau | À utiliser quand | Exemples |
+|---|---|---|
+| `low` | Il n'y a rien à décider | Renommages, déplacements de fichiers, petits changements de texte |
+| `medium` | La tâche est clairement décrite et les erreurs se voient facilement | Construire un composant à partir de cette spec |
+| `high` | Plusieurs parties interagissent, ou les erreurs passent facilement inaperçues | Gestion du focus, routage, bug dont la cause n'est pas claire |
+| `xhigh` | `high` a été essayé et n'a pas suffi | Un bug très difficile, une grosse refonte risquée |
+
+Si un résultat est faux parce qu'il manquait des informations au modèle, améliorer le prompt ou cette spec. S'il avait tout et a mal raisonné, augmenter l'effort.
+
+Les niveaux ci-dessous sont un point de départ, pas une mesure : les ajuster au fil des étapes.
+
+| Étape | Effort | Pourquoi |
+|---|---|---|
+| 1 Tokens, 2 Galerie, 3 Icônes | `medium` | Surtout de la transcription depuis Figma ; `low` peut suffire pour les icônes |
+| 4 Boutons | `medium` | Seul le comportement au clavier de `Tabs` est délicat, et les tests le couvrent |
+| 5a Champs de texte | `medium`, ou `high` pour concevoir `Field` | Tous les formulaires dépendent des props de `Field` |
+| 5b Choix, 6 Affichage, 7 États | `medium` | Petits composants indépendants ; vérifier `useToast()` de près |
+| 8 Navigation | `high` | Focus qui entre et qui sort, Échap, défilement bloqué, trois états, mobile |
+| 9 Mises en page | `medium`, ou `high` pour le changement du routeur | Elle touche les fichiers de Merve et toutes les pages |
+| 10 Données fictives, page d'exemple, README | `medium` | Surtout de l'assemblage et de la rédaction |
+
+- **Une session par étape**, avec l'effort réglé au début (`/effort`) : le changer en cours de session peut invalider le cache du prompt, ce qui rend le message suivant plus cher.
+- **Relire à part :** lancer `/code-review high` sur les étapes les plus importantes (5a, 8, 9). Le faire avant d'augmenter l'effort de la construction : une relecture neuve peut trouver ce que le premier passage a manqué.
+- **Comparer avec Figma à l'œil dans `/kit` :** un écart visuel est plus rapide à repérer qu'à éviter avec plus de réflexion.
+
 ### Changements dans les fichiers de Merve (plateforme)
 
 Trois étapes touchent des fichiers qui appartiennent à Merve. `CODEOWNERS` contient encore des noms provisoires, donc GitHub ne demande pas la relecture tout seul : la demander à la main sur ces PR.
