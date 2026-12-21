@@ -187,18 +187,6 @@ Une étape construite « quand une page en a besoin » peut aussi être découp�
 
 Les étapes 5a et 6 n'ont besoin que de l'étape 4 : si deux personnes travaillent sur la boîte à outils, elles peuvent avancer en parallèle. L'étape 7 attend l'étape 6, car `ErrorState` est construit à partir de `Notice`.
 
-### Ordre recommandé après l'étape 5a
-
-Les numéros des étapes correspondent aux sous-issues, pas au calendrier. La page Welcome et la page de la pièce ont besoin tôt de la navigation et des mises en page, donc l'ordre probable est :
-
-1. **6, avatar seulement :** le menu d'icônes de l'étape 8 l'affiche.
-2. **8b, en-tête (type `welcome`), pied de page et fond de page :** pour la page Welcome. `WelcomeLayout` (étape 9) peut suivre aussitôt.
-3. **8a, élément de menu, menu latéral et menu d'icônes :** pour la page de la pièce. Le type `member` de l'en-tête vient avec, car il contient le menu d'icônes.
-4. **9, les autres mises en page :** `AppLayout` et `RoomLayout`.
-5. **5b, le reste de 6, 7 et 10 :** quand une page en a besoin.
-
-Si une page a besoin plus tôt d'une des dernières étapes, celle-ci remonte, tant que les étapes dont elle dépend sont finies.
-
 ### Quel niveau d'effort utiliser avec Claude
 
 Pour les étapes construites avec Claude Code et Opus 5.5. Le niveau d'effort règle combien le modèle réfléchit et vérifie, donc aussi le temps et les tokens dépensés. **Par défaut : `medium`**, car cette spec tranche déjà la plupart des décisions difficiles (props, tokens du design, règles d'accessibilité, « terminé quand »).
