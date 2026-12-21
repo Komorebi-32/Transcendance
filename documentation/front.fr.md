@@ -46,6 +46,11 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 - Le plafond sort de l'image : le mur de gauche et le mur de la fenêtre montent jusqu'au bord du haut, pour une pièce plus immersive. Un nouveau croquis, redessiné à partir du brouillon, est désormais la mise en page à suivre (§3.1).
 - Deux tapis, une guirlande lumineuse autour de la fenêtre et trois objets sur le bureau (un pot à crayons, une tasse de thé chaud, une petite lampe) s'ajoutent à la pièce. La console portable peut ressembler à une Game Boy, sans son logo ni son nom (§3.1).
 
+**Décisions (20 déc.)**
+
+- L'image de la pièce est celle en briques de jeu : `design/prototypes/showcase_room/lego_v2.png` (§3.2).
+- Le design system est le prototype Toy bricks room : https://www.figma.com/design/8y3gcvJmxqYaaiKc65vmYI (§6). Il met fin à la comparaison de prototypes décidée le 9 déc.
+
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
 **2D (une image plate, quel que soit son style : §3.2)**
@@ -100,7 +105,7 @@ function Room() {
 ```
 
 - Positions en pourcentages + `aspect-ratio` CSS sur le conteneur : les hotspots suivent la taille de l'écran.
-- Effets de survol, d'infobulle et de halo en CSS pur. Le style pixel art demande `image-rendering: pixelated` (§3.2).
+- Effets de survol, d'infobulle et de halo en CSS pur. Seule une image en pixel art demanderait `image-rendering: pixelated` (§3.2) : l'image en briques de jeu choisie n'en a pas besoin.
 - De vrais boutons DOM : l'accessibilité au clavier et aux lecteurs d'écran marche d'office.
 - React Router pour la navigation. Le même tableau `objects` alimente les catégories du menu latéral (§4).
 
@@ -118,7 +123,7 @@ function Room() {
 
 ## 3. L'image de la pièce
 
-La pièce est une seule image. Un croquis, redessiné à partir d'un brouillon fait à la main, fixe ce qu'il y a dans la pièce et où (§3.1). Quatre modèles de style en donnent quatre versions, et on en choisit une (§3.2). Les zones cliquables suivent ensuite les objets de l'image choisie (§3.3).
+La pièce est une seule image. Un croquis, redessiné à partir d'un brouillon fait à la main, fixe ce qu'il y a dans la pièce et où (§3.1). Quatre modèles de style en donnent quatre versions, et celle en briques de jeu est choisie (§3.2). Les zones cliquables suivent ensuite les objets de l'image choisie (§3.3).
 
 ### 3.1 Mise en page et ambiance
 
@@ -182,8 +187,10 @@ Les quatre images de `design/inspirations/showcase_room/design/` sont des modèl
 
 - Le rendu 3D reste une image plate, un PNG qui a seulement l'air en 3D. Ce n'est pas la vraie pièce en 3D du §1, que Matthieu construit s'il reste du temps. Les zones cliquables marchent de la même façon sur les quatre images.
 - Seule l'image en pixel art demande une mise à l'échelle entière et `image-rendering: pixelated` (§2, §3.3).
-- La pièce et le design system se choisissent ensemble : le menu d'icônes et le menu latéral sont posés sur l'image de la pièce (§4), donc leurs styles doivent bien aller ensemble. Le design system ajuste sa palette aux tons de l'image choisie (§6).
+- La pièce et le design system se choisissent ensemble : le menu d'icônes et le menu latéral sont posés sur l'image de la pièce (§4), donc leurs styles doivent bien aller ensemble. C'est le cas : le design system choisi, Toy bricks room, prend ses couleurs dans l'image en briques de jeu (§6).
 - Les quatre images sont rangées dans `design/prototypes/showcase_room/`, un fichier par style, à côté de `prompts.md` : les quatre prompts qui les génèrent, avec leur mode d'emploi.
+
+**Choix (20 déc.) : briques de jeu.** L'image de la pièce du site est `design/prototypes/showcase_room/lego_v2.png`, la deuxième version de l'image en briques de jeu. Les zones cliquables (§3.3) suivent ses objets. `lego.png`, la première version, et les trois autres styles restent comme trace de la comparaison.
 
 ### 3.3 La perspective et les zones cliquables
 
@@ -277,13 +284,13 @@ Ce sont des états ou des panneaux plutôt que des pages entières, mais chacun 
 
 ## 6. Prototypes du design system
 
-Le module Custom design system (mineur, sujet p. 12) demande au moins 10 composants réutilisables, une palette de couleurs, une typographie et des icônes. Avant de le construire, on compare plusieurs prototypes.
+Le module Custom design system (mineur, sujet p. 12) demande au moins 10 composants réutilisables, une palette de couleurs, une typographie et des icônes. Avant de le construire, on a comparé huit prototypes, et choisi Toy bricks room le 20 déc. (voir la fin de cette section).
 
 - Les six premiers prototypes partent chacun d'une image de `design/inspirations/design_system_inspirations/` (§6.1). Les deux derniers partent plutôt d'une image de la pièce (§3.2) : `pixel_art.png` et `lego.png`, dans `design/prototypes/showcase_room/`. Leurs couleurs sont prises dans l'image, et leurs polices et leur style de composants suivent sa façon de dessiner.
 - Chacun montre les 4 pages de la v1 (§5), construites uniquement avec ses propres composants, pour juger le style sur de vraies pages et pas sur une liste de composants.
 - Tous les prototypes partagent les mêmes mises en page, tirées de `design/inspirations/elements_layout/`, et le même style d'icônes, tiré de `design/inspirations/icons/` (§6.1). Seuls les couleurs, la typographie et le style des composants changent d'un prototype à l'autre.
 - Thème clair uniquement : pas de mode sombre.
-- L'image de la pièce n'est pas encore choisie (§3), donc les prototypes utilisent une image de pièce provisoire. L'image choisie la remplace plus tard, et les prototypes ajustent alors leurs couleurs à ses tons chauds (§3.2). Les deux prototypes tirés d'une image de la pièce montrent déjà leur propre image.
+- Les six prototypes tirés d'une capture de site utilisent une image de pièce provisoire, car l'image de la pièce n'était pas choisie quand ils ont été faits. Les deux prototypes tirés d'une image de la pièce montrent leur propre image.
 - Les prototypes sont faits dans Figma, un fichier par prototype. Les fichiers Figma sont les originaux ; ce document garde leurs liens :
   - Twitter 2008 : https://www.figma.com/design/1Z1490G7u4EmAY5Ua873Dx
   - CSS Zen Garden 2003 : https://www.figma.com/design/zl26ifbfQtLtE7cjUytsue
@@ -295,7 +302,7 @@ Le module Custom design system (mineur, sujet p. 12) demande au moins 10 composa
   - Toy bricks room : https://www.figma.com/design/8y3gcvJmxqYaaiKc65vmYI
 - Chaque fichier a quatre pages : Cover (couverture), Foundations (couleurs, typographie, espacements, effets, icônes), Components (composants) et Screens (les 4 pages de la v1 en version ordinateur, 1440 px de large, et en version mobile, 390 px de large, plus la page de la pièce avec son menu latéral ouvert).
 - Les sept autres prototypes sont des copies du fichier Twitter 2008, avec leurs propres couleurs, polices et style de composants : ils partagent donc ses composants et ses mises en page.
-- L'équipe en choisit un (ou en mélange plusieurs), puis le construit en composants React dans `apps/web`.
+- **Choix (20 déc.) : Toy bricks room** (https://www.figma.com/design/8y3gcvJmxqYaaiKc65vmYI). C'est le design system du site : ses couleurs, sa typographie, ses composants et ses icônes sont ceux qu'on construit en composants React. Sa pièce est l'image approuvée, `lego_v2.png` (§3.2) : là où le fichier Figma montre encore `lego.png`, `lego_v2.png` la remplace. Les sept autres fichiers restent comme trace de la comparaison.
 
 ### 6.1 Images d'inspiration
 

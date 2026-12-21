@@ -4,9 +4,7 @@
 
 Specs for the front. 
 
-# Front: details
-
-Context: subject p. 9 requires a "frontend that is clear, responsive, and accessible across all devices". Evaluators ask every team member to explain their code (p. 2-3, p. 6), and only fully demonstrable modules count (p. 11).
+# Decisions
 
 **Decisions (Nov 24)**
 
@@ -45,6 +43,17 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 
 - The ceiling is out of the picture: the left wall and the window wall go up to the top edge, for a more immersive room. A new sketch, redrawn from the draft, is now the layout to follow (§3.1).
 - Two rugs, string lights around the window and three objects on the desk (a pot of pencils, a cup of hot tea, a small lamp) are added to the room. The handheld console can look like a Game Boy, without its logo or its name (§3.1).
+
+**Decisions (Dec 20)**
+
+- The room picture is the toy bricks one: `design/prototypes/showcase_room/lego_v2.png` (§3.2).
+- The design system is the Toy bricks room prototype: https://www.figma.com/design/8y3gcvJmxqYaaiKc65vmYI (§6). It ends the comparison of prototypes decided on Dec 9.
+
+# Front: details
+
+Context: subject p. 9 requires a "frontend that is clear, responsive, and accessible across all devices". Evaluators ask every team member to explain their code (p. 2-3, p. 6), and only fully demonstrable modules count (p. 11).
+
+
 
 
 ## 1. Why 2D is easier to explain than 3D
@@ -101,7 +110,7 @@ function Room() {
 ```
 
 - Positions in percentages + CSS `aspect-ratio` on the container: hotspots scale with the screen.
-- Hover, tooltip and glow effects in plain CSS. The pixel-art style needs `image-rendering: pixelated` (§3.2).
+- Hover, tooltip and glow effects in plain CSS. Only a pixel-art picture would need `image-rendering: pixelated` (§3.2): the chosen toy bricks picture does not.
 - Real DOM buttons: keyboard and screen-reader accessibility work out of the box.
 - React Router for navigation. The same `objects` array drives the categories of the side menu (§4).
 
@@ -119,7 +128,7 @@ function Room() {
 
 ## 3. The room picture
 
-The room is one picture. A sketch, redrawn from a hand-drawn draft, sets what is in the room and where (§3.1). Four style models give four versions of it, and we pick one (§3.2). The clickable zones then follow the objects of the chosen picture (§3.3).
+The room is one picture. A sketch, redrawn from a hand-drawn draft, sets what is in the room and where (§3.1). Four style models give four versions of it, and the toy bricks one is chosen (§3.2). The clickable zones then follow the objects of the chosen picture (§3.3).
 
 ### 3.1 Layout and mood
 
@@ -183,8 +192,10 @@ The four pictures of `design/inspirations/showcase_room/design/` are style model
 
 - The 3D render is still a flat picture, a PNG that only looks 3D. It is not the real 3D room of §1, which Matthieu builds if there is time. The clickable zones work the same way on the four pictures.
 - Only the pixel-art picture needs integer scaling and `image-rendering: pixelated` (§2, §3.3).
-- The room and the design system are picked together: the icon menu and the side menu sit on the room picture (§4), so their styles must go well together. The design system adjusts its palette to the tones of the chosen picture (§6).
+- The room and the design system are picked together: the icon menu and the side menu sit on the room picture (§4), so their styles must go well together. They were: the chosen design system, Toy bricks room, takes its colors from the toy bricks picture (§6).
 - The four pictures are stored in `design/prototypes/showcase_room/`, one file per style, next to `prompts.md`: the four prompts that generate them, with how to use them.
+
+**Chosen (Dec 20): toy bricks.** The room picture of the site is `design/prototypes/showcase_room/lego_v2.png`, the second version of the toy bricks picture. The clickable zones (§3.3) follow its objects. `lego.png`, the first version, and the three other styles stay as a record of the comparison.
 
 ### 3.3 Perspective and clickable zones
 
@@ -278,13 +289,13 @@ These are states or panels rather than full pages, but each one needs a design. 
 
 ## 6. Design system prototypes
 
-The Custom design system module (Minor, subject p. 12) asks for at least 10 reusable components, a color palette, typography and icons. Before building it, we compare several prototypes.
+The Custom design system module (Minor, subject p. 12) asks for at least 10 reusable components, a color palette, typography and icons. Before building it, we compared eight prototypes, and chose Toy bricks room on Dec 20 (see the end of this section).
 
 - The first six prototypes each start from one picture of `design/inspirations/design_system_inspirations/` (§6.1). The last two start from a room picture instead (§3.2): `pixel_art.png` and `lego.png` in `design/prototypes/showcase_room/`. Their colors are picked from the picture, and their fonts and component style follow its way of drawing.
 - Each one shows the 4 v1 pages (§5), built only from its own components, so we judge the style on real pages and not on a list of components.
 - All prototypes share the same page layouts, taken from `design/inspirations/elements_layout/`, and the same icon style, taken from `design/inspirations/icons/` (§6.1). Only the colors, typography and component style change from one prototype to the next.
 - Light theme only: no dark mode.
-- The room picture is not chosen yet (§3), so the prototypes use a mockup room image. The chosen room picture replaces it later, and the prototypes then adjust their colors to its warm tones (§3.2). The two prototypes made from a room picture already show their own picture.
+- The six prototypes made from a website screenshot use a mockup room image, as the room picture was not chosen when they were made. The two prototypes made from a room picture show their own picture.
 - Prototypes are made in Figma, one file per prototype. The Figma files are the originals; this document keeps their links:
   - Twitter 2008: https://www.figma.com/design/1Z1490G7u4EmAY5Ua873Dx
   - CSS Zen Garden 2003: https://www.figma.com/design/zl26ifbfQtLtE7cjUytsue
@@ -296,7 +307,7 @@ The Custom design system module (Minor, subject p. 12) asks for at least 10 reus
   - Toy bricks room: https://www.figma.com/design/8y3gcvJmxqYaaiKc65vmYI
 - Each file has four pages: Cover, Foundations (colors, typography, spacing, effects, icons), Components, and Screens (the 4 v1 pages in a desktop version, 1440 px wide, and a mobile version, 390 px wide, plus the room page with its side menu open).
 - The seven other prototypes are copies of the Twitter 2008 file with their own colors, fonts and component style, so they share its components and page layouts.
-- The team picks one (or mixes several), then builds it as React components in `apps/web`.
+- **Chosen (Dec 20): Toy bricks room** (https://www.figma.com/design/8y3gcvJmxqYaaiKc65vmYI). It is the design system of the site: its colors, typography, components and icons are the ones we build as React components. Its room is the approved picture, `lego_v2.png` (§3.2): where the Figma file still shows `lego.png`, `lego_v2.png` replaces it. The seven other files stay as a record of the comparison.
 
 ### 6.1 Inspiration pictures
 
