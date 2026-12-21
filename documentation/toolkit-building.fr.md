@@ -187,16 +187,6 @@ Une étape construite « quand une page en a besoin » peut aussi être découp�
 
 Les étapes 5a, 6 et 7 n'ont besoin que de l'étape 4 : si deux personnes travaillent sur la boîte à outils, elles peuvent avancer en parallèle.
 
-### Changements dans les fichiers de Merve (plateforme)
-
-Trois étapes touchent des fichiers qui appartiennent à Merve. `CODEOWNERS` contient encore des noms provisoires, donc GitHub ne demande pas la relecture tout seul : la demander à la main sur ces PR.
-
-| Point | La situation | Choix | Quand |
-|---|---|---|---|
-| 1. Route de la galerie | `/kit` doit être déclarée dans `app/router.tsx`, dont le commentaire dit « Groups don't edit this file » (les groupes ne modifient pas ce fichier) | Demander à Merve d'accepter une exception d'une ligne | Étape 2 |
-| 2. Pied de page | `app/layout/RootLayout.tsx` contient le HTML brut du pied de page, à remplacer par le `Footer` stylé | Rien à décider : [platform/base-overview.fr.md](platform/base-overview.fr.md) dit déjà que le design system peut le restyler ou le remplacer. Prévenir Merve | Étape 8 |
-| 3. En-tête et menu latéral | Le commentaire de `RootLayout.tsx` dit « No shared header » (pas d'en-tête commun), mais [front.fr.md](front.fr.md) §4 et §6.1 donnent à la plupart des pages le même en-tête et le même menu latéral | **Le routeur les ajoute une seule fois** : `AppLayout` est une route parente, et les pages sont ses enfants. À confirmer avec Merve | Accord avant l'étape 9 |
-
 ### Étape 0. Docs
 
 - `front.md` et `front.fr.md` : l'image et le design system en briques de jeu sont approuvés (20 déc.).
@@ -221,7 +211,7 @@ Trois étapes touchent des fichiers qui appartiennent à Merve. `CODEOWNERS` con
 **Objectif :** une page montre tout ce que contient la boîte à outils, et chaque PR suivante y ajoute.
 
 - `ui/gallery/GalleryPage.tsx` : une page avec une section par famille. Dans cette étape : les couleurs (un échantillon par token de couleur, avec son nom, lu avec `getComputedStyle` pour que la valeur affichée soit la vraie), les styles de texte (une ligne d'exemple par style), les espacements, les arrondis et les ombres.
-- `ui/gallery/routes.tsx` exporte `kitRoutes` (`/kit`). `app/router.tsx` appartient à Merve (plateforme) : y ajouter `...kitRoutes` est une exception d'une ligne à sa règle « Groups don't edit this file », à convenir d'abord avec Merve.
+- `ui/gallery/routes.tsx` exporte `kitRoutes` (`/kit`). `app/router.tsx` appartient à Merve (plateforme) : y ajouter `...kitRoutes` est un changement d'une ligne, convenu avec elle dans la PR.
 - Chaque section est un petit composant (`ColorsSection`, `ButtonSection`…), donc une PR suivante ajoute un fichier et une ligne.
 - Disponible dans tous les builds, sans lien depuis un menu : les évaluateurs peuvent l'ouvrir pour vérifier le module de design system (seuls les modules entièrement démontrables comptent, sujet p. 11). Ses textes ne sont pas traduits : c'est un outil, pas une page du site.
 
@@ -301,7 +291,7 @@ La plus grosse étape. Si sa PR dépasse ~400 lignes, la couper : 8a (élément 
 - `MenuItem` : un `NavLink` de React Router, donc l'état `current` (`aria-current="page"`) est automatique.
 - `IconMenu` : le menu d'icônes de la page de la pièce et de l'en-tête (recherche, notifications, amis et chat, l'avatar du membre). Chaque élément est un lien ou un bouton avec un libellé affiché au survol et au focus ([front.fr.md](front.fr.md) §4). Le nombre de notifications est une prop : le groupe C la fournit.
 - `Header` : `type` = `welcome` (logo et sélecteur de langue, `welcome.png`) | `member` (titre du site, slogan, menu d'icônes, `left_side_menu_and_header.png`).
-- `Footer` : les liens vers la Politique de confidentialité et les Conditions d'utilisation, et le sélecteur de langue, stylés. `app/layout/RootLayout.tsx` (Merve) affiche déjà le HTML du pied de page : il passe à ce composant dans cette PR. Prévenir Merve.
+- `Footer` : les liens vers la Politique de confidentialité et les Conditions d'utilisation, et le sélecteur de langue, stylés. `app/layout/RootLayout.tsx` (Merve) affiche déjà le HTML du pied de page : il passe à ce composant, dans cette PR ou dans une suite convenue avec elle.
 - `PageBackground` (`Background/Page` dans Figma) : le fond des pages, ordinateur et mobile.
 
 **Terminé quand :** chaque composant est dans la galerie, le menu latéral marche au clavier seul (ouvrir, se déplacer, fermer avec Échap), et les variantes mobiles s'affichent sous 768 px.
@@ -313,21 +303,10 @@ La plus grosse étape. Si sa PR dépasse ~400 lignes, la couper : 8a (élément 
 - `AppLayout` : l'en-tête membre en haut, le menu latéral déplié à gauche, le contenu de la page à droite. Sur téléphone, le menu latéral passe en `overlay`, ouvert depuis l'en-tête.
 - `WelcomeLayout` : l'en-tête d'accueil, une zone de carte centrée (`welcome.png`).
 - `RoomLayout` : le contenu (l'image de la pièce) remplit l'écran ; le titre du site et le menu latéral plié dans le coin en haut à gauche, le menu d'icônes dans le coin en haut à droite. L'image de la pièce et ses zones cliquables n'en font pas partie : la page de la pièce les passe comme enfants (§7).
-- **Le routeur ajoute `AppLayout` une seule fois.** Dans `app/router.tsx`, c'est l'`element` d'une route parente, à l'intérieur de `RootLayout`, et les pages sont ses `children` :
-
-  ```tsx
-  {
-    element: <AppLayout><Outlet /></AppLayout>, // en-tête + menu latéral ; la page va dans <Outlet />
-    children: [...socialRoutes, ...contentRoutes],
-  }
-  ```
-
-  Une page ne peut pas oublier l'en-tête et le menu latéral, et ils restent en place quand le membre passe d'une page à l'autre. Les pages ne s'enveloppent pas elles-mêmes dans `AppLayout`.
-- **Welcome et la pièce restent en dehors de ce groupe**, chacune avec sa propre mise en page (`WelcomeLayout`, `RoomLayout`). Les autres pages du groupe B (le profil, par exemple) vont dedans : `identityRoutes` doit donc être séparée en deux listes.
-- Les mises en page ne remplacent pas `RootLayout` : le pied de page y reste.
+- Les mises en page sont des composants qu'une page met autour de son contenu (`<AppLayout title=…>…</AppLayout>`), ou les `element` d'une route parente dans `features/<domaine>/routes.tsx`. Elles ne remplacent pas `RootLayout` : le pied de page y reste.
 - Les données dont les mises en page ont besoin (le membre, les liens du menu latéral, le nombre de notifications) arrivent par les props. Un petit hook `useLayoutData()` pourra les remplir plus tard, quand les routes d'API existeront ; d'ici là, les données fictives de l'étape 10 les remplissent.
 
-`RootLayout.tsx` et `base-overview.md` disent « No shared header » : pas d'en-tête commun, chaque type de page a sa propre zone du haut. Cela ne correspond plus à [front.fr.md](front.fr.md) §4 et §6.1. Les mises en page suivent `front.fr.md`, et les deux textes sont corrigés avec Merve dans cette PR.
+`RootLayout.tsx` dit « pas d'en-tête commun : chaque type de page a sa propre zone du haut ». C'était écrit avant la décision du 10 déc. d'un menu latéral sur chaque page sauf Welcome ([front.fr.md](front.fr.md) §4). Les mises en page suivent la décision ; le commentaire et `base-overview.md` sont mis à jour avec Merve dans cette PR.
 
 **Terminé quand :** les trois mises en page sont dans la galerie en largeur ordinateur et mobile, et correspondent à la page Screens de Figma.
 
@@ -336,7 +315,7 @@ La plus grosse étape. Si sa PR dépasse ~400 lignes, la couper : 8a (élément 
 **Objectif :** un coéquipier qui n'a jamais ouvert la boîte à outils construit une page de test à partir du README seul.
 
 - `ui/mocks/` : des données d'exemple, typées avec les types de `@ft/shared` pour rester alignées avec l'API : quelques membres (avec et sans avatar, en ligne et hors ligne), des contenus pour chacune des 7 catégories ([database_schema.fr.md](database_schema.fr.md)), des demandes d'ami, des notifications, les liens du menu latéral. Les avatars et les images sont de petites images dans `ui/mocks/images/`, faites pour le projet ou libres de droits (créditées). Les données fictives servent uniquement aux pages de test et à la galerie : une vraie page récupère ses données.
-- **Page d'exemple :** `ui/gallery/ExamplePage.tsx`, à `/kit/example`, une page faite comme une page de test devrait l'être : sa route est un enfant de `AppLayout` (étape 9), et elle contient un `FormCard` avec des champs et une validation par un schéma de `@ft/shared`, une liste de contenus tirée des données fictives, un état de chargement et un état vide. Courte, commentée, faite pour être copiée.
+- **Page d'exemple :** `ui/gallery/ExamplePage.tsx`, à `/kit/example`, une page faite comme une page de test devrait l'être : `AppLayout`, un `FormCard` avec des champs et une validation par un schéma de `@ft/shared`, une liste de contenus tirée des données fictives, un état de chargement et un état vide. Courte, commentée, faite pour être copiée.
 - `ui/README.md`, complété à partir de la première version de l'étape 5a (en anglais et en français, comme les autres docs) : comment importer, la liste des composants avec une ligne chacun et un lien vers `/kit`, les règles du §3 qu'une page doit suivre (uniquement des tokens, pas de texte en dur, des libellés sur les boutons d'icône), comment ajouter un composant (dossier, test, section de galerie, `index.ts`), et à qui demander.
 - Ajouter un lien vers le README dans [platform/adding-a-feature.fr.md](platform/adding-a-feature.fr.md), étape 7 (Page).
 
