@@ -6,6 +6,44 @@ _Owner: group D, Content (Samira)_
 
 The schemas, routes and upload limits of the content group. Overview of all contracts: [contracts.md](../platform/contracts.md).
 
+## Content schemas
+
+Defined once in `packages/shared/src/content/contents.ts` (sub-issue #45) and used by the web app and the API.
+
+- `CreateContentSchema`: the body of `POST /api/contents`. Zod reads `type` first, then checks the fields of that type only.
+- `ContentSchema`: a content as the API sends it back. It adds `id`, `ownerId`, `createdAt` and `updatedAt`; a missing field is `null`.
+
+### Shared fields
+
+Every content has them, whatever its type.
+
+| Field         | Rule                                                   | Required  |
+| ------------- | ------------------------------------------------------ | --------- |
+| `type`        | one of the 7 types below                               | yes       |
+| `title`       | text, 1 to 120 characters                              | yes       |
+| `description` | text, up to 2,000 characters                           | no        |
+| `creator`     | text, up to 120 characters (author, director, artist…) | no        |
+| `year`        | whole number, 0 to 2100                                | no        |
+| `rating`      | whole number, 1 to 5 (the owner's own rating)          | no        |
+| `fileId`      | the id of a file sent first with `POST /api/files`     | no        |
+| `details`     | the fields of the type, below                          | no (`{}`) |
+
+### Fields of each type (`details`)
+
+From [database_schema.md §6](../database_schema.md). All are optional. A field of another type is refused: a `book` with `medium` fails.
+
+| Type         | Fields                                                                                  |
+| ------------ | --------------------------------------------------------------------------------------- |
+| `book`       | `pages`, `isbn` (20), `publisher` (120), `language` (40)                                |
+| `movie`      | `runtime_min`, `language` (40)                                                          |
+| `music`      | `album` (120), `duration_sec`, `kind` (`track`, `album` or `playlist`), `platform` (60) |
+| `meditation` | `duration_min`, `technique` (60)                                                        |
+| `photo`      | `camera` (60), `location` (120), `taken_at` (a date, `2026-12-22`)                      |
+| `game`       | `platform` (60), `hours_played`                                                         |
+| `painting`   | `medium` (60), `width_cm`, `height_cm`                                                  |
+
+A number in brackets is the maximum length of a text. Counts and durations (`pages`, `runtime_min`, `duration_sec`, `duration_min`, `hours_played`) are whole numbers, 0 or more; `width_cm` and `height_cm` are numbers above 0.
+
 ## Upload limits
 
 Defined once in `packages/shared/src/content/files.ts` and used by the web app and the API.
