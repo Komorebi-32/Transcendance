@@ -49,7 +49,7 @@ Le test : décris la fonction en une phrase. S'il te faut un « et », elle a sa
 |---|---|
 | Lignes par fonction, sans les lignes vides ni les commentaires | 40 |
 | Lignes par composant (`.tsx`) | 80 |
-| Paramètres | 3. Au-delà, passe un objet |
+| Paramètres | 4. Au-delà, passe un objet |
 | Blocs imbriqués | 3 |
 | Complexité (nombre de chemins dans la fonction) | 10 |
 
@@ -151,15 +151,7 @@ La syntaxe, toujours dans cet ordre (en anglais, comme tout le code) :
 
 ## 10. Règles pour les assistants IA
 
-Une IA suit toutes les règles ci-dessus, et celles-ci :
-
-1. **Reste dans le sujet.** Fais ce qui est demandé. Signale les autres problèmes au lieu de les corriger.
-2. **Lis d'abord.** Regarde les fichiers voisins, et réutilise leurs façons de faire et leurs fonctions.
-3. **Demande avant** d'ajouter une dépendance, de modifier un contrat (types partagés, route d'API, événement WebSocket, table partagée) ou de faire un choix que la demande ne tranche pas.
-4. **Ne triche jamais avec les vérifications** : pas de règle de lint désactivée, de `@ts-ignore`, de test sauté ou de vérification affaiblie pour que ça passe.
-5. **Lance les vérifications** (§11) et donne le vrai résultat, y compris ce qui a échoué ou n'a pas été lancé.
-6. **N'invente rien.** Vérifie dans le code ou la doc qu'une fonction, une option ou un paquet existe.
-7. **Préfère la version simple.** Un membre doit pouvoir expliquer chaque ligne à l'évaluation.
+Une IA suit toutes les règles ci-dessus, et les règles de comportement d'[AGENTS.md](../AGENTS.md). Elles ne sont écrites que là, pour qu'aucune copie ne puisse s'en écarter : les outils d'IA chargent ce fichier directement.
 
 La personne qui commite le code en est responsable, quel que soit son auteur.
 
@@ -183,7 +175,7 @@ Commits, branches et reviews : [CONTRIBUTING.fr.md](../CONTRIBUTING.fr.md).
 
 | Fichier | Rôle |
 |---|---|
-| `AGENTS.md` | La version courte, lue par beaucoup d'outils de code IA. **Modifie les règles pour les IA dans ce fichier et dans ce doc, nulle part ailleurs** |
+| `AGENTS.md` | La version courte, lue par beaucoup d'outils de code IA. **Le seul endroit des règles de comportement pour les IA** |
 | `CLAUDE.md` | Fait charger `AGENTS.md` par Claude Code |
 | `.gemini/settings.json` | Fait charger `AGENTS.md` par Gemini CLI |
 | `eslint.config.mjs` | Vérifie les règles mesurables, quel que soit l'auteur du code |

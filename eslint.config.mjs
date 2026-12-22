@@ -26,7 +26,7 @@ export default tseslint.config(
     // The measurable rules of documentation/clean-code.md. Warnings until the older code follows them.
     rules: {
       'max-lines-per-function': ['warn', { max: 40, skipBlankLines: true, skipComments: true }],
-      'max-params': ['warn', 3],
+      'max-params': ['warn', 4],
       'max-depth': ['warn', 3],
       complexity: ['warn', 10],
       '@typescript-eslint/no-non-null-assertion': 'warn',

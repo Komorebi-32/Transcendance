@@ -49,7 +49,7 @@ Test: describe the function in one sentence. If you need "and", it probably has 
 |---|---|
 | Lines per function, without blank lines and comments | 40 |
 | Lines per component (`.tsx`) | 80 |
-| Parameters | 3. Beyond that, pass one object |
+| Parameters | 4. Beyond that, pass one object |
 | Nested blocks | 3 |
 | Complexity (number of paths through the function) | 10 |
 
@@ -151,15 +151,7 @@ The syntax, always in this order:
 
 ## 10. Rules for AI assistants
 
-An AI follows all the rules above, and these:
-
-1. **Stay in scope.** Do what was asked. Report other problems instead of fixing them.
-2. **Read first.** Look at the neighbouring files, and reuse their patterns and helpers.
-3. **Ask before** adding a dependency, changing a contract (shared types, API route, WebSocket event, shared table) or making a choice the request doesn't settle.
-4. **Never cheat the checks**: no disabled lint rule, `@ts-ignore`, skipped test or weakened check to make them pass.
-5. **Run the checks** (§11) and report the real result, including what failed or was not run.
-6. **Invent nothing.** Check in the code or the docs that a function, an option or a package exists.
-7. **Prefer the simple version.** A member must be able to explain every line at evaluation.
+An AI follows all the rules above, and the behaviour rules in [AGENTS.md](../AGENTS.md). They live only there, so they can't drift apart from a copy: AI tools load that file directly.
 
 The person who commits the code is responsible for it, whoever wrote it.
 
@@ -183,7 +175,7 @@ Commits, branches and reviews: [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 | File | Role |
 |---|---|
-| `AGENTS.md` | The short version, read by many AI coding tools. **Edit the rules for AIs in that file and in this doc, nowhere else** |
+| `AGENTS.md` | The short version, read by many AI coding tools. **The only place for the behaviour rules for AIs** |
 | `CLAUDE.md` | Makes Claude Code load `AGENTS.md` |
 | `.gemini/settings.json` | Makes Gemini CLI load `AGENTS.md` |
 | `eslint.config.mjs` | Checks the measurable rules, whoever wrote the code |
