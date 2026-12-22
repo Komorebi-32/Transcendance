@@ -59,6 +59,7 @@ Les fichiers actuels du champ d'envoi passent dans `ui/upload-field/` à l'étap
 - La boîte à outils n'importe jamais depuis `features/`, et depuis `app/` uniquement `app/api/api-error.ts`. Elle peut aussi importer `@ft/shared` (les types), `react`, `react-router` (les liens) et `react-i18next`.
 - **Pourquoi `api-error.ts` est autorisé :** il contient le seul type d'erreur que lance tout appel à l'API qui échoue (`ApiRequestError`) et `errorMessageKey`, qui transforme n'importe quelle erreur en clé de traduction. Il n'a pas d'effet de bord ni de code réseau : c'est le vocabulaire d'erreurs commun de l'application web, déjà utilisé par `UploadField` et nécessaire aux formulaires de l'étape 5a pour afficher les erreurs de l'API à côté de leurs champs. Le reste de `app/` (le client d'API, le routeur, les pages) reste hors d'atteinte.
 - Les composants ne savent rien de l'API : les données arrivent par les props, les actions repartent par des callbacks.
+- **Le sélecteur de langue reste celui de Merve.** `i18n/LanguageSwitcher.tsx` enregistre le choix de langue, et plus tard l'enregistrera aussi dans le compte du membre. `Footer` et le `Header` d'accueil ne l'importent pas et n'ont pas le leur : ils le reçoivent en prop (`languageSwitcher`), et `RootLayout` ou la mise en page passe `<LanguageSwitcher />`. Le toolkit le style depuis son propre CSS, ou par une prop `className` ajoutée à `LanguageSwitcher` avec Merve.
 
 ### Code
 
@@ -73,6 +74,7 @@ Les fichiers actuels du champ d'envoi passent dans `ui/upload-field/` à l'étap
 ### Textes
 
 - Les composants n'ont pas de texte écrit en dur. Les textes arrivent par les props (la page les traduit), sauf les quelques-uns qui appartiennent au composant (la mention « facultatif », le compteur de caractères, le libellé d'un bouton de fermeture). Ceux-là vont dans `apps/web/src/i18n/locales/<langue>/common.json`, dans un bloc `ui`, dans les trois langues (en, fr, es). Voir [platform/i18n.fr.md](platform/i18n.fr.md).
+- Une exception : `Footer` garde les textes `footer.*` qui existent déjà dans `common.json` (`footer.label`, `footer.privacy`, `footer.terms`), pas de nouvelles clés `ui`.
 
 ### Accessibilité
 
@@ -218,13 +220,13 @@ Les niveaux ci-dessous sont un point de départ, pas une mesure : les ajuster au
 
 ### Changements dans les fichiers de Merve (plateforme)
 
-Trois étapes touchent des fichiers qui appartiennent à Merve. `CODEOWNERS` contient encore des noms provisoires, donc GitHub ne demande pas la relecture tout seul : la demander à la main sur ces PR.
+Trois étapes touchent des fichiers qui appartiennent à Merve. `CODEOWNERS` contient encore des noms provisoires, donc GitHub ne demande pas la relecture tout seul : la demander à la main sur ces PR. Les points 2 et 3 ont été acceptés par Merve le 22 décembre, avec les conditions ci-dessous.
 
 | Point | La situation | Choix | Quand |
 |---|---|---|---|
 | 1. Route de la galerie | `/kit` doit être déclarée dans `app/router.tsx`, dont le commentaire dit « Groups don't edit this file » (les groupes ne modifient pas ce fichier) | Demander à Merve d'accepter une exception d'une ligne | Étape 2 |
-| 2. Pied de page | `app/layout/RootLayout.tsx` contient le HTML brut du pied de page, à remplacer par le `Footer` stylé | Rien à décider : [platform/base-overview.fr.md](platform/base-overview.fr.md) dit déjà que le design system peut le restyler ou le remplacer. Prévenir Merve | Étape 8 |
-| 3. En-tête et menu latéral | Le commentaire de `RootLayout.tsx` dit « No shared header » (pas d'en-tête commun), mais [front.fr.md](front.fr.md) §4 et §6.1 donnent à la plupart des pages le même en-tête et le même menu latéral | **Le routeur les ajoute une seule fois** : `AppLayout` est une route parente, et les pages sont ses enfants. À confirmer avec Merve | Accord avant l'étape 9 |
+| 2. Pied de page | `app/layout/RootLayout.tsx` contient le HTML brut du pied de page, à remplacer par le `Footer` stylé | **Accepté.** `Footer` garde le `LanguageSwitcher` de Merve (passé en prop, stylé par CSS ou par une `className`, pas de nouveau sélecteur), les chemins `/privacy` et `/terms` (contrat avec Amandine) et les textes `footer.*` | Étape 8 |
+| 3. En-tête et menu latéral | Le commentaire de `RootLayout.tsx` dit « No shared header » (pas d'en-tête commun), mais [front.fr.md](front.fr.md) §4 et §6.1 donnent à la plupart des pages le même en-tête et le même menu latéral | **Accepté :** `AppLayout` est une route parente, et les pages sont ses enfants. Conditions : un élément d'erreur garde l'en-tête et le menu latéral quand une page échoue, et les données de la mise en page viennent d'un `loader` sur cette route, pas d'un hook qui fait des appels (étape 9). La même PR met à jour le commentaire de `RootLayout.tsx`, [platform/base-overview.fr.md](platform/base-overview.fr.md) (et sa version anglaise) et la partie « Pages » de [platform/contracts.fr.md](platform/contracts.fr.md) | Étape 9 |
 
 ### Étape 0. Docs
 
@@ -329,8 +331,11 @@ La plus grosse étape. Si sa PR dépasse ~400 lignes, la couper : 8a (élément 
 - Le menu latéral reçoit ses liens par les props. La liste des catégories vient de la liste des zones cliquables de la pièce ([front.fr.md](front.fr.md) §4) : la page de la pièce (Benjamin) possède cette liste et la transmet. La boîte à outils ne connaît pas les catégories.
 - `MenuItem` : un `NavLink` de React Router, donc l'état `current` (`aria-current="page"`) est automatique.
 - `IconMenu` : le menu d'icônes de la page de la pièce et de l'en-tête (recherche, notifications, amis et chat, l'avatar du membre). Chaque élément est un lien ou un bouton avec un libellé affiché au survol et au focus ([front.fr.md](front.fr.md) §4). Le nombre de notifications est une prop : le groupe C la fournit.
-- `Header` : `type` = `welcome` (logo et sélecteur de langue, `welcome.png`) | `member` (titre du site, slogan, menu d'icônes, `left_side_menu_and_header.png`).
-- `Footer` : les liens vers la Politique de confidentialité et les Conditions d'utilisation, et le sélecteur de langue, stylés. `app/layout/RootLayout.tsx` (Merve) affiche déjà le HTML du pied de page : il passe à ce composant dans cette PR. Prévenir Merve.
+- `Header` : `type` = `welcome` (logo et sélecteur de langue, passé en prop comme dans `Footer`, `welcome.png`) | `member` (titre du site, slogan, menu d'icônes, `left_side_menu_and_header.png`).
+- `Footer` : les liens vers la Politique de confidentialité et les Conditions d'utilisation, et le sélecteur de langue, stylés. `app/layout/RootLayout.tsx` (Merve) affiche déjà le HTML du pied de page : il passe à ce composant dans cette PR (accepté par Merve, §5). Ce qui reste :
+  - les liens mènent à `/privacy` et `/terms` : ces chemins sont un contrat avec les pages légales d'Amandine ([platform/contracts.fr.md](platform/contracts.fr.md)) ;
+  - leurs textes restent les clés `footer.*` de `common.json` ;
+  - le sélecteur de langue est le `LanguageSwitcher` de Merve, passé par `RootLayout` (`<Footer languageSwitcher={<LanguageSwitcher />} />`) et stylé par le CSS du pied de page ou par une `className`. Pas de second sélecteur : celui de Merve enregistre le choix de langue, et plus tard l'enregistrera dans le compte du membre.
 - `PageBackground` (`Background/Page` dans Figma) : le fond des pages, ordinateur et mobile.
 
 **Terminé quand :** chaque composant est dans la galerie, le menu latéral marche au clavier seul (ouvrir, se déplacer, fermer avec Échap), et les variantes mobiles s'affichent sous 768 px.
@@ -342,21 +347,31 @@ La plus grosse étape. Si sa PR dépasse ~400 lignes, la couper : 8a (élément 
 - `AppLayout` : l'en-tête membre en haut, le menu latéral déplié à gauche, le contenu de la page à droite. Sur téléphone, le menu latéral passe en `overlay`, ouvert depuis l'en-tête.
 - `WelcomeLayout` : l'en-tête d'accueil, une zone de carte centrée (`welcome.png`).
 - `RoomLayout` : le contenu (l'image de la pièce) remplit l'écran ; le titre du site et le menu latéral plié dans le coin en haut à gauche, le menu d'icônes dans le coin en haut à droite. L'image de la pièce et ses zones cliquables n'en font pas partie : la page de la pièce les passe comme enfants (§7).
-- **Le routeur ajoute `AppLayout` une seule fois.** Dans `app/router.tsx`, c'est l'`element` d'une route parente, à l'intérieur de `RootLayout`, et les pages sont ses `children` :
+- **Le routeur ajoute `AppLayout` une seule fois** (accepté par Merve, §5). Dans `app/router.tsx`, c'est l'`element` d'une route parente, à l'intérieur de `RootLayout`, et les pages sont ses `children` :
 
   ```tsx
   {
-    element: <AppLayout><Outlet /></AppLayout>, // en-tête + menu latéral ; la page va dans <Outlet />
-    children: [...socialRoutes, ...contentRoutes],
+    element: <AppLayoutRoute />, // lit les données du loader, affiche <AppLayout> avec la page dans <Outlet />
+    loader: appLayoutLoader, // le membre et le nombre de notifications
+    children: [
+      {
+        // Une page qui échoue affiche la page d'erreur dans AppLayout : l'en-tête et le menu latéral restent.
+        errorElement: <RouteErrorPage />,
+        children: [...socialRoutes, ...contentRoutes],
+      },
+    ],
   }
   ```
 
   Une page ne peut pas oublier l'en-tête et le menu latéral, et ils restent en place quand le membre passe d'une page à l'autre. Les pages ne s'enveloppent pas elles-mêmes dans `AppLayout`.
+- **L'élément d'erreur est sur une route enfant sans chemin**, comme `router.tsx` le fait déjà pour `RootLayout`. React Router affiche un `errorElement` à la place de la route qui le porte : sur la route de `AppLayout` elle-même, il remplacerait l'en-tête et le menu latéral. Si `appLayoutLoader` lui-même échoue, l'erreur remonte à l'élément d'erreur des enfants de `RootLayout`, et le pied de page reste.
 - **Welcome et la pièce restent en dehors de ce groupe**, chacune avec sa propre mise en page (`WelcomeLayout`, `RoomLayout`). Les autres pages du groupe B (le profil, par exemple) vont dedans : `identityRoutes` doit donc être séparée en deux listes.
 - Les mises en page ne remplacent pas `RootLayout` : le pied de page y reste.
-- Les données dont les mises en page ont besoin (le membre, les liens du menu latéral, le nombre de notifications) arrivent par les props. Un petit hook `useLayoutData()` pourra les remplir plus tard, quand les routes d'API existeront ; d'ici là, les données fictives de l'étape 10 les remplissent.
-
-`RootLayout.tsx` et `base-overview.md` disent « No shared header » : pas d'en-tête commun, chaque type de page a sa propre zone du haut. Cela ne correspond plus à [front.fr.md](front.fr.md) §4 et §6.1. Les mises en page suivent `front.fr.md`, et les deux textes sont corrigés avec Merve dans cette PR.
+- **Les données de la mise en page viennent d'un loader, pas d'un hook qui fait des appels.** `AppLayout` (toolkit) reçoit le membre, les liens du menu latéral et le nombre de notifications en props, et ne sait rien de l'API. La route qui l'entoure les charge : `appLayoutLoader`, dans un `app-layout.data.ts`, la même règle que pour les pages dans [platform/adding-a-feature.fr.md](platform/adding-a-feature.fr.md) ; `AppLayoutRoute` les lit avec `useLoaderData()` et les passe à `AppLayout`. Les deux fichiers sont à côté de `RootLayout`, dans `app/layout/` (relecture de Merve). Tant que les routes d'API n'existent pas, le loader renvoie les données fictives de l'étape 10. Les liens du menu latéral ne sont pas chargés : ils viennent de la liste des zones cliquables de la page de la pièce (étape 8).
+- **Docs et commentaires mis à jour dans cette PR**, comme Merve l'a demandé. Ils disent « No shared header » (pas d'en-tête commun, chaque type de page a sa propre zone du haut), ce qui ne correspond plus à [front.fr.md](front.fr.md) §4 et §6.1 :
+  - le commentaire de `app/layout/RootLayout.tsx` ;
+  - [platform/base-overview.md](platform/base-overview.md) et `base-overview.fr.md` : la ligne de `RootLayout.tsx`, et une ligne pour les nouveaux fichiers de `app/layout/` ;
+  - la partie « Pages » de [platform/contracts.fr.md](platform/contracts.fr.md) (et sa version anglaise) : quelles pages vont dans `AppLayout` et lesquelles restent en dehors, et la séparation de `identityRoutes`.
 
 **Terminé quand :** les trois mises en page sont dans la galerie en largeur ordinateur et mobile, et correspondent à la page Screens de Figma.
 

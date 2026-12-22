@@ -59,6 +59,7 @@ The existing upload field files move to `ui/upload-field/` in step 5b.
 - The toolkit never imports from `features/`, and from `app/` only `app/api/api-error.ts`. It may also import `@ft/shared` (types), `react`, `react-router` (links) and `react-i18next`.
 - **Why `api-error.ts` is allowed:** it holds the one error type every failed API call throws (`ApiRequestError`) and `errorMessageKey`, which turns any error into a translation key. It has no side effects and no network code: it is the web app's shared error vocabulary, already used by `UploadField` and needed by the forms of step 5a to show API errors next to their fields. The rest of `app/` (the API client, the router, the pages) stays out of reach.
 - Components know nothing about the API: data comes in through props, actions go out through callbacks.
+- **The language switcher stays Merve's.** `i18n/LanguageSwitcher.tsx` saves the language choice, and later will save it to the member's account. `Footer` and the welcome `Header` don't import it and don't have their own: they take it as a prop (`languageSwitcher`), and `RootLayout` or the layout passes `<LanguageSwitcher />`. The toolkit styles it from its own CSS, or through a `className` prop added to `LanguageSwitcher` with Merve.
 
 ### Code
 
@@ -73,6 +74,7 @@ The existing upload field files move to `ui/upload-field/` in step 5b.
 ### Texts
 
 - Components have no hard-coded text. Texts come from props (the page translates them), except the few the component owns (the "optional" mark, the character counter, the label of a close button). Those go in `apps/web/src/i18n/locales/<language>/common.json`, under a `ui` block, in the three languages (en, fr, es). See [platform/i18n.md](platform/i18n.md).
+- One exception: `Footer` keeps the existing `footer.*` texts of `common.json` (`footer.label`, `footer.privacy`, `footer.terms`), not new `ui` keys.
 
 ### Accessibility
 
@@ -218,13 +220,13 @@ The levels below are a starting point, not a measurement: adjust them as the ste
 
 ### Changes in the files of Merve (platform)
 
-Three steps touch files that belong to Merve. `CODEOWNERS` still has placeholders, so GitHub doesn't ask for the review by itself: request it by hand on these PRs.
+Three steps touch files that belong to Merve. `CODEOWNERS` still has placeholders, so GitHub doesn't ask for the review by itself: request it by hand on these PRs. Points 2 and 3 were agreed with Merve on Dec 22, with the conditions below.
 
 | Point | The situation | Choice | When |
 |---|---|---|---|
 | 1. Gallery route | `/kit` must be registered in `app/router.tsx`, whose comment says "Groups don't edit this file" | Ask Merve to accept a one-line exception | Step 2 |
-| 2. Footer | `app/layout/RootLayout.tsx` contains plain footer HTML, to be replaced by the styled `Footer` | Nothing to decide: [platform/base-overview.md](platform/base-overview.md) already says the design system can "restyle or replace it". Tell Merve | Step 8 |
-| 3. Header and side menu | The comment of `RootLayout.tsx` says "No shared header", but [front.md](front.md) §4 and §6.1 give most pages the same header and side menu | **The router adds them once**: `AppLayout` is a parent route, and the pages are its children. To confirm with Merve | Agreed before step 9 |
+| 2. Footer | `app/layout/RootLayout.tsx` contains plain footer HTML, to be replaced by the styled `Footer` | **Agreed.** `Footer` keeps Merve's `LanguageSwitcher` (passed as a prop, styled with CSS or a `className`, no new switcher), the `/privacy` and `/terms` paths (contract with Amandine) and the `footer.*` texts | Step 8 |
+| 3. Header and side menu | The comment of `RootLayout.tsx` says "No shared header", but [front.md](front.md) §4 and §6.1 give most pages the same header and side menu | **Agreed:** `AppLayout` is a parent route, and the pages are its children. Conditions: an error element keeps the header and side menu when a page fails, and the layout's data comes from a `loader` on that route, not from a hook that fetches (step 9). The same PR updates the comment of `RootLayout.tsx`, [platform/base-overview.md](platform/base-overview.md) (EN + FR) and the "Pages" part of [platform/contracts.md](platform/contracts.md) | Step 9 |
 
 ### Step 0. Docs
 
@@ -330,8 +332,11 @@ The biggest step. If its PR goes past ~400 lines, split it: 8a (menu item, side 
 - The side menu takes its links as props. The list of categories comes from the hotspot list of the room ([front.md](front.md) §4): the room page (Benjamin) owns that list and passes it in. The toolkit doesn't know the categories.
 - `MenuItem`: a React Router `NavLink`, so the `current` state (`aria-current="page"`) is automatic.
 - `IconMenu`: the icon menu of the room page and of the header (search, notifications, friends and chat, the member's avatar). Each item is a link or a button with a label shown on hover and focus ([front.md](front.md) §4). The notification count is a prop: group C feeds it.
-- `Header`: `type` = `welcome` (logo and language switcher, `welcome.png`) | `member` (site title, tagline, icon menu, `left_side_menu_and_header.png`).
-- `Footer`: the Privacy Policy and Terms of Service links and the language switcher, styled. `app/layout/RootLayout.tsx` (Merve) already renders the footer markup: it switches to this component in this PR. Tell Merve.
+- `Header`: `type` = `welcome` (logo and language switcher, passed as a prop like in `Footer`, `welcome.png`) | `member` (site title, tagline, icon menu, `left_side_menu_and_header.png`).
+- `Footer`: the Privacy Policy and Terms of Service links and the language switcher, styled. `app/layout/RootLayout.tsx` (Merve) already renders the footer markup: it switches to this component in this PR (agreed with Merve, §5). What stays:
+  - the links go to `/privacy` and `/terms`: these paths are a contract with Amandine's legal pages ([platform/contracts.md](platform/contracts.md));
+  - their texts stay the `footer.*` keys of `common.json`;
+  - the language switcher is Merve's `LanguageSwitcher`, passed in by `RootLayout` (`<Footer languageSwitcher={<LanguageSwitcher />} />`) and styled by the footer's CSS or a `className`. No second switcher: Merve's one saves the language choice, and later will save it to the member's account.
 - `PageBackground` (`Background/Page` in Figma): the background of the pages, desktop and mobile.
 
 **Done when:** each component is in the gallery, the side menu works with the keyboard only (open, move, close with Escape), and the mobile variants show below 768 px.
@@ -343,21 +348,31 @@ The biggest step. If its PR goes past ~400 lines, split it: 8a (menu item, side 
 - `AppLayout`: the member header across the top, the unfolded side menu on the left, the page content on the right. On phones, the side menu becomes the overlay, opened from the header.
 - `WelcomeLayout`: the welcome header, one centred card area (`welcome.png`).
 - `RoomLayout`: the content (the room picture) fills the screen; the site title and the folded side menu in the top left corner, the icon menu in the top right corner. The room picture and its hotspots are not part of it: the room page passes them as children (§7).
-- **The router adds `AppLayout` once.** In `app/router.tsx`, it is the `element` of a parent route, inside `RootLayout`, and the pages are its `children`:
+- **The router adds `AppLayout` once** (agreed with Merve, §5). In `app/router.tsx`, it is the `element` of a parent route, inside `RootLayout`, and the pages are its `children`:
 
   ```tsx
   {
-    element: <AppLayout><Outlet /></AppLayout>, // header + side menu; the page goes in <Outlet />
-    children: [...socialRoutes, ...contentRoutes],
+    element: <AppLayoutRoute />, // reads the loader's data, renders <AppLayout> with the page in <Outlet />
+    loader: appLayoutLoader, // the member and the notification count
+    children: [
+      {
+        // A page that fails shows the error page inside AppLayout: the header and side menu stay.
+        errorElement: <RouteErrorPage />,
+        children: [...socialRoutes, ...contentRoutes],
+      },
+    ],
   }
   ```
 
   A page can't forget the header and the side menu, and they stay in place when the member moves from one page to another. Pages don't wrap themselves in `AppLayout`.
+- **The error element sits on a child route without a path**, as `router.tsx` already does for `RootLayout`. React Router shows an `errorElement` in place of the route that holds it: on the `AppLayout` route itself, it would replace the header and the side menu. If `appLayoutLoader` itself fails, the error goes up to the error element of `RootLayout`'s children, and the footer stays.
 - **Welcome and the room stay outside this group**, each with its own layout (`WelcomeLayout`, `RoomLayout`). The other pages of group B (the profile, for example) go inside it, so `identityRoutes` has to be split in two lists.
 - The layouts don't replace `RootLayout`: the footer stays there.
-- The data the layouts need (the member, the side menu links, the notification count) comes in as props. A small `useLayoutData()` hook can fill them later, once the API endpoints exist; until then, the mock data of step 10 fills them.
-
-`RootLayout.tsx` and `base-overview.md` say "No shared header: each kind of page has its own top area". This no longer matches [front.md](front.md) §4 and §6.1. The layouts follow `front.md`, and both texts get corrected with Merve in this PR.
+- **The layout's data comes from a loader, not from a hook that fetches.** `AppLayout` (toolkit) takes the member, the side menu links and the notification count as props, and knows nothing about the API. The route around it loads them: `appLayoutLoader`, in an `app-layout.data.ts`, the same rule as for pages in [platform/adding-a-feature.md](platform/adding-a-feature.md); `AppLayoutRoute` reads them with `useLoaderData()` and passes them to `AppLayout`. Both files sit next to `RootLayout` in `app/layout/` (Merve reviews). Until the API endpoints exist, the loader returns the mock data of step 10. The side menu links are not loaded: they come from the hotspot list of the room page (step 8).
+- **Docs and comments updated in this PR**, as Merve asked. They say "No shared header: each kind of page has its own top area", which no longer matches [front.md](front.md) §4 and §6.1:
+  - the comment of `app/layout/RootLayout.tsx`;
+  - [platform/base-overview.md](platform/base-overview.md) and `base-overview.fr.md`: the `RootLayout.tsx` row, and a row for the new files of `app/layout/`;
+  - the "Pages" part of [platform/contracts.md](platform/contracts.md) (and its French version): which pages go inside `AppLayout` and which stay outside it, and the split of `identityRoutes`.
 
 **Done when:** the three layouts are in the gallery at desktop and mobile width, and match the Screens page of Figma.
 
