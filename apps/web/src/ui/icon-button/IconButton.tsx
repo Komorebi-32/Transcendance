@@ -2,7 +2,7 @@ import type { ComponentPropsWithRef } from 'react';
 import { Icon, type IconName } from '../icons/Icon';
 import './icon-button.css';
 
-type Props = Omit<ComponentPropsWithRef<'button'>, 'children' | 'aria-label'> & {
+type IconButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children' | 'aria-label'> & {
   icon: IconName;
   /** What the button does, already translated ("Notifications"). Screen readers read it. */
   label: string;
@@ -13,8 +13,15 @@ type Props = Omit<ComponentPropsWithRef<'button'>, 'children' | 'aria-label'> & 
   count?: number;
 };
 
-/** A square 44 px button holding one icon (Figma: Icon button). 44 px is the minimum touch target. */
-export function IconButton({ icon, label, count, type = 'button', className, ...rest }: Props) {
+/** Renders a square 44 px button holding one icon (Figma: Icon button): the minimum touch target. */
+export function IconButton({
+  icon,
+  label,
+  count,
+  type = 'button',
+  className,
+  ...rest
+}: IconButtonProps) {
   const classes = ['icon-button', className].filter(Boolean).join(' ');
 
   return (
