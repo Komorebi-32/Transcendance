@@ -10,15 +10,15 @@ const tabs: TabItem[] = [
   { id: 'how', label: 'How?', content: 'Third panel' },
 ];
 
-const tab = (name: string) => screen.getByRole('tab', { name });
+const getTab = (name: string) => screen.getByRole('tab', { name });
 
 describe('Tabs', () => {
   it('has a named tab list, and shows the first panel', () => {
     render(<Tabs label="Sections" tabs={tabs} />);
 
     expect(screen.getByRole('tablist', { name: 'Sections' })).toBeInTheDocument();
-    expect(tab('What?')).toHaveAttribute('aria-selected', 'true');
-    expect(tab('Why?')).toHaveAttribute('aria-selected', 'false');
+    expect(getTab('What?')).toHaveAttribute('aria-selected', 'true');
+    expect(getTab('Why?')).toHaveAttribute('aria-selected', 'false');
     // Hidden panels are left out of the accessibility tree: only one is found
     expect(screen.getByRole('tabpanel')).toHaveTextContent('First panel');
     expect(screen.getByRole('tabpanel')).toHaveAccessibleName('What?');
@@ -34,9 +34,9 @@ describe('Tabs', () => {
     const onSelect = vi.fn();
     render(<Tabs label="Sections" tabs={tabs} onSelect={onSelect} />);
 
-    await userEvent.click(tab('Why?'));
+    await userEvent.click(getTab('Why?'));
 
-    expect(tab('Why?')).toHaveAttribute('aria-selected', 'true');
+    expect(getTab('Why?')).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Second panel');
     expect(onSelect).toHaveBeenCalledWith('why');
   });
@@ -46,7 +46,7 @@ describe('Tabs', () => {
     render(<Tabs label="Sections" tabs={tabs} />);
 
     await user.tab();
-    expect(tab('What?')).toHaveFocus();
+    expect(getTab('What?')).toHaveFocus();
     await user.tab();
     expect(screen.getByRole('tabpanel')).toHaveFocus();
   });
@@ -57,14 +57,14 @@ describe('Tabs', () => {
     await user.tab();
 
     await user.keyboard('{ArrowRight}');
-    expect(tab('Why?')).toHaveFocus();
-    expect(tab('Why?')).toHaveAttribute('aria-selected', 'true');
+    expect(getTab('Why?')).toHaveFocus();
+    expect(getTab('Why?')).toHaveAttribute('aria-selected', 'true');
 
     await user.keyboard('{ArrowRight}{ArrowRight}');
-    expect(tab('What?')).toHaveFocus();
+    expect(getTab('What?')).toHaveFocus();
 
     await user.keyboard('{ArrowLeft}');
-    expect(tab('How?')).toHaveFocus();
+    expect(getTab('How?')).toHaveFocus();
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Third panel');
   });
 
@@ -74,9 +74,9 @@ describe('Tabs', () => {
     await user.tab();
 
     await user.keyboard('{End}');
-    expect(tab('How?')).toHaveFocus();
+    expect(getTab('How?')).toHaveFocus();
     await user.keyboard('{Home}');
-    expect(tab('What?')).toHaveFocus();
+    expect(getTab('What?')).toHaveFocus();
   });
 
   it('follows selectedId when the page keeps the selection', async () => {
@@ -85,11 +85,11 @@ describe('Tabs', () => {
       <Tabs label="Sections" tabs={tabs} selectedId="why" onSelect={onSelect} />,
     );
 
-    await userEvent.click(tab('How?'));
+    await userEvent.click(getTab('How?'));
     expect(onSelect).toHaveBeenCalledWith('how');
-    expect(tab('Why?')).toHaveAttribute('aria-selected', 'true'); // the page hasn't changed it yet
+    expect(getTab('Why?')).toHaveAttribute('aria-selected', 'true'); // the page hasn't changed it yet
 
     rerender(<Tabs label="Sections" tabs={tabs} selectedId="how" onSelect={onSelect} />);
-    expect(tab('How?')).toHaveAttribute('aria-selected', 'true');
+    expect(getTab('How?')).toHaveAttribute('aria-selected', 'true');
   });
 });

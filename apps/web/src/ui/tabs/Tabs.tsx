@@ -10,7 +10,7 @@ export type TabItem = {
   content: ReactNode;
 };
 
-type Props = {
+type TabsProps = {
   /** What the tabs are about, already translated ("Profile sections"). Screen readers read it. */
   label: string;
   tabs: TabItem[];
@@ -23,8 +23,8 @@ type Props = {
   className?: string;
 };
 
-/** The index of the tab a key moves to, or null for a key the tabs don't use. */
-function targetIndex(key: string, current: number, count: number): number | null {
+/** Finds the index of the tab a key moves to, or null for a key the tabs don't use. */
+function findTargetIndex(key: string, current: number, count: number): number | null {
   switch (key) {
     case 'ArrowRight':
       return (current + 1) % count;
@@ -40,11 +40,19 @@ function targetIndex(key: string, current: number, count: number): number | null
 }
 
 /**
- * Panels of the same card, one shown at a time (Figma: Tab).
+ * Shows panels of the same card one at a time, behind a row of tabs (Figma: Tab).
+ *
  * Follows the WAI-ARIA tabs pattern: Tab enters the selected tab, the arrow keys (and Home, End)
  * move to the others and show their panel, Tab again goes into the panel.
  */
-export function Tabs({ label, tabs, selectedId, defaultSelectedId, onSelect, className }: Props) {
+export function Tabs({
+  label,
+  tabs,
+  selectedId,
+  defaultSelectedId,
+  onSelect,
+  className,
+}: TabsProps) {
   const [ownSelectedId, setOwnSelectedId] = useState(defaultSelectedId ?? tabs[0]?.id);
   const current = selectedId ?? ownSelectedId;
   const baseId = useId();
@@ -56,7 +64,7 @@ export function Tabs({ label, tabs, selectedId, defaultSelectedId, onSelect, cla
   };
 
   const handleKeyDown = (event: KeyboardEvent, index: number) => {
-    const target = targetIndex(event.key, index, tabs.length);
+    const target = findTargetIndex(event.key, index, tabs.length);
     const next = target === null ? undefined : tabs[target];
     if (target === null || !next) return;
     event.preventDefault(); // Home and End would scroll the page

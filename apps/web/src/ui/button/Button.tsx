@@ -18,8 +18,8 @@ export type ButtonLookProps = {
   icon?: IconName;
 };
 
-/** The class names of the button look, for `Button` and `ButtonLink`. */
-export function buttonClassName(
+/** Builds the class names of the button look, for `Button` and `ButtonLink`. */
+export function buildButtonClassName(
   variant: ButtonVariant,
   size: ButtonSize,
   className: string | undefined,
@@ -27,10 +27,11 @@ export function buttonClassName(
   return ['button', `button--${variant}`, `button--${size}`, className].filter(Boolean).join(' ');
 }
 
-type Props = ComponentPropsWithRef<'button'> & ButtonLookProps;
+type ButtonProps = ComponentPropsWithRef<'button'> & ButtonLookProps;
 
 /**
- * An action on the page, with the toy brick look (Figma: Button).
+ * Renders an action of the page with the toy brick look (Figma: Button).
+ *
  * It takes every prop of a `<button>`. For an action that changes page, use `ButtonLink`.
  */
 export function Button({
@@ -41,9 +42,9 @@ export function Button({
   className,
   children,
   ...rest
-}: Props) {
+}: ButtonProps) {
   return (
-    <button type={type} className={buttonClassName(variant, size, className)} {...rest}>
+    <button type={type} className={buildButtonClassName(variant, size, className)} {...rest}>
       {icon && <Icon name={icon} />}
       {children}
     </button>
