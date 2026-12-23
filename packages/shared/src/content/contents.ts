@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { IsoDateTimeSchema, UuidSchema } from '../common';
-import { ContentTypeSchema } from '../enums';
 
 /**
  * The contents of a room: a book, a movie, a painting… Owner: Samira (D).
@@ -86,19 +85,32 @@ export const CreateContentSchema = z.discriminatedUnion('type', [
 ]);
 export type CreateContent = z.infer<typeof CreateContentSchema>;
 
-/** A content as the API sends it back: missing fields are null, dates are ISO strings. */
-export const ContentSchema = z.object({
+/** The fields the API adds or sends back as null when they are missing. */
+const storedFields = {
   id: UuidSchema,
   ownerId: UuidSchema,
-  type: ContentTypeSchema,
   title: z.string(),
   description: z.string().nullable(),
   creator: z.string().nullable(),
   year: z.int().nullable(),
   rating: z.int().nullable(),
   fileId: UuidSchema.nullable(),
-  details: z.record(z.string(), z.unknown()),
   createdAt: IsoDateTimeSchema,
   updatedAt: IsoDateTimeSchema,
-});
+};
+
+/**
+ * A content as the API sends it back: missing fields are null, dates are ISO
+ * strings. A discriminated union too, so TypeScript knows the details of each
+ * type: after `content.type === 'book'`, `content.details.pages` is a number.
+ */
+export const ContentSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('book'), ...storedFields, details: BookDetailsSchema }),
+  z.object({ type: z.literal('movie'), ...storedFields, details: MovieDetailsSchema }),
+  z.object({ type: z.literal('music'), ...storedFields, details: MusicDetailsSchema }),
+  z.object({ type: z.literal('meditation'), ...storedFields, details: MeditationDetailsSchema }),
+  z.object({ type: z.literal('photo'), ...storedFields, details: PhotoDetailsSchema }),
+  z.object({ type: z.literal('game'), ...storedFields, details: GameDetailsSchema }),
+  z.object({ type: z.literal('painting'), ...storedFields, details: PaintingDetailsSchema }),
+]);
 export type Content = z.infer<typeof ContentSchema>;
