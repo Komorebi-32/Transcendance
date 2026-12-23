@@ -102,4 +102,9 @@ export const radii = [
   '--radius-full',
 ];
 
-export const shadows = ['--shadow-brick-raised', '--shadow-popover', '--focus-ring'];
+export const shadows = [
+  '--shadow-brick-raised',
+  '--shadow-brick-pressed',
+  '--shadow-popover',
+  '--focus-ring',
+];

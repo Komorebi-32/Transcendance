@@ -1,0 +1,83 @@
+/* Figma: Button (Style × Size × State). Also used by ButtonLink, on an <a>. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  border: 0;
+  border-radius: var(--radius-sm);
+  outline: 3px solid transparent; /* shown by high contrast mode, where shadows are removed */
+  background: var(--button-bg);
+  box-shadow: var(--shadow-brick-raised);
+  color: var(--button-text);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 80ms ease-out,
+    box-shadow 80ms ease-out,
+    background-color 80ms ease-out;
+}
+
+/* Styles: each sets the colors used above */
+.button--primary {
+  --button-bg: var(--color-action-primary);
+  --button-bg-hover: var(--color-action-primary-hover);
+  --button-text: var(--color-text-on-primary);
+}
+
+.button--secondary {
+  --button-bg: var(--color-action-secondary);
+  --button-bg-hover: var(--color-action-secondary-hover);
+  --button-text: var(--color-text-primary);
+}
+
+.button--accent {
+  --button-bg: var(--color-action-accent);
+  --button-bg-hover: var(--color-action-accent-hover);
+  --button-text: var(--color-text-on-accent);
+}
+
+/* Sizes */
+.button--medium {
+  padding: var(--space-sm) var(--space-lg);
+  font: var(--font-button);
+}
+
+.button--large {
+  padding: var(--space-md) var(--space-2xl);
+  font: var(--font-button-large);
+}
+
+/* States */
+.button:hover {
+  background: var(--button-bg-hover);
+}
+
+/* The brick is pushed down: it moves into the place of its shadow */
+.button:active {
+  box-shadow: var(--shadow-brick-pressed);
+  transform: translateY(3px);
+}
+
+.button:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.button:disabled {
+  background: var(--color-action-disabled);
+  box-shadow: none;
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:active {
+    transform: none;
+  }
+}

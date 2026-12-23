@@ -91,6 +91,8 @@
 
   /* Effects (Figma: Brick/Raised, Elevation/Popover, Focus/Ring) */
   --shadow-brick-raised: inset 0 2px 0 #ffffff59, 0 4px 0 #30130859; /* the stud look of a brick */
+  --shadow-brick-pressed:
+    inset 0 2px 0 #ffffff59, 0 1px 0 #30130859; /* not in Figma: a pushed brick */
   --shadow-popover: 0 4px 12px #30130840;
   --focus-ring: 0 0 0 3px var(--color-border-focus);
 }

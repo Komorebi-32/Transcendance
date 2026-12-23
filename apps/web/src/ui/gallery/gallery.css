@@ -124,3 +124,8 @@
   display: contents;
   color: var(--color-action-primary);
 }
+
+/* Examples that go to the next line on a narrow screen */
+.gallery-row--wrap {
+  flex-wrap: wrap;
+}

@@ -1,0 +1,34 @@
+/* Figma: Icon button (State: Default, Hover, Focus) */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  outline: 3px solid transparent; /* shown by high contrast mode, where shadows are removed */
+  background: transparent;
+  color: var(--color-text-primary); /* the color of single-color icons */
+  cursor: pointer;
+}
+
+/* On hover, the icon sits on a brick */
+.icon-button:hover {
+  background: var(--color-bg-cloud);
+  box-shadow: var(--shadow-brick-raised);
+}
+
+.icon-button:focus-visible {
+  background: var(--color-bg-surface);
+  box-shadow: var(--focus-ring);
+}
+
+.icon-button:disabled {
+  color: var(--color-text-disabled);
+  background: transparent;
+  box-shadow: none;
+  opacity: 0.5; /* glossy icons keep their colors: fade them */
+  cursor: not-allowed;
+}

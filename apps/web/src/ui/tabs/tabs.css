@@ -1,0 +1,44 @@
+/* Figma: Tab (State: Selected, Default, Hover) */
+.tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.tabs__tab {
+  padding: var(--space-xs) var(--space-md);
+  border: 1px dashed var(--color-border-default);
+  border-radius: var(--radius-none);
+  outline: 3px solid transparent; /* shown by high contrast mode, where shadows are removed */
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: var(--font-tab);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tabs__tab:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.tabs__tab[aria-selected='true'] {
+  border-style: solid;
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  cursor: default;
+}
+
+.tabs__tab:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.tabs__panel {
+  margin-top: var(--space-md);
+  outline: 3px solid transparent;
+}
+
+.tabs__panel:focus-visible {
+  box-shadow: var(--focus-ring);
+}
