@@ -77,11 +77,16 @@ async function saveNote(note: Note): Promise<void> {
 
 ## 3. React components
 
-- A component **shows** things. Loading and sending go to the feature's `*.data.ts` file, reusable stateful logic to a `useXxx` hook, and calculations to plain functions.
-- Split a component when a part of the page has its own name: `NoteForm`, `NoteList`.
-- Don't store in state what you can calculate from props or other state.
-- Use `useEffect` only to connect to something outside React (a socket, a timer, the DOM), and clean it up.
-- UI text goes through [i18n](platform/i18n.md). Colours, spacing and fonts come from the tokens in `apps/web/src/ui/tokens.css`.
+| Rule | Reason |
+|---|---|
+| A component **shows** things. | React calls a component again each time its props or state change, as often as it needs. A component that only turns data into the page stays short and easy to read. |
+| Loading and sending go to the feature's `*.data.ts` file. | A request started inside the component would run again on every call. The router runs the code of `*.data.ts` once, at the right moment: loading before the page shows, sending when the user submits, and a failed load goes to the route error page. |
+| Reusable stateful logic goes to a `useXxx` hook. | Several components can share the same logic, such as a socket and the list it fills, without copying it. |
+| Calculations go to plain functions. | A plain function is a function without React in it. It can be tested without a browser and reused anywhere. |
+| Split a component when a part of the page has its own name: `NoteForm`, `NoteList`. | Each part can then be read, changed and reused alone, and the page only puts the parts together. |
+| Don't store in state what you can calculate from props or other state. | A stored copy is not updated when the value it comes from changes: the two fall out of step and the page shows a wrong value. Calculated during the render, it is always right. |
+| Use `useEffect` only to connect to something outside React (a socket, a timer, the DOM), and clean it up. | An action started during the render would run again on every call. React runs an effect after the page is drawn and its cleanup when the component leaves, so a socket or timer doesn't keep running. For values inside React, an effect only adds a render with a wrong value. |
+| UI text goes through [i18n](platform/i18n.md). Colours, spacing and fonts come from the tokens in `apps/web/src/ui/tokens.css`. | The site is in three languages, and a design change is made once, in the tokens. |
 
 ## 4. Docstrings
 
