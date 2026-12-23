@@ -112,3 +112,15 @@
   margin: var(--space-sm);
   background: var(--color-action-secondary);
 }
+
+.gallery-icons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  color: var(--color-text-primary);
+}
+
+.gallery-icons__brand {
+  display: contents;
+  color: var(--color-action-primary);
+}
