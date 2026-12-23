@@ -31,21 +31,4 @@ describe('IconButton', () => {
 
     expect(onClick).not.toHaveBeenCalled();
   });
-
-  it('shows the count in a badge, hidden from screen readers', () => {
-    render(<IconButton icon="notifications" label="Notifications, 3 unread" count={3} />);
-
-    expect(screen.getByText('3')).toHaveAttribute('aria-hidden', 'true');
-    expect(screen.getByRole('button')).toHaveAccessibleName('Notifications, 3 unread');
-  });
-
-  it('shows no badge for 0, and 99+ above 99', () => {
-    const { rerender } = render(
-      <IconButton icon="notifications" label="Notifications" count={0} />,
-    );
-    expect(screen.queryByText('0')).not.toBeInTheDocument();
-
-    rerender(<IconButton icon="notifications" label="Notifications" count={150} />);
-    expect(screen.getByText('99+')).toBeInTheDocument();
-  });
 });

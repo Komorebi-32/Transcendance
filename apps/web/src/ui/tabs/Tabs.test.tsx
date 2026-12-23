@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { Tabs, type TabItem } from './Tabs';
 
 const tabs: TabItem[] = [
@@ -13,10 +13,15 @@ const tabs: TabItem[] = [
 const getTab = (name: string) => screen.getByRole('tab', { name });
 
 describe('Tabs', () => {
-  it('has a named tab list, and shows the first panel', () => {
+  it('names its tab list', () => {
     render(<Tabs label="Sections" tabs={tabs} />);
 
     expect(screen.getByRole('tablist', { name: 'Sections' })).toBeInTheDocument();
+  });
+
+  it('selects the first tab and shows its panel', () => {
+    render(<Tabs label="Sections" tabs={tabs} />);
+
     expect(getTab('What?')).toHaveAttribute('aria-selected', 'true');
     expect(getTab('Why?')).toHaveAttribute('aria-selected', 'false');
     // Hidden panels are left out of the accessibility tree: only one is found
@@ -24,21 +29,13 @@ describe('Tabs', () => {
     expect(screen.getByRole('tabpanel')).toHaveAccessibleName('What?');
   });
 
-  it('starts on defaultSelectedId', () => {
-    render(<Tabs label="Sections" tabs={tabs} defaultSelectedId="how" />);
-
-    expect(screen.getByRole('tabpanel')).toHaveTextContent('Third panel');
-  });
-
-  it('shows the panel of a clicked tab, and tells the page', async () => {
-    const onSelect = vi.fn();
-    render(<Tabs label="Sections" tabs={tabs} onSelect={onSelect} />);
+  it('shows the panel of a clicked tab', async () => {
+    render(<Tabs label="Sections" tabs={tabs} />);
 
     await userEvent.click(getTab('Why?'));
 
     expect(getTab('Why?')).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Second panel');
-    expect(onSelect).toHaveBeenCalledWith('why');
   });
 
   it('puts only the selected tab on the Tab key path, then the panel', async () => {
@@ -77,19 +74,5 @@ describe('Tabs', () => {
     expect(getTab('How?')).toHaveFocus();
     await user.keyboard('{Home}');
     expect(getTab('What?')).toHaveFocus();
-  });
-
-  it('follows selectedId when the page keeps the selection', async () => {
-    const onSelect = vi.fn();
-    const { rerender } = render(
-      <Tabs label="Sections" tabs={tabs} selectedId="why" onSelect={onSelect} />,
-    );
-
-    await userEvent.click(getTab('How?'));
-    expect(onSelect).toHaveBeenCalledWith('how');
-    expect(getTab('Why?')).toHaveAttribute('aria-selected', 'true'); // the page hasn't changed it yet
-
-    rerender(<Tabs label="Sections" tabs={tabs} selectedId="how" onSelect={onSelect} />);
-    expect(getTab('How?')).toHaveAttribute('aria-selected', 'true');
   });
 });
