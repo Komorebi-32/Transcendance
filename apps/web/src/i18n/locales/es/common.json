@@ -58,6 +58,7 @@
   },
   "ui": {
     "optional": "(opcional)",
+    "requiredFields": "Campos obligatorios",
     "charactersLeft_one": "Queda {{count}} carácter",
     "charactersLeft_many": "Quedan {{count}} de caracteres",
     "charactersLeft_other": "Quedan {{count}} caracteres",
