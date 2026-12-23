@@ -17,5 +17,7 @@ export default defineConfig({
     // No browser needed yet: tests check data and plain functions.
     // Switch a test file to jsdom when it renders components.
     environment: 'node',
+    // Vitest empties CSS files by default: the gallery test reads the real tokens.
+    css: { include: [/\/tokens\.css/] },
   },
 });
