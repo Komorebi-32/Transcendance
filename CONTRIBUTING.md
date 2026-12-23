@@ -231,6 +231,7 @@ Review within one working day, so branches stay short-lived. Before approving, c
 - [ ] No credentials in the code: they stay in `.env`, and new variables are added to `.env.example` (p. 9).
 - [ ] UI text goes through i18n, never hard-coded.
 - [ ] A schema change comes with its migration.
+- [ ] The code follows [clean-code.md](documentation/clean-code.md): clear names, one goal per function, no new lint warning.
 - [ ] You understand the code well enough to explain it at evaluation. If not, ask in the review: that is what reviews are for.
 - [ ] The title follows §3.
 
