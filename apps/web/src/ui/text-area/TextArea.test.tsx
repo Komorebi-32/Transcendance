@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useState } from 'react';
+import { createRef, useState } from 'react';
 import { describe, expect, it } from 'vitest';
 import '../../i18n/i18n'; // the counter's texts
 import { TextArea } from './TextArea';
@@ -57,5 +57,28 @@ describe('TextArea', () => {
     render(<TextArea label="Description" characterLimit={3} error="Refused." required />);
 
     expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Refused. 3 characters left');
+  });
+
+  it('counts again when its form is reset', async () => {
+    render(
+      <form>
+        <TextArea label="Description" characterLimit={10} defaultValue="ab" required />
+        <button type="reset">Reset</button>
+      </form>,
+    );
+    const textArea = screen.getByRole('textbox');
+    await userEvent.type(textArea, 'cdef');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Reset' }));
+
+    expect(textArea).toHaveValue('ab');
+    expect(textArea).toHaveAccessibleDescription('8 characters left');
+  });
+
+  it('still gives the textarea to the ref of the page', () => {
+    const ref = createRef<HTMLTextAreaElement>();
+    render(<TextArea ref={ref} label="Description" required />);
+
+    expect(ref.current).toBe(screen.getByRole('textbox'));
   });
 });

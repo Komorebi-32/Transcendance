@@ -287,7 +287,7 @@ Steps 2, 8 and 9 touch files that belong to Merve. `CODEOWNERS` still has placeh
 - `RequiredLegend`: the line that explains the required mark.
 - **Errors from Zod:** a small helper, `toFieldErrors(zodError)`, turns a Zod error into `{ fieldName: message }`, so a page validates with the schema of `@ft/shared` and passes each message to its field. The **moderation AI refusal** ([front.md](front.md) §5.1) is shown the same way: the reason comes back from the API and goes to the field's `error`.
 - Fields stay uncontrolled-friendly: they accept `value`/`onChange` or `defaultValue`/`name`, like the native elements, so both a `FormData` form and a React state form work. Why: a simple form is shorter with `FormData` (the browser keeps the values, the page reads them on submit), while a form that reacts as the member types (a live check, a Save button that waits for valid input) needs React state, so each page picks what it needs.
-  - **The `TextArea` counter** ("140 characters left") needs the current length. In controlled mode the length comes from `value`; in uncontrolled mode the component tracks it itself, by listening to the input. The tests cover both cases.
+  - **The `TextArea` counter** ("140 characters left") needs the current length. In controlled mode the length comes from `value`; in uncontrolled mode the component tracks it itself, by listening to the input, and to the reset of its form. The tests cover both cases.
 
 - **First README and publication:** a short `ui/README.md` (how to import, the link to `/kit`, the rules of §3 a page must follow), then a message to the team that the first components are ready (modules_and_workload.md §6.3). Step 10 completes the README.
 
