@@ -77,11 +77,16 @@ async function saveNote(note: Note): Promise<void> {
 
 ## 3. Composants React
 
-- Un composant **affiche**. Le chargement et l'envoi vont dans le fichier `*.data.ts` de la feature, la logique d'état réutilisable dans un hook `useXxx`, et les calculs dans de simples fonctions.
-- Découpe un composant quand une partie de la page a son propre nom : `NoteForm`, `NoteList`.
-- Ne garde pas dans un état ce que tu peux calculer à partir des props ou d'un autre état.
-- Utilise `useEffect` seulement pour te brancher à quelque chose hors de React (un socket, un minuteur, le DOM), et nettoie derrière toi.
-- Le texte de l'interface passe par l'[i18n](platform/i18n.fr.md). Les couleurs, les espacements et les polices viennent des tokens de `apps/web/src/ui/tokens.css`.
+| Règle | Raison |
+|---|---|
+| Un composant **affiche**. | React rappelle un composant à chaque changement de ses props ou de son état, aussi souvent qu'il le veut. Un composant qui ne fait que transformer des données en page reste court et se lit facilement. |
+| Le chargement et l'envoi vont dans le fichier `*.data.ts` de la feature. | Une requête lancée dans le composant se relancerait à chaque appel. Le routeur exécute le code de `*.data.ts` une seule fois, au bon moment : le chargement avant d'afficher la page, l'envoi quand l'utilisateur valide, et un chargement raté va sur la page d'erreur de la route. |
+| La logique d'état réutilisable va dans un hook `useXxx`. | Plusieurs composants partagent la même logique, par exemple un socket et la liste qu'il remplit, sans la copier. |
+| Les calculs vont dans de simples fonctions. | Une simple fonction est une fonction sans React dedans. Elle se teste sans navigateur et se réutilise partout. |
+| Découpe un composant quand une partie de la page a son propre nom : `NoteForm`, `NoteList`. | Chaque partie se lit, se modifie et se réutilise seule, et la page ne fait que les assembler. |
+| Ne garde pas dans un état ce que tu peux calculer à partir des props ou d'un autre état. | Une copie gardée n'est pas mise à jour quand la valeur d'origine change : les deux se désynchronisent et la page affiche une valeur fausse. Calculée pendant l'affichage, elle est toujours juste. |
+| Utilise `useEffect` seulement pour te brancher à quelque chose hors de React (un socket, un minuteur, le DOM), et nettoie derrière toi. | Une action lancée pendant l'affichage se relancerait à chaque appel. React exécute un effet une fois la page dessinée, et son nettoyage quand le composant s'en va, pour qu'un socket ou un minuteur ne continue pas de tourner. Pour une valeur interne à React, un effet ajoute seulement un affichage avec une valeur fausse. |
+| Le texte de l'interface passe par l'[i18n](platform/i18n.fr.md). Les couleurs, les espacements et les polices viennent des tokens de `apps/web/src/ui/tokens.css`. | Le site existe en trois langues, et un changement de design se fait une seule fois, dans les tokens. |
 
 ## 4. Docstrings
 
