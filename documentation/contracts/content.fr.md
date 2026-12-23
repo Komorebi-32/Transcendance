@@ -6,6 +6,44 @@ _Responsable : groupe D, Contenus (Samira)_
 
 Les schémas, les routes et les limites d'envoi du groupe des contenus. Vue d'ensemble de tous les contrats : [contracts.fr.md](../platform/contracts.fr.md).
 
+## Schémas des contenus
+
+Définis une seule fois dans `packages/shared/src/content/contents.ts` (sous-issue #45), et utilisés par l'application web et par l'API.
+
+- `CreateContentSchema` : le corps de `POST /api/contents`. Zod lit d'abord `type`, puis vérifie seulement les champs de ce type.
+- `ContentSchema` : un contenu tel que l'API le renvoie. Il ajoute `id`, `ownerId`, `createdAt` et `updatedAt` ; un champ manquant vaut `null`.
+
+### Champs communs
+
+Tout contenu les possède, quel que soit son type.
+
+| Champ         | Règle                                                         | Obligatoire |
+| ------------- | ------------------------------------------------------------- | ----------- |
+| `type`        | un des 7 types ci-dessous                                     | oui         |
+| `title`       | texte, de 1 à 120 caractères                                  | oui         |
+| `description` | texte, jusqu'à 2 000 caractères                               | non         |
+| `creator`     | texte, jusqu'à 120 caractères (auteur, réalisateur, artiste…) | non         |
+| `year`        | nombre entier, de 0 à 2100                                    | non         |
+| `rating`      | nombre entier, de 1 à 5 (la note du propriétaire)             | non         |
+| `fileId`      | l'id d'un fichier envoyé avant avec `POST /api/files`         | non         |
+| `details`     | les champs du type, ci-dessous                                | non (`{}`)  |
+
+### Champs de chaque type (`details`)
+
+Tirés de [database_schema.fr.md §6](../database_schema.fr.md). Tous sont facultatifs. Un champ d'un autre type est refusé : un `book` avec `medium` échoue.
+
+| Type         | Champs                                                                                  |
+| ------------ | --------------------------------------------------------------------------------------- |
+| `book`       | `pages`, `isbn` (20), `publisher` (120), `language` (40)                                |
+| `movie`      | `runtime_min`, `language` (40)                                                          |
+| `music`      | `album` (120), `duration_sec`, `kind` (`track`, `album` ou `playlist`), `platform` (60) |
+| `meditation` | `duration_min`, `technique` (60)                                                        |
+| `photo`      | `camera` (60), `location` (120), `taken_at` (une date, `2026-12-22`)                    |
+| `game`       | `platform` (60), `hours_played`                                                         |
+| `painting`   | `medium` (60), `width_cm`, `height_cm`                                                  |
+
+Un nombre entre parenthèses est la longueur maximale d'un texte. Les nombres et les durées (`pages`, `runtime_min`, `duration_sec`, `duration_min`, `hours_played`) sont des entiers, 0 ou plus ; `width_cm` et `height_cm` sont des nombres supérieurs à 0.
+
 ## Limites d'envoi
 
 Définies une seule fois dans `packages/shared/src/content/files.ts`, et utilisées par l'application web et par l'API.
