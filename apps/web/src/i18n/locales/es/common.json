@@ -55,5 +55,14 @@
       "previous": "Página anterior",
       "next": "Página siguiente"
     }
+  },
+  "ui": {
+    "optional": "(opcional)",
+    "charactersLeft_one": "Queda {{count}} carácter",
+    "charactersLeft_many": "Quedan {{count}} de caracteres",
+    "charactersLeft_other": "Quedan {{count}} caracteres",
+    "charactersOver_one": "{{count}} carácter de más",
+    "charactersOver_many": "{{count}} de caracteres de más",
+    "charactersOver_other": "{{count}} caracteres de más"
   }
 }

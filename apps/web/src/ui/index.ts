@@ -6,3 +6,6 @@ export { Button, type ButtonSize, type ButtonVariant } from './button/Button';
 export { ButtonLink } from './button/ButtonLink';
 export { IconButton } from './icon-button/IconButton';
 export { Tabs, type TabItem } from './tabs/Tabs';
+export { TextField } from './text-field/TextField';
+export { TextArea } from './text-area/TextArea';
+export { Select } from './select/Select';

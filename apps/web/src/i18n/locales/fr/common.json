@@ -55,5 +55,14 @@
       "previous": "Page précédente",
       "next": "Page suivante"
     }
+  },
+  "ui": {
+    "optional": "(facultatif)",
+    "charactersLeft_one": "{{count}} caractère restant",
+    "charactersLeft_many": "{{count}} de caractères restants",
+    "charactersLeft_other": "{{count}} caractères restants",
+    "charactersOver_one": "{{count}} caractère en trop",
+    "charactersOver_many": "{{count}} de caractères en trop",
+    "charactersOver_other": "{{count}} caractères en trop"
   }
 }

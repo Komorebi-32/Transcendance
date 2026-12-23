@@ -1,0 +1,27 @@
+/* Figma: Select. The rest of its look is shared with the other fields (field.css). */
+.select {
+  position: relative; /* holds the chevron */
+  display: block;
+}
+
+.select__control {
+  padding-right: calc(var(--space-sm) + 16px + var(--space-sm)); /* room for the chevron */
+  border-radius: var(--radius-sm); /* Figma: the Select box is rounded, the text fields are not */
+  appearance: none; /* hides the browser's arrow: the chevron below replaces it */
+  cursor: pointer;
+}
+
+.select__chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--space-sm);
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-primary);
+  transform: translateY(-50%);
+  pointer-events: none; /* a click on it opens the list */
+}
+
+.select__control:disabled + .select__chevron {
+  color: var(--color-text-disabled);
+}
