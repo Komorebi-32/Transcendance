@@ -222,8 +222,7 @@ The levels below are a starting point, not a measurement: adjust them as the ste
 
 Steps 2, 8 and 9 touch files that belong to Merve. `CODEOWNERS` still has placeholders, so GitHub doesn't ask for the review by itself: request it by hand on these PRs.
 
-- **Still to agree, step 2:** `/kit` must be registered in `app/router.tsx`, whose comment says "Groups don't edit this file". Ask Merve to accept a one-line exception.
-- **Agreed on Dec 22:** the styled `Footer` in `RootLayout.tsx` (step 8) and `AppLayout` as a parent route (step 9). Their conditions are written in those steps.
+- **Agreed on Dec 22:** the `/kit` route in `app/router.tsx` (step 2), the styled `Footer` in `RootLayout.tsx` (step 8) and `AppLayout` as a parent route (step 9). Their conditions are written in those steps.
 
 ### Step 0. Docs
 
@@ -249,7 +248,7 @@ Steps 2, 8 and 9 touch files that belong to Merve. `CODEOWNERS` still has placeh
 **Goal:** one page shows everything the toolkit has, and each later PR adds to it.
 
 - `ui/gallery/GalleryPage.tsx`: a page with one section per family. In this step: colors (a swatch per color token, with its name, read with `getComputedStyle` so the value shown is the real one), text styles (a sample line per style), spacing, radius and shadows.
-- `ui/gallery/routes.tsx` exports `kitRoutes` (`/kit`). `app/router.tsx` belongs to Merve (platform): adding `...kitRoutes` to it is a one-line exception to its "Groups don't edit this file" rule, to agree with Merve first.
+- `ui/gallery/routes.tsx` exports `kitRoutes` (`/kit`). `app/router.tsx` belongs to Merve (platform): adding `...kitRoutes` to it is a one-line exception to its "Groups don't edit this file" rule, agreed with Merve.
 - Each section is a small component (`ColorsSection`, `ButtonSection`…), so a later PR adds one file and one line.
 - Available in every build, not linked from any menu: evaluators can open it to check the design system module (only fully demonstrable modules count, subject p. 11). Its texts are not translated: it is a tool, not a page of the site.
 
