@@ -89,16 +89,7 @@ function upload<T>(
     xhr.upload.onload = () => onProgress?.(1); // the whole file is sent
     xhr.onload = () => {
       done();
-      // Same answer as fetch would give, so readResponse handles both
-      const body = xhr.status === 204 ? null : xhr.responseText;
-      const headers = { 'Content-Type': xhr.getResponseHeader('Content-Type') ?? '' };
-      resolve(
-        readResponse(
-          new Response(body, { status: xhr.status, headers }),
-          `${method} ${path}`,
-          schema,
-        ),
-      );
+      resolve(readResponse(toResponse(xhr), `${method} ${path}`, schema));
     };
     xhr.onerror = () => {
       done();
@@ -110,6 +101,13 @@ function upload<T>(
     };
     xhr.send(form); // the browser sets the multipart Content-Type itself
   });
+}
+
+/** The answer of an XMLHttpRequest, as `fetch` would give it, so `readResponse` handles both. */
+function toResponse(xhr: XMLHttpRequest): Response {
+  const body = xhr.status === 204 ? null : xhr.responseText;
+  const headers = { 'Content-Type': xhr.getResponseHeader('Content-Type') ?? '' };
+  return new Response(body, { status: xhr.status, headers });
 }
 
 /** After the answer, for `request` and `upload` alike. */
