@@ -1,6 +1,5 @@
 /* Figma: Icon button (State: Default, Hover, Focus) */
 .icon-button {
-  position: relative; /* holds the badge */
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -32,19 +31,4 @@
   box-shadow: none;
   opacity: 0.5; /* glossy icons keep their colors: fade them */
   cursor: not-allowed;
-}
-
-/* The unread count, in the top right corner */
-.icon-button__badge {
-  position: absolute;
-  top: 0;
-  left: 26px;
-  min-width: 16px;
-  padding: 0 var(--space-xs);
-  border-radius: var(--radius-full);
-  background: var(--color-action-accent);
-  box-shadow: var(--shadow-brick-raised);
-  color: var(--color-text-on-accent);
-  font: var(--font-label-strong);
-  text-align: center;
 }
