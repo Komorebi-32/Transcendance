@@ -220,13 +220,10 @@ Les niveaux ci-dessous sont un point de départ, pas une mesure : les ajuster au
 
 ### Changements dans les fichiers de Merve (plateforme)
 
-Trois étapes touchent des fichiers qui appartiennent à Merve. `CODEOWNERS` contient encore des noms provisoires, donc GitHub ne demande pas la relecture tout seul : la demander à la main sur ces PR. Les points 2 et 3 ont été acceptés par Merve le 22 décembre, avec les conditions ci-dessous.
+Les étapes 2, 8 et 9 touchent des fichiers qui appartiennent à Merve. `CODEOWNERS` contient encore des noms provisoires, donc GitHub ne demande pas la relecture tout seul : la demander à la main sur ces PR.
 
-| Point | La situation | Choix | Quand |
-|---|---|---|---|
-| 1. Route de la galerie | `/kit` doit être déclarée dans `app/router.tsx`, dont le commentaire dit « Groups don't edit this file » (les groupes ne modifient pas ce fichier) | Demander à Merve d'accepter une exception d'une ligne | Étape 2 |
-| 2. Pied de page | `app/layout/RootLayout.tsx` contient le HTML brut du pied de page, à remplacer par le `Footer` stylé | **Accepté.** `Footer` garde le `LanguageSwitcher` de Merve (passé en prop, stylé par CSS ou par une `className`, pas de nouveau sélecteur), les chemins `/privacy` et `/terms` (contrat avec Amandine) et les textes `footer.*` | Étape 8 |
-| 3. En-tête et menu latéral | Le commentaire de `RootLayout.tsx` dit « No shared header » (pas d'en-tête commun), mais [front.fr.md](front.fr.md) §4 et §6.1 donnent à la plupart des pages le même en-tête et le même menu latéral | **Accepté :** `AppLayout` est une route parente, et les pages sont ses enfants. Conditions : un élément d'erreur garde l'en-tête et le menu latéral quand une page échoue, et les données de la mise en page viennent d'un `loader` sur cette route, pas d'un hook qui fait des appels (étape 9). La même PR met à jour le commentaire de `RootLayout.tsx`, [platform/base-overview.fr.md](platform/base-overview.fr.md) (et sa version anglaise) et la partie « Pages » de [platform/contracts.fr.md](platform/contracts.fr.md) | Étape 9 |
+- **Encore à convenir, étape 2 :** `/kit` doit être déclarée dans `app/router.tsx`, dont le commentaire dit « Groups don't edit this file » (les groupes ne modifient pas ce fichier). Demander à Merve d'accepter une exception d'une ligne.
+- **Accepté le 22 décembre :** le `Footer` stylé dans `RootLayout.tsx` (étape 8) et `AppLayout` en route parente (étape 9). Leurs conditions sont écrites dans ces étapes.
 
 ### Étape 0. Docs
 
@@ -332,7 +329,7 @@ La plus grosse étape. Si sa PR dépasse ~400 lignes, la couper : 8a (élément 
 - `MenuItem` : un `NavLink` de React Router, donc l'état `current` (`aria-current="page"`) est automatique.
 - `IconMenu` : le menu d'icônes de la page de la pièce et de l'en-tête (recherche, notifications, amis et chat, l'avatar du membre). Chaque élément est un lien ou un bouton avec un libellé affiché au survol et au focus ([front.fr.md](front.fr.md) §4). Le nombre de notifications est une prop : le groupe C la fournit.
 - `Header` : `type` = `welcome` (logo et sélecteur de langue, passé en prop comme dans `Footer`, `welcome.png`) | `member` (titre du site, slogan, menu d'icônes, `left_side_menu_and_header.png`).
-- `Footer` : les liens vers la Politique de confidentialité et les Conditions d'utilisation, et le sélecteur de langue, stylés. `app/layout/RootLayout.tsx` (Merve) affiche déjà le HTML du pied de page : il passe à ce composant dans cette PR (accepté par Merve, §5). Ce qui reste :
+- `Footer` : les liens vers la Politique de confidentialité et les Conditions d'utilisation, et le sélecteur de langue, stylés. `app/layout/RootLayout.tsx` (Merve) affiche déjà le HTML du pied de page : il passe à ce composant dans cette PR (accepté par Merve). Ce qui reste :
   - les liens mènent à `/privacy` et `/terms` : ces chemins sont un contrat avec les pages légales d'Amandine ([platform/contracts.fr.md](platform/contracts.fr.md)) ;
   - leurs textes restent les clés `footer.*` de `common.json` ;
   - le sélecteur de langue est le `LanguageSwitcher` de Merve, passé par `RootLayout` (`<Footer languageSwitcher={<LanguageSwitcher />} />`) et stylé par le CSS du pied de page ou par une `className`. Pas de second sélecteur : celui de Merve enregistre le choix de langue, et plus tard l'enregistrera dans le compte du membre.
@@ -347,7 +344,7 @@ La plus grosse étape. Si sa PR dépasse ~400 lignes, la couper : 8a (élément 
 - `AppLayout` : l'en-tête membre en haut, le menu latéral déplié à gauche, le contenu de la page à droite. Sur téléphone, le menu latéral passe en `overlay`, ouvert depuis l'en-tête.
 - `WelcomeLayout` : l'en-tête d'accueil, une zone de carte centrée (`welcome.png`).
 - `RoomLayout` : le contenu (l'image de la pièce) remplit l'écran ; le titre du site et le menu latéral plié dans le coin en haut à gauche, le menu d'icônes dans le coin en haut à droite. L'image de la pièce et ses zones cliquables n'en font pas partie : la page de la pièce les passe comme enfants (§7).
-- **Le routeur ajoute `AppLayout` une seule fois** (accepté par Merve, §5). Dans `app/router.tsx`, c'est l'`element` d'une route parente, à l'intérieur de `RootLayout`, et les pages sont ses `children` :
+- **Le routeur ajoute `AppLayout` une seule fois** (accepté par Merve). Dans `app/router.tsx`, c'est l'`element` d'une route parente, à l'intérieur de `RootLayout`, et les pages sont ses `children` :
 
   ```tsx
   {

@@ -220,13 +220,10 @@ The levels below are a starting point, not a measurement: adjust them as the ste
 
 ### Changes in the files of Merve (platform)
 
-Three steps touch files that belong to Merve. `CODEOWNERS` still has placeholders, so GitHub doesn't ask for the review by itself: request it by hand on these PRs. Points 2 and 3 were agreed with Merve on Dec 22, with the conditions below.
+Steps 2, 8 and 9 touch files that belong to Merve. `CODEOWNERS` still has placeholders, so GitHub doesn't ask for the review by itself: request it by hand on these PRs.
 
-| Point | The situation | Choice | When |
-|---|---|---|---|
-| 1. Gallery route | `/kit` must be registered in `app/router.tsx`, whose comment says "Groups don't edit this file" | Ask Merve to accept a one-line exception | Step 2 |
-| 2. Footer | `app/layout/RootLayout.tsx` contains plain footer HTML, to be replaced by the styled `Footer` | **Agreed.** `Footer` keeps Merve's `LanguageSwitcher` (passed as a prop, styled with CSS or a `className`, no new switcher), the `/privacy` and `/terms` paths (contract with Amandine) and the `footer.*` texts | Step 8 |
-| 3. Header and side menu | The comment of `RootLayout.tsx` says "No shared header", but [front.md](front.md) §4 and §6.1 give most pages the same header and side menu | **Agreed:** `AppLayout` is a parent route, and the pages are its children. Conditions: an error element keeps the header and side menu when a page fails, and the layout's data comes from a `loader` on that route, not from a hook that fetches (step 9). The same PR updates the comment of `RootLayout.tsx`, [platform/base-overview.md](platform/base-overview.md) (EN + FR) and the "Pages" part of [platform/contracts.md](platform/contracts.md) | Step 9 |
+- **Still to agree, step 2:** `/kit` must be registered in `app/router.tsx`, whose comment says "Groups don't edit this file". Ask Merve to accept a one-line exception.
+- **Agreed on Dec 22:** the styled `Footer` in `RootLayout.tsx` (step 8) and `AppLayout` as a parent route (step 9). Their conditions are written in those steps.
 
 ### Step 0. Docs
 
@@ -333,7 +330,7 @@ The biggest step. If its PR goes past ~400 lines, split it: 8a (menu item, side 
 - `MenuItem`: a React Router `NavLink`, so the `current` state (`aria-current="page"`) is automatic.
 - `IconMenu`: the icon menu of the room page and of the header (search, notifications, friends and chat, the member's avatar). Each item is a link or a button with a label shown on hover and focus ([front.md](front.md) §4). The notification count is a prop: group C feeds it.
 - `Header`: `type` = `welcome` (logo and language switcher, passed as a prop like in `Footer`, `welcome.png`) | `member` (site title, tagline, icon menu, `left_side_menu_and_header.png`).
-- `Footer`: the Privacy Policy and Terms of Service links and the language switcher, styled. `app/layout/RootLayout.tsx` (Merve) already renders the footer markup: it switches to this component in this PR (agreed with Merve, §5). What stays:
+- `Footer`: the Privacy Policy and Terms of Service links and the language switcher, styled. `app/layout/RootLayout.tsx` (Merve) already renders the footer markup: it switches to this component in this PR (agreed with Merve). What stays:
   - the links go to `/privacy` and `/terms`: these paths are a contract with Amandine's legal pages ([platform/contracts.md](platform/contracts.md));
   - their texts stay the `footer.*` keys of `common.json`;
   - the language switcher is Merve's `LanguageSwitcher`, passed in by `RootLayout` (`<Footer languageSwitcher={<LanguageSwitcher />} />`) and styled by the footer's CSS or a `className`. No second switcher: Merve's one saves the language choice, and later will save it to the member's account.
@@ -348,7 +345,7 @@ The biggest step. If its PR goes past ~400 lines, split it: 8a (menu item, side 
 - `AppLayout`: the member header across the top, the unfolded side menu on the left, the page content on the right. On phones, the side menu becomes the overlay, opened from the header.
 - `WelcomeLayout`: the welcome header, one centred card area (`welcome.png`).
 - `RoomLayout`: the content (the room picture) fills the screen; the site title and the folded side menu in the top left corner, the icon menu in the top right corner. The room picture and its hotspots are not part of it: the room page passes them as children (§7).
-- **The router adds `AppLayout` once** (agreed with Merve, §5). In `app/router.tsx`, it is the `element` of a parent route, inside `RootLayout`, and the pages are its `children`:
+- **The router adds `AppLayout` once** (agreed with Merve). In `app/router.tsx`, it is the `element` of a parent route, inside `RootLayout`, and the pages are its `children`:
 
   ```tsx
   {
