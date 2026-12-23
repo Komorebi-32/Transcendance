@@ -44,8 +44,8 @@ export function ButtonsSection() {
       <h3 className="gallery-section__subtitle">IconButton</h3>
       <div className="gallery-row gallery-row--wrap">
         <IconButton icon="search" label="Search" />
-        <IconButton icon="notifications" label="Notifications, 3 unread" count={3} />
-        <IconButton icon="friends-and-chat" label="Friends and chat, 120 unread" count={120} />
+        <IconButton icon="notifications" label="Notifications" />
+        <IconButton icon="friends-and-chat" label="Friends and chat" />
         <IconButton icon="menu" label="Open the menu" />
         <IconButton icon="close" label="Close" disabled />
       </div>
