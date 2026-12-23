@@ -222,8 +222,7 @@ Les niveaux ci-dessous sont un point de départ, pas une mesure : les ajuster au
 
 Les étapes 2, 8 et 9 touchent des fichiers qui appartiennent à Merve. `CODEOWNERS` contient encore des noms provisoires, donc GitHub ne demande pas la relecture tout seul : la demander à la main sur ces PR.
 
-- **Encore à convenir, étape 2 :** `/kit` doit être déclarée dans `app/router.tsx`, dont le commentaire dit « Groups don't edit this file » (les groupes ne modifient pas ce fichier). Demander à Merve d'accepter une exception d'une ligne.
-- **Accepté le 22 décembre :** le `Footer` stylé dans `RootLayout.tsx` (étape 8) et `AppLayout` en route parente (étape 9). Leurs conditions sont écrites dans ces étapes.
+- **Accepté le 22 décembre :** la route `/kit` dans `app/router.tsx` (étape 2), le `Footer` stylé dans `RootLayout.tsx` (étape 8) et `AppLayout` en route parente (étape 9). Leurs conditions sont écrites dans ces étapes.
 
 ### Étape 0. Docs
 
@@ -249,7 +248,7 @@ Les étapes 2, 8 et 9 touchent des fichiers qui appartiennent à Merve. `CODEOWN
 **Objectif :** une page montre tout ce que contient la boîte à outils, et chaque PR suivante y ajoute.
 
 - `ui/gallery/GalleryPage.tsx` : une page avec une section par famille. Dans cette étape : les couleurs (un échantillon par token de couleur, avec son nom, lu avec `getComputedStyle` pour que la valeur affichée soit la vraie), les styles de texte (une ligne d'exemple par style), les espacements, les arrondis et les ombres.
-- `ui/gallery/routes.tsx` exporte `kitRoutes` (`/kit`). `app/router.tsx` appartient à Merve (plateforme) : y ajouter `...kitRoutes` est une exception d'une ligne à sa règle « Groups don't edit this file », à convenir d'abord avec Merve.
+- `ui/gallery/routes.tsx` exporte `kitRoutes` (`/kit`). `app/router.tsx` appartient à Merve (plateforme) : y ajouter `...kitRoutes` est une exception d'une ligne à sa règle « Groups don't edit this file », acceptée par Merve.
 - Chaque section est un petit composant (`ColorsSection`, `ButtonSection`…), donc une PR suivante ajoute un fichier et une ligne.
 - Disponible dans tous les builds, sans lien depuis un menu : les évaluateurs peuvent l'ouvrir pour vérifier le module de design system (seuls les modules entièrement démontrables comptent, sujet p. 11). Ses textes ne sont pas traduits : c'est un outil, pas une page du site.
 
