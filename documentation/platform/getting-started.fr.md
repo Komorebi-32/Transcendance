@@ -29,7 +29,7 @@ make
 
 Le premier `make` crée `.env` à partir de `.env.example`, builde les images et démarre trois services : `db`, `api` et `proxy`. Ça prend environ une minute la première fois, quelques secondes ensuite.
 
-Ouvre **https://localhost:8443**. Le navigateur prévient que le certificat n'est pas reconnu : il est auto-signé, créé pour `localhost` au premier démarrage. Accepte-le une fois ; tu dois voir « Showcase Room » et « API: ok ».
+Ouvre **https://localhost:8443**. Le navigateur prévient que le certificat n'est pas reconnu : il est auto-signé, créé pour `localhost` au premier démarrage. Accepte-le, ou [fais confiance au certificat](#faire-confiance-au-certificat) pour supprimer l'avertissement ; tu dois voir « Showcase Room » et « API: ok ».
 
 | Commande     | Effet                                                                                            |
 | ------------ | ------------------------------------------------------------------------------------------------ |
@@ -44,6 +44,23 @@ Ouvre **https://localhost:8443**. Le navigateur prévient que le certificat n'es
 | `make re`    | `clean`, puis `make`                                                                             |
 
 Seul le proxy est accessible depuis ta machine : `https://localhost:8443`, et `http://localhost:8080`, qui ne fait que rediriger vers HTTPS. L'API et la base de données restent sur le réseau Docker interne (la base est aussi publiée sur `127.0.0.1` pour le développement local).
+
+## Faire confiance au certificat
+
+À faire une fois par ordinateur, **et avant une évaluation** : Chrome refuse les service workers, dont le mode hors ligne a besoin, sur un site dont il ne reconnaît pas le certificat. Passer l'avertissement ne suffit pas. Pas besoin de `sudo`.
+
+1. Projet lancé, copie le certificat hors du conteneur :
+
+   ```bash
+   docker compose exec -T proxy cat /etc/nginx/certs/cert.pem > ~/Downloads/showcase-room-cert.pem
+   ```
+
+2. Dans Chrome, ouvre `chrome://certificate-manager`, puis **Custom** sous **Local certificates** (les noms suivent la langue de Chrome). À côté de **Trusted Certificates**, clique sur **Import** et choisis le fichier.
+3. Ferme toutes les fenêtres de Chrome, relance-le et ouvre https://localhost:8443 : l'avertissement a disparu.
+
+`make clean` supprime le certificat, donc le `make` suivant en crée un nouveau : importe-le à nouveau. Seul `cert.pem` peut être copié. `key.pem` est la clé privée et ne doit jamais sortir du conteneur.
+
+**Pas de Chrome dans le menu ?** Sur les machines de 42, c'est une application Flatpak : `flatpak run com.google.Chrome`.
 
 ## Podman (machines de 42)
 
@@ -120,7 +137,7 @@ Une nouvelle variable va aussi dans `.env.example`, avec un commentaire qui nomm
 | `pnpm: command not found` (aussi sous la forme `/bin/sh: pnpm: command not found` pendant `make db`) | pnpm n'est pas installé                                                                    | [Développement local](#développement-local), « Pas de pnpm ? »                                            |
 | `pnpm: command not found` juste après l'avoir installé                                               | Le shell n'a pas rechargé ses réglages, ou ils sont allés dans le fichier de l'autre shell | `echo $0` pour voir ton shell, puis `source ~/.bashrc` ou `source ~/.zshrc`, ou ouvre un nouveau terminal |
 | `npm error EACCES` en installant pnpm avec npm                                                       | Pas de droits sur le dossier Node du système                                               | Utilise l'installeur pnpm ci-dessus, jamais `sudo`                                                        |
-| Le navigateur avertit à nouveau pour le certificat                                                   | Le volume `certs` a été supprimé (`make clean`)                                            | Accepte le nouveau certificat                                                                             |
+| Le navigateur avertit à nouveau pour le certificat                                                   | Le volume `certs` a été supprimé (`make clean`)                                            | [Fais confiance au certificat](#faire-confiance-au-certificat) à nouveau                                  |
 | Tu veux repartir de zéro                                                                             | —                                                                                          | `make re` (supprime les données de la base), puis `make seed`                                             |
 | `Can't reach database server at localhost:5432`                                                      | La base ne tourne pas                                                                      | `make db`, ou utilise `make dev`                                                                          |
 | Toute autre erreur de base de données                                                                | —                                                                                          | [database.fr.md, Dépannage](database.fr.md#dépannage)                                                     |

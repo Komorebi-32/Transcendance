@@ -29,7 +29,7 @@ make
 
 The first `make` creates `.env` from `.env.example`, builds the images and starts three services: `db`, `api` and `proxy`. It takes about a minute the first time, a few seconds after that.
 
-Open **https://localhost:8443**. The browser warns that the certificate is not trusted: it is self-signed, made for `localhost` on the first start. Accept it once; you should see "Showcase Room" and "API: ok".
+Open **https://localhost:8443**. The browser warns that the certificate is not trusted: it is self-signed, made for `localhost` on the first start. Accept it, or [trust the certificate](#trust-the-certificate) to remove the warning; you should see "Showcase Room" and "API: ok".
 
 | Command      | Does                                                                                     |
 | ------------ | ---------------------------------------------------------------------------------------- |
@@ -44,6 +44,23 @@ Open **https://localhost:8443**. The browser warns that the certificate is not t
 | `make re`    | `clean`, then `make`                                                                     |
 
 Only the proxy is reachable from your machine: `https://localhost:8443`, and `http://localhost:8080`, which only redirects to HTTPS. The API and the database stay on the internal Docker network (the database is also published on `127.0.0.1` for local development).
+
+## Trust the certificate
+
+Do this once per computer, **and before an evaluation**: Chrome refuses service workers, which the offline mode needs, on a site whose certificate it doesn't trust. Clicking through the warning is not enough. No `sudo` needed.
+
+1. With the project running, copy the certificate out of the container:
+
+   ```bash
+   docker compose exec -T proxy cat /etc/nginx/certs/cert.pem > ~/Downloads/showcase-room-cert.pem
+   ```
+
+2. In Chrome, open `chrome://certificate-manager`, then **Custom** under **Local certificates**. Next to **Trusted Certificates**, click **Import** and choose the file.
+3. Close every Chrome window, start Chrome again and open https://localhost:8443: the warning is gone.
+
+`make clean` deletes the certificate, so the next `make` creates a new one: import it again. Only `cert.pem` may be copied. `key.pem` is the private key and must never leave the container.
+
+**No Chrome in the menu?** On the 42 machines it is a Flatpak app: `flatpak run com.google.Chrome`.
 
 ## Podman (42 machines)
 
@@ -120,7 +137,7 @@ A new variable goes into `.env.example` too, with a comment naming the group tha
 | `pnpm: command not found` (also as `/bin/sh: pnpm: command not found` during `make db`) | pnpm not installed                                                              | [Local development](#local-development), "No pnpm?"                                               |
 | `pnpm: command not found` right after installing it                                     | The shell has not reloaded its settings, or they went to the other shell's file | `echo $0` to see your shell, then `source ~/.bashrc` or `source ~/.zshrc`, or open a new terminal |
 | `npm error EACCES` when installing pnpm with npm                                        | No rights on the system Node folder                                             | Use the pnpm installer above, never `sudo`                                                        |
-| The browser warns about the certificate again                                           | The `certs` volume was deleted (`make clean`)                                   | Accept the new certificate                                                                        |
+| The browser warns about the certificate again                                           | The `certs` volume was deleted (`make clean`)                                   | [Trust the certificate](#trust-the-certificate) again                                             |
 | You want a completely fresh start                                                       | —                                                                               | `make re` (deletes the database data), then `make seed`                                           |
 | `Can't reach database server at localhost:5432`                                         | The database is not running                                                     | `make db`, or use `make dev`                                                                      |
 | Any other database error                                                                | —                                                                               | [database.md, Troubleshooting](database.md#troubleshooting)                                       |
