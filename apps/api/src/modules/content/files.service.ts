@@ -7,9 +7,7 @@ import type { Uuid } from '@ft/shared';
 import { APP_CONFIG, type AppConfig } from '../../common/config/app-config';
 import { ApiException } from '../../common/errors/api.exception';
 import { PrismaService } from '../../common/prisma/prisma.service';
-
-/** TEMPORARY until login exists: files belong to the demo member Ada (make seed). */
-const DEMO_OWNER_EMAIL = 'ada@example.com';
+import { findDemoMember } from './demo-member';
 
 /**
  * Stores uploaded files on disk, outside the web root, and records them in the files table.
@@ -24,7 +22,7 @@ export class FilesService {
 
   /** Saves the file under a generated name and returns its id. */
   async create(file: Express.Multer.File): Promise<{ id: Uuid }> {
-    const owner = await this.demoMember();
+    const owner = await findDemoMember(this.prisma);
 
     const name = randomUUID();
     const dir = resolve(this.config.uploadDir);
@@ -50,7 +48,7 @@ export class FilesService {
 
   /** Reads a file the demo member may see, with its type. */
   async get(id: Uuid): Promise<{ mimeType: string; content: Buffer }> {
-    const viewer = await this.demoMember();
+    const viewer = await findDemoMember(this.prisma);
     const row = await this.prisma.file.findUnique({ where: { id } });
     if (!row) throw new ApiException('not_found', `File ${id} not found`);
     if (!(await this.canSee(viewer.id, row.ownerId))) {
@@ -64,7 +62,7 @@ export class FilesService {
 
   /** Deletes a file of the demo member: its row, then the file on disk. */
   async remove(id: Uuid): Promise<void> {
-    const owner = await this.demoMember();
+    const owner = await findDemoMember(this.prisma);
     const row = await this.prisma.file.findUnique({ where: { id } });
     if (!row) throw new ApiException('not_found', `File ${id} not found`);
     if (row.ownerId !== owner.id) {
@@ -73,13 +71,6 @@ export class FilesService {
 
     await this.prisma.file.delete({ where: { id } });
     await rm(join(resolve(this.config.uploadDir), row.storagePath), { force: true });
-  }
-
-  /** TEMPORARY until login exists: the member who sends and sees files. */
-  private async demoMember() {
-    const member = await this.prisma.user.findUnique({ where: { email: DEMO_OWNER_EMAIL } });
-    if (!member) throw new ApiException('internal', 'Demo member missing: run make seed');
-    return member;
   }
 
   /** A file follows the visibility of its owner's room (database_schema.md). */
