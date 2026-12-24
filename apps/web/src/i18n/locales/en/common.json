@@ -17,7 +17,8 @@
     "text": "This page doesn't exist, or it has moved."
   },
   "errorPage": {
-    "title": "Something went wrong"
+    "title": "Something went wrong",
+    "offlineTitle": "No connection"
   },
   "actions": {
     "backHome": "Back to the home page",

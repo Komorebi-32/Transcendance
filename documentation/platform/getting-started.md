@@ -56,9 +56,11 @@ Do this once per computer, **and before an evaluation**: Chrome refuses service 
    ```
 
 2. In Chrome, open `chrome://certificate-manager`, then **Custom** under **Local certificates**. Next to **Trusted Certificates**, click **Import** and choose the file.
-3. Close every Chrome window, start Chrome again and open https://localhost:8443: the warning is gone.
+3. Close every Chrome window, start Chrome again and open https://localhost:8443: the address bar no longer says "Not secure". No warning page is not enough: Chrome remembers when you clicked through it.
 
 `make clean` deletes the certificate, so the next `make` creates a new one: import it again. Only `cert.pem` may be copied. `key.pem` is the private key and must never leave the container.
+
+Each browser has its own list: importing it in Chrome does nothing for Chromium. What the offline mode is and how to show it: [pwa.md](pwa.md).
 
 **No Chrome in the menu?** On the 42 machines it is a Flatpak app: `flatpak run com.google.Chrome`.
 
