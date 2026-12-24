@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Temporary icon until the logo exists: a framed picture on the wall of a room -->
+  <rect width="512" height="512" rx="96" fill="#af5016" />
+  <rect x="112" y="112" width="288" height="288" rx="24" fill="#301308" />
+  <rect x="136" y="136" width="240" height="240" rx="8" fill="#fffaf0" />
+  <circle cx="306" cy="206" r="30" fill="#e2b44f" />
+  <path d="M136 376 L222 246 L286 330 L318 290 L376 376 Z" fill="#793316" />
+</svg>
