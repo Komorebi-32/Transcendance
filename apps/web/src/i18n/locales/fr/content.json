@@ -1,10 +1,61 @@
 {
+  "types": {
+    "book": "Livre",
+    "movie": "Film",
+    "music": "Musique",
+    "meditation": "Méditation",
+    "photo": "Photographie",
+    "game": "Jeu vidéo",
+    "painting": "Peinture"
+  },
   "addContent": {
     "title": "Ajouter un contenu",
+    "fields": {
+      "type": "Type",
+      "title": "Titre",
+      "description": "Description",
+      "creator": {
+        "label": "Auteur",
+        "hint": "Auteur, réalisateur, artiste…"
+      },
+      "year": "Année",
+      "rating": {
+        "label": "Votre note",
+        "hint": "De 1 à 5"
+      }
+    },
+    "details": {
+      "title": "Détails",
+      "pages": "Pages",
+      "isbn": "ISBN",
+      "publisher": "Éditeur",
+      "language": "Langue",
+      "runtime_min": "Durée (minutes)",
+      "album": "Album",
+      "duration_sec": "Durée (secondes)",
+      "kind": "Format",
+      "platform": "Plateforme",
+      "duration_min": "Durée (minutes)",
+      "technique": "Technique",
+      "camera": "Appareil photo",
+      "location": "Lieu",
+      "taken_at": "Date de la prise de vue",
+      "hours_played": "Heures de jeu",
+      "medium": "Technique",
+      "width_cm": "Largeur (cm)",
+      "height_cm": "Hauteur (cm)"
+    },
+    "kinds": {
+      "track": "Morceau",
+      "album": "Album",
+      "playlist": "Playlist"
+    },
     "file": {
       "label": "Ajouter un fichier",
       "hint": "JPG, PNG ou PDF · 10 Mo max"
-    }
+    },
+    "submit": "Enregistrer",
+    "saved": "Votre contenu est enregistré."
   },
   "upload": {
     "prompt": "Déposez un fichier ici, ou <browse>parcourez vos fichiers</browse>",

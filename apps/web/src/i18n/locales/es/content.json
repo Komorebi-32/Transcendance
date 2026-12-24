@@ -1,10 +1,61 @@
 {
+  "types": {
+    "book": "Libro",
+    "movie": "Película",
+    "music": "Música",
+    "meditation": "Meditación",
+    "photo": "Fotografía",
+    "game": "Videojuego",
+    "painting": "Pintura"
+  },
   "addContent": {
     "title": "Añadir un contenido",
+    "fields": {
+      "type": "Tipo",
+      "title": "Título",
+      "description": "Descripción",
+      "creator": {
+        "label": "Autor",
+        "hint": "Autor, director, artista…"
+      },
+      "year": "Año",
+      "rating": {
+        "label": "Tu nota",
+        "hint": "Del 1 al 5"
+      }
+    },
+    "details": {
+      "title": "Detalles",
+      "pages": "Páginas",
+      "isbn": "ISBN",
+      "publisher": "Editorial",
+      "language": "Idioma",
+      "runtime_min": "Duración (minutos)",
+      "album": "Álbum",
+      "duration_sec": "Duración (segundos)",
+      "kind": "Formato",
+      "platform": "Plataforma",
+      "duration_min": "Duración (minutos)",
+      "technique": "Técnica",
+      "camera": "Cámara",
+      "location": "Lugar",
+      "taken_at": "Fecha de la foto",
+      "hours_played": "Horas jugadas",
+      "medium": "Técnica",
+      "width_cm": "Ancho (cm)",
+      "height_cm": "Alto (cm)"
+    },
+    "kinds": {
+      "track": "Canción",
+      "album": "Álbum",
+      "playlist": "Lista"
+    },
     "file": {
       "label": "Subir un archivo",
       "hint": "JPG, PNG o PDF · 10 MB máx."
-    }
+    },
+    "submit": "Guardar",
+    "saved": "Tu contenido está guardado."
   },
   "upload": {
     "prompt": "Suelta un archivo aquí o <browse>explora tus archivos</browse>",

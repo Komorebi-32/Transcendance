@@ -1,10 +1,61 @@
 {
+  "types": {
+    "book": "Book",
+    "movie": "Movie",
+    "music": "Music",
+    "meditation": "Meditation",
+    "photo": "Photography",
+    "game": "Video game",
+    "painting": "Painting"
+  },
   "addContent": {
     "title": "Add a content",
+    "fields": {
+      "type": "Type",
+      "title": "Title",
+      "description": "Description",
+      "creator": {
+        "label": "Creator",
+        "hint": "Author, director, artist…"
+      },
+      "year": "Year",
+      "rating": {
+        "label": "Your rating",
+        "hint": "From 1 to 5"
+      }
+    },
+    "details": {
+      "title": "Details",
+      "pages": "Pages",
+      "isbn": "ISBN",
+      "publisher": "Publisher",
+      "language": "Language",
+      "runtime_min": "Length (minutes)",
+      "album": "Album",
+      "duration_sec": "Length (seconds)",
+      "kind": "Kind",
+      "platform": "Platform",
+      "duration_min": "Length (minutes)",
+      "technique": "Technique",
+      "camera": "Camera",
+      "location": "Place",
+      "taken_at": "Date taken",
+      "hours_played": "Hours played",
+      "medium": "Medium",
+      "width_cm": "Width (cm)",
+      "height_cm": "Height (cm)"
+    },
+    "kinds": {
+      "track": "Track",
+      "album": "Album",
+      "playlist": "Playlist"
+    },
     "file": {
       "label": "Upload a file",
       "hint": "JPG, PNG or PDF · 10 MB max"
-    }
+    },
+    "submit": "Save",
+    "saved": "Your content is saved."
   },
   "upload": {
     "prompt": "Drop a file here, or <browse>browse your files</browse>",
