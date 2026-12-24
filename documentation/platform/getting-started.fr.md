@@ -56,9 +56,11 @@ Seul le proxy est accessible depuis ta machine : `https://localhost:8443`, et `h
    ```
 
 2. Dans Chrome, ouvre `chrome://certificate-manager`, puis **Custom** sous **Local certificates** (les noms suivent la langue de Chrome). À côté de **Trusted Certificates**, clique sur **Import** et choisis le fichier.
-3. Ferme toutes les fenêtres de Chrome, relance-le et ouvre https://localhost:8443 : l'avertissement a disparu.
+3. Ferme toutes les fenêtres de Chrome, relance-le et ouvre https://localhost:8443 : la barre d'adresse n'affiche plus « Non sécurisé ». Ne plus voir la page d'avertissement ne suffit pas : Chrome se souvient que tu l'as passée.
 
 `make clean` supprime le certificat, donc le `make` suivant en crée un nouveau : importe-le à nouveau. Seul `cert.pem` peut être copié. `key.pem` est la clé privée et ne doit jamais sortir du conteneur.
+
+Chaque navigateur a sa propre liste : l'importer dans Chrome ne change rien pour Chromium. Ce qu'est le mode hors ligne et comment le montrer : [pwa.fr.md](pwa.fr.md).
 
 **Pas de Chrome dans le menu ?** Sur les machines de 42, c'est une application Flatpak : `flatpak run com.google.Chrome`.
 
