@@ -10,6 +10,8 @@ C'est la base sur laquelle chaque groupe construit. Trois idées la tiennent :
 2. **Des contrats partagés** : les formes des données sont définies une fois et vérifiées des deux côtés.
 3. **Des règles d'équipe écrites** : pour que quatre personnes travaillent en parallèle sans se marcher dessus.
 
+Comment les parties fonctionnent ensemble : [architecture.fr.md](architecture.fr.md). Les vérifications automatiques : [ci.fr.md](ci.fr.md).
+
 Les règles du quotidien (branches, commits, pull requests, issues) sont dans [CONTRIBUTING.fr.md](../../CONTRIBUTING.fr.md). Ce doc les suit et n'ajoute que ce qui est propre à la base de la plateforme.
 
 ---
