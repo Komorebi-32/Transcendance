@@ -15,3 +15,5 @@ export { RequiredLegend } from './required-legend/RequiredLegend';
 export { Avatar, type AvatarSize } from './avatar/Avatar';
 export { Notice, type NoticeTone } from './notice/Notice';
 export { SpeechBubble } from './speech-bubble/SpeechBubble';
+export { Card } from './card/Card';
+export { CardHeader } from './card/CardHeader';

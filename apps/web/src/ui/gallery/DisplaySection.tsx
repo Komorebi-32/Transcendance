@@ -1,4 +1,5 @@
 import { Avatar, type AvatarSize } from '../avatar/Avatar';
+import { Card } from '../card/Card';
 import pictureUrl from '../icons/friends-and-chat.png';
 import { Notice } from '../notice/Notice';
 import { SpeechBubble } from '../speech-bubble/SpeechBubble';
@@ -32,6 +33,12 @@ export function DisplaySection() {
       <div className="gallery-row gallery-row--wrap">
         <SpeechBubble>Music</SpeechBubble>
         <SpeechBubble tail="top">Music</SpeechBubble>
+      </div>
+
+      <h3 className="gallery-section__subtitle">Card and CardHeader</h3>
+      <div className="gallery-grid">
+        <Card title="With a title">The title bar is the CardHeader.</Card>
+        <Card>Without a title</Card>
       </div>
     </GallerySection>
   );
