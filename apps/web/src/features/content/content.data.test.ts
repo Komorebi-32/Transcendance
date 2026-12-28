@@ -110,4 +110,18 @@ describe('addContentAction', () => {
       formError: 'errors:rate_limited',
     });
   });
+
+  it('shows a file refused by the API under the upload field', async () => {
+    const refusal = {
+      statusCode: 400,
+      code: 'validation_failed',
+      message: 'Invalid body',
+      details: [{ path: 'fileId', message: 'Not one of your files' }],
+    };
+    mockFetch(async () => json(refusal, 400));
+    const fileId = '0193b5d4-0000-7000-8000-000000000003';
+    await expect(send({ type: 'book', title: 'Dune', fileId })).resolves.toEqual({
+      isFileRefused: true,
+    });
+  });
 });

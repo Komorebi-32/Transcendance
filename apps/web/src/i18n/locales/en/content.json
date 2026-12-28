@@ -52,7 +52,8 @@
     },
     "file": {
       "label": "Upload a file",
-      "hint": "JPG, PNG or PDF · 10 MB max"
+      "hint": "JPG, PNG or PDF · 10 MB max",
+      "refused": "This file is not one of yours. Upload it again."
     },
     "submit": "Save",
     "saved": "Your content is saved."

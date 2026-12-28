@@ -52,7 +52,8 @@
     },
     "file": {
       "label": "Ajouter un fichier",
-      "hint": "JPG, PNG ou PDF · 10 Mo max"
+      "hint": "JPG, PNG ou PDF · 10 Mo max",
+      "refused": "Ce fichier n'est pas à vous. Envoyez-le à nouveau."
     },
     "submit": "Enregistrer",
     "saved": "Votre contenu est enregistré."

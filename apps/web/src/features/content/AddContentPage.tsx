@@ -55,6 +55,7 @@ function AddContentForm({ result }: { result?: AddContentActionResult }) {
           remove={deleteFile}
           onChange={setFileId}
         />
+        {result?.isFileRefused && <p role="alert">{t('addContent.file.refused')}</p>}
         <input type="hidden" name="fileId" value={fileId ?? ''} />
         <RequiredLegend />
         {result?.formError && <p role="alert">{t(result.formError)}</p>}

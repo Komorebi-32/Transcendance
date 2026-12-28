@@ -50,6 +50,14 @@ export interface AddContentActionResult {
   fieldErrors?: FieldErrors<CreateContent>;
   /** A failure of the request itself, as a translation key. */
   formError?: ReturnType<typeof errorMessageKey>;
+  /** The API refused the file: it is not one of the member's files. */
+  isFileRefused?: true;
+}
+
+/** Keeps an API failure on the page. A refused file gets its own message, under the upload field. */
+function readApiError(error: ApiRequestError): AddContentActionResult {
+  const isFileRefused = error.details?.some((detail) => detail.path === 'fileId') ?? false;
+  return isFileRefused ? { isFileRefused: true } : { formError: errorMessageKey(error) };
 }
 
 /**
@@ -67,7 +75,7 @@ export async function addContentAction({
     return { savedId: content.id };
   } catch (error) {
     // A failed send stays on the page, next to the form; a failed load goes to the error page
-    if (error instanceof ApiRequestError) return { formError: errorMessageKey(error) };
+    if (error instanceof ApiRequestError) return readApiError(error);
     throw error;
   }
 }

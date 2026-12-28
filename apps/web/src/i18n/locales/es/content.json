@@ -52,7 +52,8 @@
     },
     "file": {
       "label": "Subir un archivo",
-      "hint": "JPG, PNG o PDF · 10 MB máx."
+      "hint": "JPG, PNG o PDF · 10 MB máx.",
+      "refused": "Este archivo no es tuyo. Súbelo de nuevo."
     },
     "submit": "Guardar",
     "saved": "Tu contenido está guardado."
