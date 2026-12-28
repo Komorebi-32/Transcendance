@@ -1,5 +1,6 @@
 import { Avatar, type AvatarSize } from '../avatar/Avatar';
 import pictureUrl from '../icons/friends-and-chat.png';
+import { Notice } from '../notice/Notice';
 import { GallerySection } from './GallerySection';
 
 const avatarSizes: AvatarSize[] = ['small', 'medium', 'large'];
@@ -19,6 +20,12 @@ export function DisplaySection() {
           </li>
         ))}
       </ul>
+
+      <h3 className="gallery-section__subtitle">Notice</h3>
+      <div className="gallery-grid">
+        <Notice>Tags below were suggested from your picture. Keep the ones you like.</Notice>
+        <Notice tone="error">The upload failed. Check your connection and try again.</Notice>
+      </div>
     </GallerySection>
   );
 }
