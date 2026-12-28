@@ -58,6 +58,7 @@
     }
   },
   "ui": {
+    "online": "En ligne",
     "optional": "(facultatif)",
     "requiredFields": "Champs obligatoires",
     "charactersLeft_one": "{{count}} caractère restant",

@@ -26,6 +26,7 @@ import { Button, FormCard, RequiredLegend, TextArea, TextField, toFieldErrors } 
 | `Icon` | Une icône : `<Icon name="close" />` |
 | `TextField`, `TextArea`, `Select` | Les champs de formulaire, avec leur libellé, leur aide, leur erreur et (`TextArea`) leur compteur de caractères |
 | `FormCard`, `RequiredLegend` | La carte autour d'un formulaire, et la ligne qui explique la marque `*` |
+| `Avatar` | La photo d'un membre, ou ses initiales ; `isOnline` ajoute le point « en ligne ». Passez `alt=""` quand le nom est écrit à côté |
 | `toFieldErrors` | Transforme une erreur Zod en un message par champ, pour leur prop `error` |
 
 ## Un formulaire

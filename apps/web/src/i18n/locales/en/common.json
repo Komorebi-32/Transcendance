@@ -54,6 +54,7 @@
     }
   },
   "ui": {
+    "online": "Online",
     "optional": "(optional)",
     "requiredFields": "Required fields",
     "charactersLeft_one": "{{count}} character left",
