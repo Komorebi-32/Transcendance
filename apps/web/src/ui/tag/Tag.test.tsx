@@ -1,9 +1,20 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import i18n from '../../i18n/i18n';
 import { Tag } from './Tag';
+
+/** A tag that changes state when its button is pressed, as on a page. */
+function ToggledTag({ isAddedAtFirst }: { isAddedAtFirst: boolean }) {
+  const [isAdded, setIsAdded] = useState(isAddedAtFirst);
+  return isAdded ? (
+    <Tag label="jazz" state="added" onRemove={() => setIsAdded(false)} />
+  ) : (
+    <Tag label="jazz" state="suggested" onAdd={() => setIsAdded(true)} />
+  );
+}
 
 describe('Tag', () => {
   beforeAll(async () => {
@@ -40,5 +51,18 @@ describe('Tag', () => {
     await user.keyboard(' ');
 
     expect(onRemove).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    { change: 'added', isAddedAtFirst: false, nextButton: 'Remove the tag jazz' },
+    { change: 'removed', isAddedAtFirst: true, nextButton: 'Add the tag jazz' },
+  ])('keeps the keyboard focus when it is $change', async ({ isAddedAtFirst, nextButton }) => {
+    const user = userEvent.setup();
+    render(<ToggledTag isAddedAtFirst={isAddedAtFirst} />);
+
+    await user.tab();
+    await user.keyboard('{Enter}');
+
+    expect(screen.getByRole('button', { name: nextButton })).toHaveFocus();
   });
 });

@@ -11,37 +11,25 @@ type TagProps = {
  * Renders a keyword of a content (Figma: Tag): `suggested` is a button that adds it, `added` has
  * a button that removes it.
  *
- * The page owns the list of tags. The button that was pressed disappears with the change of
- * state, so the page also decides where the keyboard focus goes next.
+ * The page owns the list of tags. A tag keeps the keyboard focus when its state changes. When a
+ * tag leaves the page, or moves to another list, the page decides where the focus goes.
  */
 export function Tag(props: TagProps) {
   const { t } = useTranslation();
-  const { label } = props;
+  const { label, state } = props;
+  const isAdded = state === 'added';
 
-  if (props.state === 'suggested') {
-    return (
-      <button
-        type="button"
-        className="tag tag--suggested"
-        aria-label={t('ui.addTag', { tag: label })}
-        onClick={props.onAdd}
-      >
-        <span>+</span>
-        {label}
-      </button>
-    );
-  }
-
+  // One <button> for both states: React keeps the element, so the focus stays on it
   return (
-    <span className="tag tag--added">
-      {label}
+    <span className={`tag tag--${state}`}>
+      {isAdded && label}
       <button
         type="button"
-        className="tag__remove"
-        aria-label={t('ui.removeTag', { tag: label })}
-        onClick={props.onRemove}
+        className="tag__button"
+        aria-label={t(isAdded ? 'ui.removeTag' : 'ui.addTag', { tag: label })}
+        onClick={props.state === 'added' ? props.onRemove : props.onAdd}
       >
-        <Icon name="close" className="tag__cross" />
+        {isAdded ? <Icon name="close" className="tag__cross" /> : `+ ${label}`}
       </button>
     </span>
   );

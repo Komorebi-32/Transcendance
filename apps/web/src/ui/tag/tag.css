@@ -3,45 +3,49 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  padding: var(--space-2xs) var(--space-sm);
-  border: 1px solid;
   border-radius: var(--radius-sm);
   font: var(--font-body-small);
 }
 
-.tag--suggested {
-  border-color: var(--color-border-default);
-  border-style: dashed;
-  background: transparent;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-}
-
 .tag--added {
-  border-color: var(--color-border-sidebar);
+  padding: var(--space-2xs) var(--space-sm);
+  border: 1px solid var(--color-border-sidebar);
   background: var(--color-bg-notice);
   color: var(--color-text-primary);
 }
 
-/* A 12 px cross in a 20 px button: the negative margin keeps the size of the tag */
-.tag__remove {
+.tag__button {
   display: flex;
-  margin: calc(-1 * var(--space-xs));
-  padding: var(--space-xs);
   border: 0;
   border-radius: var(--radius-sm);
   background: none;
   color: var(--color-text-secondary);
+  font: inherit;
   cursor: pointer;
+}
+
+/* The button is the whole tag */
+.tag--suggested .tag__button {
+  padding: var(--space-2xs) var(--space-sm);
+  border: 1px dashed var(--color-border-default);
+}
+
+/* A 12 px cross in a 20 px button: the negative margin keeps the size of the tag */
+.tag--added .tag__button {
+  margin: calc(-1 * var(--space-xs));
+  padding: var(--space-xs);
+}
+
+.tag__button:focus-visible {
+  outline: 3px solid transparent; /* shown by high contrast mode, where shadows are removed */
+}
+
+/* Around the whole tag: around the cross alone, the ring would cover the end of the label */
+.tag:has(:focus-visible) {
+  box-shadow: var(--focus-ring);
 }
 
 .tag__cross {
   width: 12px;
   height: 12px;
-}
-
-.tag--suggested:focus-visible,
-.tag__remove:focus-visible {
-  outline: 3px solid transparent; /* shown by high contrast mode, where shadows are removed */
-  box-shadow: var(--focus-ring);
 }
