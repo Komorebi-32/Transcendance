@@ -65,6 +65,8 @@
     "charactersLeft_other": "Quedan {{count}} caracteres",
     "charactersOver_one": "{{count}} carácter de más",
     "charactersOver_many": "{{count}} de caracteres de más",
-    "charactersOver_other": "{{count}} caracteres de más"
+    "charactersOver_other": "{{count}} caracteres de más",
+    "addTag": "Añadir la etiqueta {{tag}}",
+    "removeTag": "Eliminar la etiqueta {{tag}}"
   }
 }
