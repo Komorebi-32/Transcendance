@@ -23,7 +23,7 @@ describe('Select', () => {
     expect(select).toHaveAttribute('name', 'category');
   });
 
-  it('changes with the keyboard', async () => {
+  it('changes when the member picks an option', async () => {
     const onChange = vi.fn();
     const select = renderCategorySelect({ onChange });
 
@@ -31,6 +31,14 @@ describe('Select', () => {
 
     expect(select).toHaveValue('film');
     expect(onChange).toHaveBeenCalledOnce();
+  });
+
+  it('can be reached with Tab', async () => {
+    const select = renderCategorySelect();
+
+    await userEvent.tab();
+
+    expect(select).toHaveFocus();
   });
 
   it('shows its error', () => {
