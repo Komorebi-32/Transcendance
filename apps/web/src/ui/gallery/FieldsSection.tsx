@@ -41,6 +41,12 @@ export function FieldsSection() {
         <li className="gallery-card">
           <TextArea label="Past the limit" defaultValue="Side B is the best." characterLimit={12} />
         </li>
+        <li className="gallery-card">
+          <TextArea label="Error" error="This field is required." required />
+        </li>
+        <li className="gallery-card">
+          <TextArea label="Disabled" defaultValue="Side B is the best." disabled required />
+        </li>
       </ul>
 
       <h3 className="gallery-section__subtitle">Select</h3>
@@ -55,6 +61,11 @@ export function FieldsSection() {
         <li className="gallery-card">
           <Select label="Error" error="Pick a category." required>
             <option value="">Choose…</option>
+          </Select>
+        </li>
+        <li className="gallery-card">
+          <Select label="Disabled" disabled required>
+            <option value="music">Music</option>
           </Select>
         </li>
       </ul>
