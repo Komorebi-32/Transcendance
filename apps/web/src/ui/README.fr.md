@@ -25,6 +25,9 @@ import { Button, FormCard, RequiredLegend, TextArea, TextField, toFieldErrors } 
 | `Tabs` | Des onglets et leurs panneaux |
 | `Icon` | Une icône : `<Icon name="close" />` |
 | `TextField`, `TextArea`, `Select` | Les champs de formulaire, avec leur libellé, leur aide, leur erreur et (`TextArea`) leur compteur de caractères |
+| `Checkbox`, `RadioGroup` | Un choix oui/non ; un choix parmi quelques-uns, avec sa légende |
+| `Tag` | Un mot-clé : `suggested` (un clic l'ajoute) ou `added` (avec une croix pour le supprimer) |
+| `UploadField` | Un fichier à envoyer : zone de dépôt, progression, puis aperçu |
 | `FormCard`, `RequiredLegend` | La carte autour d'un formulaire, et la ligne qui explique la marque `*` |
 | `toFieldErrors` | Transforme une erreur Zod en un message par champ, pour leur prop `error` |
 
