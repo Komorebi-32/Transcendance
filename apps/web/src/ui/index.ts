@@ -21,3 +21,5 @@ export { Spinner } from './spinner/Spinner';
 export { Skeleton } from './skeleton/Skeleton';
 export { EmptyState } from './empty-state/EmptyState';
 export { ErrorState } from './error-state/ErrorState';
+export { ToastProvider } from './toast/ToastProvider';
+export { useToast, type ShowToast } from './toast/use-toast';

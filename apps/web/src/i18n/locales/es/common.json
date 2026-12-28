@@ -58,6 +58,7 @@
     }
   },
   "ui": {
+    "close": "Cerrar",
     "online": "En línea",
     "optional": "(opcional)",
     "requiredFields": "Campos obligatorios",

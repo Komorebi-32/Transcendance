@@ -33,6 +33,7 @@ import { Button, FormCard, RequiredLegend, TextArea, TextField, toFieldErrors } 
 | `Spinner`, `Skeleton` | Something is loading; `Skeleton` for a list |
 | `EmptyState` | A list with nothing in it: an icon, a message and an optional `action` button |
 | `ErrorState` | Content that failed to load: the message and a retry button |
+| `useToast` | Shows a short message that goes away by itself: `const showToast = useToast()`, then `showToast(t('…'))`. For an error, use `Notice` or `ErrorState`, which stay on screen |
 | `toFieldErrors` | Turns a Zod error into one message per field, for their `error` prop |
 
 ## A form
