@@ -32,6 +32,7 @@ import { Button, FormCard, RequiredLegend, TextArea, TextField, toFieldErrors } 
 | `Card`, `CardHeader` | A surface that groups content; its `title` adds the title bar (`CardHeader`) |
 | `Spinner`, `Skeleton` | Something is loading; `Skeleton` for a list |
 | `EmptyState` | A list with nothing in it: an icon, a message and an optional `action` button |
+| `ErrorState` | Content that failed to load: the message and a retry button |
 | `toFieldErrors` | Turns a Zod error into one message per field, for their `error` prop |
 
 ## A form

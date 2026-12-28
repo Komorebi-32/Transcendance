@@ -32,6 +32,7 @@ import { Button, FormCard, RequiredLegend, TextArea, TextField, toFieldErrors } 
 | `Card`, `CardHeader` | Une surface qui regroupe du contenu ; son `title` ajoute la barre de titre (`CardHeader`) |
 | `Spinner`, `Skeleton` | Quelque chose charge ; `Skeleton` pour une liste |
 | `EmptyState` | Une liste vide : une icône, un message et un bouton facultatif (`action`) |
+| `ErrorState` | Un contenu qui n'a pas pu se charger : le message et un bouton pour réessayer |
 | `toFieldErrors` | Transforme une erreur Zod en un message par champ, pour leur prop `error` |
 
 ## Un formulaire
