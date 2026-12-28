@@ -56,6 +56,7 @@ if (!parsed.success) return { fieldErrors: toFieldErrors(parsed.error) };
 - Une erreur de l'API (le refus de l'IA de modération, par exemple) va dans la même prop `error`.
 - Un champ imbriqué a son chemin avec des points, comme dans les erreurs de l'API : `error={errors['details.isbn']}`.
 - Un `.refine()` de Zod sur tout le formulaire a besoin d'un `path` (`{ path: ['confirm'] }`) : sans lui, `toFieldErrors` ne sait pas à quel champ donner le message, et rien ne s'affiche.
+- Le compteur de `TextArea` inclut les espaces aux deux bouts, qu'un schéma avec `.trim()` ne compte pas : près de la limite, il peut dire « en trop » pour un texte que le schéma accepte.
 - `noValidate` : le schéma vérifie le formulaire, avec des messages dans la langue du membre.
 
 Un exemple complet : `gallery/FormExample.tsx`.

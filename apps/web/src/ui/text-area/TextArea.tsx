@@ -1,5 +1,12 @@
 import type { TFunction } from 'i18next';
-import { useCallback, useState, type ChangeEvent, type Ref } from 'react';
+import {
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type RefObject,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   buildControlClassName,
@@ -13,7 +20,8 @@ type TextAreaProps = FieldElementProps<'textarea'> & {
   /**
    * Shows a counter under the field: "140 characters left", then "12 characters too many"
    * in red. Typing is not blocked at the limit (unlike `maxLength`): the form's schema
-   * refuses a text that is too long.
+   * refuses a text that is too long. The counter includes the spaces and line breaks at both
+   * ends, which a schema with `.trim()` removes before it checks the length.
    */
   characterLimit?: number;
 };
@@ -26,10 +34,28 @@ function buildCounter(t: TFunction, length: number, characterLimit: number): Fie
   return { text: t('ui.charactersLeft', { count: characterLimit - length }), isOver: false };
 }
 
-/** Gives the element to the page's own ref too, whether it is a function or an object. */
-function passToRef<Element>(ref: Ref<Element> | undefined, element: Element | null) {
-  if (typeof ref === 'function') ref(element);
-  else if (ref) ref.current = element;
+/**
+ * Tracks the length of an uncontrolled textarea, read from the element itself: React and the
+ * browser also change its text without a change event.
+ */
+function useTypedLength(ref: RefObject<HTMLTextAreaElement | null>, defaultValue: unknown) {
+  const [typedLength, setTypedLength] = useState(String(defaultValue ?? '').length);
+
+  // Runs again with a new default value: React puts it in a box the member has not touched
+  useEffect(() => {
+    const textArea = ref.current;
+    if (!textArea) return;
+    const readLength = () => setTypedLength(textArea.value.length);
+    // The event comes before the reset, which the page can still cancel: read just after it
+    const readLengthAfterReset = () => setTimeout(readLength);
+
+    readLength();
+    const form = textArea.form;
+    form?.addEventListener('reset', readLengthAfterReset);
+    return () => form?.removeEventListener('reset', readLengthAfterReset);
+  }, [ref, defaultValue]);
+
+  return { typedLength, setTypedLength };
 }
 
 /**
@@ -49,25 +75,16 @@ export function TextArea({
   ...textAreaProps
 }: TextAreaProps) {
   const { t } = useTranslation();
-  const [typedLength, setTypedLength] = useState(String(textAreaProps.defaultValue ?? '').length);
+  const textAreaRef = useRef<HTMLTextAreaElement>(null);
+  // The component needs the element too: the page's own ref gets it from here
+  useImperativeHandle<HTMLTextAreaElement | null, HTMLTextAreaElement | null>(
+    ref,
+    () => textAreaRef.current,
+    [],
+  );
+  const { typedLength, setTypedLength } = useTypedLength(textAreaRef, textAreaProps.defaultValue);
   const length =
     textAreaProps.value === undefined ? typedLength : String(textAreaProps.value).length;
-
-  // form.reset() empties the box without a change event: the form's own event says it
-  const watchFormReset = useCallback(
-    (textArea: HTMLTextAreaElement | null) => {
-      if (!textArea) return;
-      passToRef(ref, textArea);
-      const form = textArea.form;
-      const countDefaultValue = () => setTypedLength(textArea.defaultValue.length);
-      form?.addEventListener('reset', countDefaultValue);
-      return () => {
-        form?.removeEventListener('reset', countDefaultValue);
-        passToRef(ref, null);
-      };
-    },
-    [ref],
-  );
 
   function countCharacters(event: ChangeEvent<HTMLTextAreaElement>) {
     setTypedLength(event.target.value.length);
@@ -87,7 +104,7 @@ export function TextArea({
         <textarea
           className={buildControlClassName(className, 'text-area')}
           onChange={countCharacters}
-          ref={watchFormReset}
+          ref={textAreaRef}
           {...textAreaProps}
           {...control}
         />

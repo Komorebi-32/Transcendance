@@ -56,6 +56,7 @@ if (!parsed.success) return { fieldErrors: toFieldErrors(parsed.error) };
 - An error from the API (the moderation AI's refusal, for example) goes to the same `error` prop.
 - A nested field has its dot path, as in the API's errors: `error={errors['details.isbn']}`.
 - A Zod `.refine()` on the whole form needs a `path` (`{ path: ['confirm'] }`): without it, `toFieldErrors` has no field to give the message to, and nothing is shown.
+- The `TextArea` counter includes the spaces at both ends, which a schema with `.trim()` doesn't count: near the limit, it can say "too many" for a text the schema accepts.
 - `noValidate`: the schema checks the form, with messages in the member's language.
 
 A full example: `gallery/FormExample.tsx`.
