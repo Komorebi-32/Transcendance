@@ -1,0 +1,32 @@
+/* Layout of forms.png: a title bar, then one field per line and the button at the bottom left */
+.form-card {
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-surface);
+}
+
+/* Figma: Card header */
+.form-card__title {
+  margin: 0;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 2px solid var(--color-border-brand);
+  background: var(--color-bg-band);
+  color: var(--color-text-primary);
+  font: var(--font-heading-2);
+}
+
+/* The page's <form> is usually the only child: it gets the same layout */
+.form-card__body,
+.form-card__body > form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* the button keeps its own width; fields stretch (field.css) */
+  gap: var(--space-lg);
+}
+
+.form-card__body {
+  padding: var(--space-xl);
+}
+
+.form-card__body > form {
+  align-self: stretch; /* as wide as the card, so its fields are too */
+}
