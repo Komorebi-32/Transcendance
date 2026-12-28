@@ -31,6 +31,7 @@ import { Button, FormCard, RequiredLegend, TextArea, TextField, toFieldErrors } 
 | `SpeechBubble` | Un message du chat ou une étiquette, avec sa pointe en haut (`top`) ou en bas (`bottom`) |
 | `Card`, `CardHeader` | Une surface qui regroupe du contenu ; son `title` ajoute la barre de titre (`CardHeader`) |
 | `Spinner`, `Skeleton` | Quelque chose charge ; `Skeleton` pour une liste |
+| `EmptyState` | Une liste vide : une icône, un message et un bouton facultatif (`action`) |
 | `toFieldErrors` | Transforme une erreur Zod en un message par champ, pour leur prop `error` |
 
 ## Un formulaire

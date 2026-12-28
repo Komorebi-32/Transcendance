@@ -19,3 +19,4 @@ export { Card } from './card/Card';
 export { CardHeader } from './card/CardHeader';
 export { Spinner } from './spinner/Spinner';
 export { Skeleton } from './skeleton/Skeleton';
+export { EmptyState } from './empty-state/EmptyState';

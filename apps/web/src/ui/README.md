@@ -31,6 +31,7 @@ import { Button, FormCard, RequiredLegend, TextArea, TextField, toFieldErrors } 
 | `SpeechBubble` | A chat message or a label, with its tail at the `top` or `bottom` |
 | `Card`, `CardHeader` | A surface that groups content; its `title` adds the title bar (`CardHeader`) |
 | `Spinner`, `Skeleton` | Something is loading; `Skeleton` for a list |
+| `EmptyState` | A list with nothing in it: an icon, a message and an optional `action` button |
 | `toFieldErrors` | Turns a Zod error into one message per field, for their `error` prop |
 
 ## A form
