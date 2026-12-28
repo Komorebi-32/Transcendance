@@ -118,6 +118,7 @@ The groups come from [modules_and_workload.md](documentation/modules_and_workloa
 | `db` | Schema, migrations, ORM setup, seed data | A |
 | `i18n` | Translation setup and keys | A |
 | `pwa` | Manifest, service worker, offline mode | A |
+| `deps` | Package updates: `chore(deps): ...` | A |
 | `auth` | Email and password sign-up and login, sessions | B |
 | `oauth` | Login with 42 | B |
 | `2fa` | Second login step with a TOTP code | B |
@@ -309,56 +310,11 @@ Together: each `git commit` runs commitlint, and a bad message cancels the commi
 
 `git commit --no-verify` skips the hook. That is why CI checks the pull request title too (§7.2).
 
-Setup, once, at the repo root (with a root `package.json` for the tooling):
-
-```bash
-npm install --save-dev husky @commitlint/cli @commitlint/config-conventional
-npx husky init                                            # creates .husky/ and the "prepare" script
-echo 'npx --no -- commitlint --edit "$1"' > .husky/commit-msg
-rm .husky/pre-commit                                      # sample hook running npm test, not needed yet
-```
-
-`commitlint.config.mjs`:
-
-```js
-export default {
-  extends: ['@commitlint/config-conventional'],
-  rules: {
-    'header-max-length': [2, 'always', 72],
-    'scope-enum': [2, 'always', [
-      'front', 'back', 'docker', 'db', 'i18n', 'pwa',
-      'auth', 'oauth', '2fa', 'profile', 'ui', 'room',
-      'ws', 'chat', 'friends', 'notif', 'browsers', 'legal', 'readme',
-      'content', 'upload', 'search', 'tagging', 'moderation', 'gdpr',
-      '3d',
-    ]],
-  },
-};
-```
+**State:** commitlint is installed, with our rules in [commitlint.config.mjs](commitlint.config.mjs). husky is not set up yet, so only the pull request title is checked (§7.2). To check a message yourself: `echo "feat(room): add hotspots" | pnpm exec commitlint`. No output means it is valid.
 
 ### 7.2 CI on pull requests
 
-- **Title check**: the title becomes the commit on `main`, so a GitHub Action runs commitlint on it, with the same config:
-
-  ```yaml
-  # .github/workflows/pr-title.yml
-  name: PR title
-  on:
-    pull_request:
-      types: [opened, edited, synchronize, reopened]
-  jobs:
-    commitlint:
-      runs-on: ubuntu-latest
-      steps:
-        - uses: actions/checkout@v4
-        - uses: actions/setup-node@v4
-          with:
-            node-version: 22
-        - run: npm ci
-        - run: echo "$TITLE" | npx commitlint
-          env:
-            TITLE: ${{ github.event.pull_request.title }}
-  ```
+- **Title check**: the title becomes the commit on `main`, so a GitHub Action ([pr-title.yml](.github/workflows/pr-title.yml)) runs commitlint on it, with the same rules. If it fails, edit the title: the check runs again by itself, without a new commit.
 
 - **Build check**: CI builds the containers and runs the lint and the tests on every pull request, so a broken change cannot reach `main`. Group A writes it with the Docker setup.
 

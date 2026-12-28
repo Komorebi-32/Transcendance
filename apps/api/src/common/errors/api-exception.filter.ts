@@ -15,14 +15,18 @@ for (const code of ErrorCodeSchema.options) {
  *
  * - ApiException: its own code, message and details
  * - NestJS's 4xx exceptions (NotFoundException…): the code that goes with the status
- * - anything else: 500 `internal`; the real error goes to the server log only
+ * - anything else: 500 `internal`, with nothing about the real error
+ *
+ * Every 5xx is our fault, so it goes to the server log. A 4xx is the client's: not logged.
  */
+
 @Catch()
 export class ApiExceptionFilter implements ExceptionFilter {
   private readonly logger = new Logger('Errors');
 
   catch(exception: unknown, host: ArgumentsHost): void {
     const body = this.toApiError(exception);
+    if (body.statusCode >= 500) this.log(exception);
     host.switchToHttp().getResponse<Response>().status(body.statusCode).json(body);
   }
 
@@ -46,11 +50,14 @@ export class ApiExceptionFilter implements ExceptionFilter {
       };
     }
 
-    // Unexpected: log everything, tell the client nothing about the internals
+    // Unexpected: tell the client nothing about the internals
+    return { statusCode: 500, code: 'internal', message: 'Internal server error' };
+  }
+
+  private log(exception: unknown): void {
     this.logger.error(
       exception instanceof Error ? (exception.stack ?? exception.message) : exception,
     );
-    return { statusCode: 500, code: 'internal', message: 'Internal server error' };
   }
 }
 

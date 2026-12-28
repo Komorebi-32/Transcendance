@@ -1,0 +1,11 @@
+.required-legend {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: var(--font-body-small);
+}
+
+/* The same mark as .field__required */
+.required-legend__mark {
+  color: var(--color-text-error);
+  font: var(--font-label-strong);
+}

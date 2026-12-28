@@ -1,0 +1,83 @@
+/* Figma: Text field, Text area, Select. The frame of a field, and the look its controls share. */
+.field {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch; /* full width, even in a form that keeps its button to the left */
+  gap: var(--space-xs);
+}
+
+.field__label {
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+}
+
+.field__required {
+  margin-left: var(--space-2xs);
+  color: var(--color-text-error);
+  font: var(--font-label-strong);
+}
+
+.field__hint,
+.field__error,
+.field__counter {
+  margin: 0;
+  font: var(--font-body-small);
+}
+
+.field__hint {
+  color: var(--color-text-secondary);
+}
+
+.field__error {
+  color: var(--color-text-error);
+}
+
+.field__counter {
+  color: var(--color-text-secondary);
+  text-align: right;
+}
+
+.field__counter--over {
+  color: var(--color-text-error);
+}
+
+/* The control: <input>, <textarea> or <select> */
+.field__control {
+  box-sizing: border-box; /* 100% wide, padding and border included */
+  width: 100%;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-none);
+  background: var(--color-bg-input);
+  color: var(--color-text-primary);
+  font: var(--font-body);
+}
+
+.field__control::placeholder {
+  color: var(--color-text-placeholder);
+  opacity: 1; /* Firefox fades placeholders by default */
+}
+
+/* Figma: a 2 px focus border, then the Focus/Ring */
+.field__control:focus-visible {
+  outline: 3px solid transparent; /* shown by high contrast mode, where shadows are removed */
+  border-color: var(--color-border-focus);
+  box-shadow:
+    inset 0 0 0 1px var(--color-border-focus),
+    var(--focus-ring);
+}
+
+.field__control[aria-invalid='true'] {
+  border-color: var(--color-border-error);
+}
+
+.field__control:disabled {
+  border-color: var(--color-border-subtle);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.field--disabled .field__label {
+  color: var(--color-text-disabled);
+}
