@@ -1,4 +1,5 @@
 import { ButtonsSection } from './ButtonsSection';
+import { ChoicesSection } from './ChoicesSection';
 import { ColorsSection } from './ColorsSection';
 import { FieldsSection } from './FieldsSection';
 import { IconsSection } from './IconsSection';
@@ -26,6 +27,7 @@ export function GalleryPage() {
       <IconsSection />
       <ButtonsSection />
       <FieldsSection />
+      <ChoicesSection />
     </div>
   );
 }
