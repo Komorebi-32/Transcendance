@@ -44,8 +44,8 @@ export function readContentForm(form: FormData) {
 }
 
 export interface AddContentActionResult {
-  /** The content was saved: the page says so and empties the form. */
-  ok?: true;
+  /** The content was saved, with this id: the page says so and empties the form. */
+  savedId?: string;
   /** One message per field, already translated. A type field has its dot path: `details.isbn`. */
   fieldErrors?: FieldErrors<CreateContent>;
   /** A failure of the request itself, as a translation key. */
@@ -63,8 +63,8 @@ export async function addContentAction({
   if (!parsed.success) return { fieldErrors: toFieldErrors(parsed.error) };
 
   try {
-    await api.post('/contents', parsed.data, ContentSchema);
-    return { ok: true };
+    const content = await api.post('/contents', parsed.data, ContentSchema);
+    return { savedId: content.id };
   } catch (error) {
     // A failed send stays on the page, next to the form; a failed load goes to the error page
     if (error instanceof ApiRequestError) return { formError: errorMessageKey(error) };

@@ -82,7 +82,7 @@ describe('addContentAction', () => {
   it('sends a valid content and says it is saved', async () => {
     const fetchMock = mockFetch(async () => json(savedBook, 201));
     await expect(send({ type: 'book', title: 'Dune', year: '1965' })).resolves.toEqual({
-      ok: true,
+      savedId: savedBook.id,
     });
     expect(fetchMock.mock.calls[0]?.[1]?.body).toBe(
       '{"type":"book","title":"Dune","year":1965,"details":{}}',
