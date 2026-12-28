@@ -12,3 +12,7 @@ export { TextArea } from './text-area/TextArea';
 export { Select } from './select/Select';
 export { FormCard } from './form-card/FormCard';
 export { RequiredLegend } from './required-legend/RequiredLegend';
+export { Checkbox } from './checkbox/Checkbox';
+export { RadioGroup, type RadioOption } from './radio-group/RadioGroup';
+export { Tag } from './tag/Tag';
+export { UploadField, type UploadedFile, type UploadOptions } from './upload-field/UploadField';

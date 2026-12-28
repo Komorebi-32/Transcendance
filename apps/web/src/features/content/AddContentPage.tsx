@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { UploadField } from '../../ui/UploadField';
+import { UploadField } from '../../ui';
 import { deleteFile, uploadFile } from './upload.data';
 
 /** Add a content. Only the file for now: the other fields of the Figma page come later. */
