@@ -54,6 +54,8 @@ if (!parsed.success) return { fieldErrors: toFieldErrors(parsed.error) };
 - A field without `required` says "(optional)" by itself.
 - The fields take every prop of their HTML element: `name` and `defaultValue` for a form read with `FormData`, or `value` and `onChange` for React state.
 - An error from the API (the moderation AI's refusal, for example) goes to the same `error` prop.
+- A nested field has its dot path, as in the API's errors: `error={errors['details.isbn']}`.
+- A Zod `.refine()` on the whole form needs a `path` (`{ path: ['confirm'] }`): without it, `toFieldErrors` has no field to give the message to, and nothing is shown.
 - `noValidate`: the schema checks the form, with messages in the member's language.
 
 A full example: `gallery/FormExample.tsx`.
