@@ -30,6 +30,7 @@ import { Button, FormCard, RequiredLegend, TextArea, TextField, toFieldErrors } 
 | `Notice` | A short message in the page: `tone="info"` or `"error"` |
 | `SpeechBubble` | A chat message or a label, with its tail at the `top` or `bottom` |
 | `Card`, `CardHeader` | A surface that groups content; its `title` adds the title bar (`CardHeader`) |
+| `Skeleton` | A list is loading |
 | `toFieldErrors` | Turns a Zod error into one message per field, for their `error` prop |
 
 ## A form

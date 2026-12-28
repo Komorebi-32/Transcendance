@@ -1,0 +1,59 @@
+.skeleton {
+  position: relative; /* keeps the hidden text inside */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+.skeleton__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+/* The size of a medium Avatar */
+.skeleton__picture {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-band);
+}
+
+.skeleton__lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.skeleton__line {
+  height: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-band);
+}
+
+.skeleton__line--short {
+  width: 60%;
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* High contrast mode replaces backgrounds: draw the shapes with a border */
+@media (forced-colors: active) {
+  .skeleton__picture,
+  .skeleton__line {
+    border: 1px solid CanvasText;
+  }
+}

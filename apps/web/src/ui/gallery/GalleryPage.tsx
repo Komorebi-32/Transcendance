@@ -6,6 +6,7 @@ import { IconsSection } from './IconsSection';
 import { RadiusSection } from './RadiusSection';
 import { ShadowsSection } from './ShadowsSection';
 import { SpacingSection } from './SpacingSection';
+import { StatesSection } from './StatesSection';
 import { TextStylesSection } from './TextStylesSection';
 import './gallery.css';
 
@@ -28,6 +29,7 @@ export function GalleryPage() {
       <ButtonsSection />
       <FieldsSection />
       <DisplaySection />
+      <StatesSection />
     </div>
   );
 }
