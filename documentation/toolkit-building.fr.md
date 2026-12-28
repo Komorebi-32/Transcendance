@@ -74,7 +74,7 @@ Les fichiers actuels du champ d'envoi passent dans `ui/upload-field/` à l'étap
 ### Textes
 
 - Les composants n'ont pas de texte écrit en dur. Les textes arrivent par les props (la page les traduit), sauf les quelques-uns qui appartiennent au composant (la mention « facultatif », le compteur de caractères, le libellé d'un bouton de fermeture). Ceux-là vont dans `apps/web/src/i18n/locales/<langue>/common.json`, dans un bloc `ui`, dans les trois langues (en, fr, es). Voir [platform/i18n.fr.md](platform/i18n.fr.md).
-- Une exception : `Footer` garde les textes `footer.*` qui existent déjà dans `common.json` (`footer.label`, `footer.privacy`, `footer.terms`), pas de nouvelles clés `ui`.
+- L'exception : un texte qui existe déjà dans `common.json` est réutilisé, pas recopié dans `ui`. `Footer` garde `footer.*` (`footer.label`, `footer.privacy`, `footer.terms`), `Spinner` et `Skeleton` utilisent `loading`, et `ErrorState` utilise `actions.retry`.
 
 ### Accessibilité
 

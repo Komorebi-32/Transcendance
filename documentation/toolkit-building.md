@@ -74,7 +74,7 @@ The existing upload field files move to `ui/upload-field/` in step 5b.
 ### Texts
 
 - Components have no hard-coded text. Texts come from props (the page translates them), except the few the component owns (the "optional" mark, the character counter, the label of a close button). Those go in `apps/web/src/i18n/locales/<language>/common.json`, under a `ui` block, in the three languages (en, fr, es). See [platform/i18n.md](platform/i18n.md).
-- One exception: `Footer` keeps the existing `footer.*` texts of `common.json` (`footer.label`, `footer.privacy`, `footer.terms`), not new `ui` keys.
+- The exception: a text that `common.json` already has is reused, not copied under `ui`. `Footer` keeps `footer.*` (`footer.label`, `footer.privacy`, `footer.terms`), `Spinner` and `Skeleton` use `loading`, and `ErrorState` uses `actions.retry`.
 
 ### Accessibility
 
