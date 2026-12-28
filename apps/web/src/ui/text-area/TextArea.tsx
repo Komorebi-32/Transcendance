@@ -1,29 +1,22 @@
 import type { TFunction } from 'i18next';
-import {
-  useCallback,
-  useState,
-  type ChangeEvent,
-  type ComponentPropsWithRef,
-  type Ref,
-} from 'react';
+import { useCallback, useState, type ChangeEvent, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   buildControlClassName,
   Field,
   type FieldCounter,
-  type FieldTextProps,
+  type FieldElementProps,
 } from '../field/Field';
 import './text-area.css';
 
-type TextAreaProps = ComponentPropsWithRef<'textarea'> &
-  FieldTextProps & {
-    /**
-     * Shows a counter under the field: "140 characters left", then "12 characters too many"
-     * in red. Typing is not blocked at the limit (unlike `maxLength`): the form's schema
-     * refuses a text that is too long.
-     */
-    characterLimit?: number;
-  };
+type TextAreaProps = FieldElementProps<'textarea'> & {
+  /**
+   * Shows a counter under the field: "140 characters left", then "12 characters too many"
+   * in red. Typing is not blocked at the limit (unlike `maxLength`): the form's schema
+   * refuses a text that is too long.
+   */
+  characterLimit?: number;
+};
 
 /** Says how many characters are left, or how many are too many. */
 function buildCounter(t: TFunction, length: number, characterLimit: number): FieldCounter {
@@ -42,7 +35,7 @@ function passToRef<Element>(ref: Ref<Element> | undefined, element: Element | nu
 /**
  * Renders a multi-line field with its label above it (Figma: Text area).
  *
- * It takes every prop of a `<textarea>`, controlled (`value`) or not (`defaultValue`).
+ * It takes the props of a `<textarea>`, controlled (`value`) or not (`defaultValue`).
  * Uncontrolled, it counts the characters as the member types, and again when its form is reset.
  */
 export function TextArea({

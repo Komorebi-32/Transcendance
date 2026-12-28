@@ -1,15 +1,18 @@
-import type { ComponentPropsWithRef } from 'react';
-import { buildControlClassName, Field, type FieldTextProps } from '../field/Field';
-
-type TextFieldProps = ComponentPropsWithRef<'input'> & FieldTextProps;
+import { buildControlClassName, Field, type FieldElementProps } from '../field/Field';
 
 /**
  * Renders a one-line field with its label above it (Figma: Text field).
  *
- * It takes every prop of an `<input>`: `value` and `onChange` for a React state form,
+ * It takes the props of an `<input>`: `value` and `onChange` for a React state form,
  * or `name` and `defaultValue` for a form read with `FormData`.
  */
-export function TextField({ label, hint, error, className, ...inputProps }: TextFieldProps) {
+export function TextField({
+  label,
+  hint,
+  error,
+  className,
+  ...inputProps
+}: FieldElementProps<'input'>) {
   return (
     <Field
       label={label}

@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react';
+import { useId, type ComponentPropsWithRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import './field.css';
 
@@ -21,6 +21,15 @@ export type FieldTextProps = {
   /** The message under the field, in red. The field is marked invalid while it is set. */
   error?: string;
 };
+
+/**
+ * The props of a field: those of its HTML element, except the ones `Field` sets itself.
+ * They are `never`, not only left out: TypeScript accepts any unknown JSX attribute with a hyphen.
+ */
+export type FieldElementProps<Tag extends 'input' | 'textarea' | 'select'> = Omit<
+  ComponentPropsWithRef<Tag>,
+  keyof FieldControlProps
+> & { [Prop in keyof FieldControlProps]?: never } & FieldTextProps;
 
 type FieldProps = FieldTextProps & {
   /** Shows the required mark; without it, the label says "(optional)". */

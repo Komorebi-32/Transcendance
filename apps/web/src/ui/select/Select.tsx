@@ -1,18 +1,21 @@
-import type { ComponentPropsWithRef } from 'react';
-import { buildControlClassName, Field, type FieldTextProps } from '../field/Field';
+import { buildControlClassName, Field, type FieldElementProps } from '../field/Field';
 import { Icon } from '../icons/Icon';
 import './select.css';
-
-type SelectProps = ComponentPropsWithRef<'select'> & FieldTextProps;
 
 /**
  * Renders a drop-down list with its label above it (Figma: Select). The options are its children:
  * `<option value="book">{t('…')}</option>`.
  *
  * It is the browser's own `<select>`, restyled: the open list is the browser's, so the keyboard
- * and phones work as usual. It takes every prop of a `<select>`.
+ * and phones work as usual. It takes the props of a `<select>`.
  */
-export function Select({ label, hint, error, className, ...selectProps }: SelectProps) {
+export function Select({
+  label,
+  hint,
+  error,
+  className,
+  ...selectProps
+}: FieldElementProps<'select'>) {
   return (
     <Field
       label={label}

@@ -52,7 +52,7 @@ if (!parsed.success) return { fieldErrors: toFieldErrors(parsed.error) };
 ```
 
 - Un champ sans `required` affiche « (facultatif) » tout seul.
-- Les champs acceptent toutes les props de leur élément HTML : `name` et `defaultValue` pour un formulaire lu avec `FormData`, ou `value` et `onChange` pour un état React.
+- Les champs acceptent toutes les props de leur élément HTML : `name` et `defaultValue` pour un formulaire lu avec `FormData`, ou `value` et `onChange` pour un état React. Sauf `id`, `aria-describedby` et `aria-invalid`, que le champ définit lui-même : utilisez `label`, `hint` et `error`.
 - Une erreur de l'API (le refus de l'IA de modération, par exemple) va dans la même prop `error`.
 - Un champ imbriqué a son chemin avec des points, comme dans les erreurs de l'API : `error={errors['details.isbn']}`.
 - Un `.refine()` de Zod sur tout le formulaire a besoin d'un `path` (`{ path: ['confirm'] }`) : sans lui, `toFieldErrors` ne sait pas à quel champ donner le message, et rien ne s'affiche.
