@@ -1,0 +1,51 @@
+.spinner {
+  position: relative; /* keeps the hidden text inside */
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+}
+
+.spinner__brick {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-action-primary);
+  box-shadow: var(--shadow-brick-raised);
+  animation: spinner-light-up 1.2s ease-in-out infinite;
+}
+
+.spinner__brick:nth-of-type(3) {
+  animation-delay: 0.2s;
+}
+
+.spinner__brick:nth-of-type(4) {
+  animation-delay: 0.4s;
+}
+
+@keyframes spinner-light-up {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+  }
+
+  30% {
+    opacity: 1;
+  }
+}
+
+/* Three still bricks, like "…" */
+@media (prefers-reduced-motion: reduce) {
+  .spinner__brick {
+    animation: none;
+  }
+}
+
+/* High contrast mode replaces backgrounds: keep the bricks visible */
+@media (forced-colors: active) {
+  .spinner__brick {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

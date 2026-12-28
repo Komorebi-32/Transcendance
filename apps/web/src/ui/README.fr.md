@@ -30,7 +30,7 @@ import { Button, FormCard, RequiredLegend, TextArea, TextField, toFieldErrors } 
 | `Notice` | Un court message dans la page : `tone="info"` ou `"error"` |
 | `SpeechBubble` | Un message du chat ou une étiquette, avec sa pointe en haut (`top`) ou en bas (`bottom`) |
 | `Card`, `CardHeader` | Une surface qui regroupe du contenu ; son `title` ajoute la barre de titre (`CardHeader`) |
-| `Skeleton` | Une liste charge |
+| `Spinner`, `Skeleton` | Quelque chose charge ; `Skeleton` pour une liste |
 | `toFieldErrors` | Transforme une erreur Zod en un message par champ, pour leur prop `error` |
 
 ## Un formulaire
