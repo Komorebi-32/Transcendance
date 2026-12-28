@@ -25,6 +25,9 @@ import { Button, FormCard, RequiredLegend, TextArea, TextField, toFieldErrors } 
 | `Tabs` | Tabs and their panels |
 | `Icon` | One icon: `<Icon name="close" />` |
 | `TextField`, `TextArea`, `Select` | Form fields, with their label, hint, error and (`TextArea`) character counter |
+| `Checkbox`, `RadioGroup` | A yes/no choice; one choice among a few, with its legend |
+| `Tag` | A keyword: `suggested` (click to add it) or `added` (with a cross to remove it) |
+| `UploadField` | One file to upload: drop zone, progress, then preview |
 | `FormCard`, `RequiredLegend` | The card around a form, and the line that explains the `*` mark |
 | `toFieldErrors` | Turns a Zod error into one message per field, for their `error` prop |
 

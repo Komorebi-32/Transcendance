@@ -1,3 +1,4 @@
+/* Figma: Upload field (State: Empty, Uploading, Done) */
 .upload-field {
   max-width: 360px;
 }
@@ -34,7 +35,8 @@
 }
 
 .upload-field__box--empty:has(:focus-visible) {
-  outline: 2px solid var(--color-border-focus);
+  outline: 3px solid transparent; /* shown by high contrast mode, where shadows are removed */
+  box-shadow: var(--focus-ring);
 }
 
 .upload-field__box--uploading {
@@ -58,12 +60,8 @@
   opacity: 0;
 }
 
-/* The icon is a mask, so it takes its color from the tokens */
 .upload-field__icon {
-  width: 24px;
-  height: 24px;
-  background: var(--color-text-secondary);
-  mask: url('./icons/upload.svg');
+  color: var(--color-text-secondary);
 }
 
 .upload-field__prompt {
@@ -125,6 +123,8 @@
   flex: none;
   width: 64px;
   height: 64px;
+  overflow: hidden; /* rounds the picture too */
+  border-radius: var(--radius-sm);
   background: var(--color-bg-band);
 }
 
@@ -146,6 +146,7 @@
 .upload-field__remove {
   padding: 0;
   border: 0;
+  border-radius: var(--radius-sm);
   background: none;
   color: var(--color-text-link);
   font: var(--font-body-small);
@@ -153,8 +154,8 @@
 }
 
 .upload-field__remove:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+  outline: 3px solid transparent; /* shown by high contrast mode, where shadows are removed */
+  box-shadow: var(--focus-ring);
 }
 
 .upload-field__error {
