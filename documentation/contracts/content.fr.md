@@ -115,3 +115,20 @@ Supprime un fichier. Code : `apps/api/src/modules/content/` (sous-issue #34). Le
 | Aucun fichier avec cet id           | `not_found`         | 404    |
 
 La ligne dans `files` est supprimée d'abord, puis le fichier dans `UPLOAD_DIR`. Les contenus et les avatars qui montraient le fichier gardent leur ligne : leur `file_id` devient vide (`ON DELETE SET NULL`).
+
+### `POST /api/contents`
+
+Ajoute un contenu à la pièce du membre. Code : `apps/api/src/modules/content/` (sous-issue #46).
+
+- **Requête :** du JSON, vérifié avec `CreateContentSchema` (voir [Schémas des contenus](#schémas-des-contenus)). Pour montrer un fichier, envoie-le d'abord avec `POST /api/files`, puis donne son id dans `fileId`.
+- **Réponse :** `201` avec le contenu, vérifié avec `ContentSchema`.
+- **Propriétaire du contenu :** le membre qui l'envoie. Tant que la connexion n'existe pas, le membre de démo Ada (`make seed`).
+
+| Problème                                                 | Code d'erreur       | Statut |
+| -------------------------------------------------------- | ------------------- | ------ |
+| Un champ ne respecte pas `CreateContentSchema`           | `validation_failed` | 400    |
+| `fileId` n'est pas un fichier du membre, ou n'existe pas | `validation_failed` | 400    |
+
+Chaque erreur a une entrée `details` avec le champ (`path`), pour que le formulaire l'affiche à côté du bon champ.
+
+Une fois le contenu enregistré, l'API émet l'événement interne `content.created` (`apps/api/src/common/events/app-events.ts`), avec le contenu, l'id de la pièce et l'id du propriétaire.

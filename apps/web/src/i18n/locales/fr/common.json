@@ -17,7 +17,8 @@
     "text": "Cette page n'existe pas, ou elle a été déplacée."
   },
   "errorPage": {
-    "title": "Un problème est survenu"
+    "title": "Un problème est survenu",
+    "offlineTitle": "Pas de connexion"
   },
   "actions": {
     "backHome": "Retour à l'accueil",

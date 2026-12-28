@@ -157,7 +157,7 @@ Le sujet demande 14 points. Nous en prévoyons 21 : les 7 points en plus protèg
 | Reconnaissance d'images | Mineur | 1 | Des tags automatiques qui alimentent la recherche | Samira | Prévu |
 | **Partie obligatoire** | | **14** | | | |
 | Plusieurs langues | Mineur | 1 | Toucher plus de membres | Merve | Base prête |
-| Progressive Web App | Mineur | 1 | Installer l'application et l'utiliser hors ligne | Merve | Prévu |
+| Progressive Web App | Mineur | 1 | Installer l'application et l'utiliser hors ligne | Merve | Base prête |
 | Double authentification | Mineur | 1 | Protéger les comptes | Benjamin | Prévu |
 | Notifications | Mineur | 1 | Suivre l'activité de ses amis | Amandine | Prévu |
 | Navigateurs supplémentaires | Mineur | 1 | Toucher plus de membres | Amandine | Prévu |

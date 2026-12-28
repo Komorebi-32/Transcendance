@@ -118,6 +118,7 @@ Les groupes viennent de [modules_and_workload.fr.md](documentation/modules_and_w
 | `db` | Schéma, migrations, configuration de l'ORM, données de seed | A |
 | `i18n` | Mise en place des traductions et clés | A |
 | `pwa` | Manifest, service worker, mode hors ligne | A |
+| `deps` | Mises à jour de paquets : `chore(deps): ...` | A |
 | `auth` | Inscription et connexion par email et mot de passe, sessions | B |
 | `oauth` | Connexion avec 42 | B |
 | `2fa` | Deuxième étape de connexion avec un code TOTP | B |
@@ -309,56 +310,11 @@ Ensemble : chaque `git commit` lance commitlint, et un mauvais message annule le
 
 `git commit --no-verify` saute le hook. C'est pour ça que la CI vérifie aussi le titre de la pull request (§7.2).
 
-Mise en place, une seule fois, à la racine du dépôt (avec un `package.json` racine pour l'outillage) :
-
-```bash
-npm install --save-dev husky @commitlint/cli @commitlint/config-conventional
-npx husky init                                            # crée .husky/ et le script "prepare"
-echo 'npx --no -- commitlint --edit "$1"' > .husky/commit-msg
-rm .husky/pre-commit                                      # hook d'exemple qui lance npm test, inutile pour l'instant
-```
-
-`commitlint.config.mjs` :
-
-```js
-export default {
-  extends: ['@commitlint/config-conventional'],
-  rules: {
-    'header-max-length': [2, 'always', 72],
-    'scope-enum': [2, 'always', [
-      'front', 'back', 'docker', 'db', 'i18n', 'pwa',
-      'auth', 'oauth', '2fa', 'profile', 'ui', 'room',
-      'ws', 'chat', 'friends', 'notif', 'browsers', 'legal', 'readme',
-      'content', 'upload', 'search', 'tagging', 'moderation', 'gdpr',
-      '3d',
-    ]],
-  },
-};
-```
+**État :** commitlint est installé, avec nos règles dans [commitlint.config.mjs](commitlint.config.mjs). husky n'est pas encore en place, donc seul le titre de la pull request est vérifié (§7.2). Pour vérifier un message toi-même : `echo "feat(room): add hotspots" | pnpm exec commitlint`. Si rien ne s'affiche, il est valide.
 
 ### 7.2 CI sur les pull requests
 
-- **Vérification du titre** : le titre devient le commit sur `main`, donc une GitHub Action lance commitlint dessus, avec la même config :
-
-  ```yaml
-  # .github/workflows/pr-title.yml
-  name: PR title
-  on:
-    pull_request:
-      types: [opened, edited, synchronize, reopened]
-  jobs:
-    commitlint:
-      runs-on: ubuntu-latest
-      steps:
-        - uses: actions/checkout@v4
-        - uses: actions/setup-node@v4
-          with:
-            node-version: 22
-        - run: npm ci
-        - run: echo "$TITLE" | npx commitlint
-          env:
-            TITLE: ${{ github.event.pull_request.title }}
-  ```
+- **Vérification du titre** : le titre devient le commit sur `main`, donc une GitHub Action ([pr-title.yml](.github/workflows/pr-title.yml)) lance commitlint dessus, avec les mêmes règles. Si elle échoue, modifie le titre : la vérification se relance toute seule, sans nouveau commit.
 
 - **Vérification du build** : la CI build les conteneurs et lance le lint et les tests sur chaque pull request, pour qu'un changement cassé ne puisse pas atteindre `main`. Le groupe A l'écrit avec la configuration Docker.
 

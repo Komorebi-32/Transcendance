@@ -116,3 +116,21 @@ Deletes one file. Code: `apps/api/src/modules/content/` (sub-issue #34). The rem
 
 The row in `files` is deleted first, then the file in `UPLOAD_DIR`. Contents and avatars that showed the file keep their row: their `file_id` becomes empty (`ON DELETE SET NULL`).
 
+### `POST /api/contents`
+
+Adds a content to the member's room. Code: `apps/api/src/modules/content/` (sub-issue #46).
+
+- **Request:** JSON, checked with `CreateContentSchema` (see [Content schemas](#content-schemas)). To show a file, send it first with `POST /api/files`, then give its id in `fileId`.
+- **Response:** `201` with the content, checked with `ContentSchema`.
+- **Owner of the content:** the member who sends it. Until login exists, the demo member Ada (`make seed`).
+
+| Problem                                                 | Error code          | Status |
+| ------------------------------------------------------- | ------------------- | ------ |
+| A field breaks `CreateContentSchema`                    | `validation_failed` | 400    |
+| `fileId` is not a file of the member, or does not exist | `validation_failed` | 400    |
+
+Each error has a `details` entry with the field (`path`), so the form can show it next to the right input.
+
+Once the content is saved, the API emits the internal event `content.created` (`apps/api/src/common/events/app-events.ts`), with the content, the room id and the owner id.
+
+

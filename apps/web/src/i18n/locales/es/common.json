@@ -17,7 +17,8 @@
     "text": "Esta página no existe, o se ha movido."
   },
   "errorPage": {
-    "title": "Algo ha fallado"
+    "title": "Algo ha fallado",
+    "offlineTitle": "Sin conexión"
   },
   "actions": {
     "backHome": "Volver al inicio",

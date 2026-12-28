@@ -10,8 +10,9 @@ all: up
 	cp .env.example .env
 	@echo "Created .env from .env.example: change the passwords before sharing anything."
 
+# --force-recreate: podman-compose keeps the old container when only the code changed
 up: .env ## Build and start everything in the background
-	$(COMPOSE) up --build --detach
+	$(COMPOSE) up --build --detach --force-recreate
 	@echo "Ready: https://localhost:8443 (or the HTTPS_PORT set in .env)"
 
 down: ## Stop and remove the containers (data is kept)

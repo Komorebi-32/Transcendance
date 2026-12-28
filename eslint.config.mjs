@@ -33,6 +33,11 @@ export default tseslint.config(
     },
   },
   {
+    // Runs in the browser, but outside the page: it has its own globals.
+    files: ['apps/web/service-worker/sw.js'],
+    languageOptions: { globals: { ...globals.serviceworker, __FILES__: 'readonly' } },
+  },
+  {
     // JSX takes more lines than logic.
     files: ['**/*.tsx'],
     rules: {

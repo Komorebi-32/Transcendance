@@ -10,6 +10,8 @@ This is the base every group builds on. Three ideas hold it together:
 2. **Shared contracts** — data shapes are defined once and checked on both sides.
 3. **Team rules written down** — so four people can work in parallel without stepping on each other.
 
+How the parts work together: [architecture.md](architecture.md). The automatic checks: [ci.md](ci.md).
+
 The day-to-day rules (branches, commits, pull requests, issues) are in [CONTRIBUTING.md](../../CONTRIBUTING.md). This doc follows them and only adds what is specific to the platform base.
 
 ---

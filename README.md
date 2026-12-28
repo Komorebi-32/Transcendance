@@ -156,7 +156,7 @@ The subject requires 14 points. We plan 21: the 7 extra points protect the proje
 | Image recognition | Minor | 1 | Automatic tags that feed the search | Samira | Planned |
 | **Required part** | | **14** | | | |
 | Multiple languages | Minor | 1 | Reach more members | Merve | Base ready |
-| Progressive Web App | Minor | 1 | Install the app and use it offline | Merve | Planned |
+| Progressive Web App | Minor | 1 | Install the app and use it offline | Merve | Base ready |
 | Two-factor authentication | Minor | 1 | Protect the accounts | Benjamin | Planned |
 | Notifications | Minor | 1 | Follow the activity of friends | Amandine | Planned |
 | Additional browsers | Minor | 1 | Reach more members | Amandine | Planned |
