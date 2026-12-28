@@ -1,0 +1,66 @@
+/* Figma: Checkbox (Checked: Off, On; State: Default, Focus) */
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-text-primary);
+  font: var(--font-body-small);
+  cursor: pointer;
+}
+
+.checkbox__box {
+  position: relative; /* holds the check mark */
+  display: flex;
+  flex: none;
+}
+
+.checkbox__input {
+  box-sizing: border-box; /* 16 px, border included */
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-input);
+  appearance: none; /* hides the browser's box */
+  cursor: inherit;
+}
+
+.checkbox__input:checked {
+  border-color: var(--color-border-focus);
+  background: var(--color-action-selected);
+}
+
+.checkbox__input:focus-visible {
+  outline: 3px solid transparent; /* shown by high contrast mode, where shadows are removed */
+  box-shadow: var(--focus-ring);
+}
+
+.checkbox__mark {
+  position: absolute;
+  inset: 2px;
+  width: 12px;
+  height: 12px;
+  color: var(--color-text-on-primary);
+  visibility: hidden;
+  pointer-events: none; /* a click on it reaches the box */
+}
+
+.checkbox__input:checked + .checkbox__mark {
+  visibility: visible;
+}
+
+/* Not in Figma: the disabled look of the text fields */
+.checkbox:has(:disabled) {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.checkbox__input:disabled {
+  border-color: var(--color-border-subtle);
+  background: var(--color-bg-subtle);
+}
+
+.checkbox__input:disabled + .checkbox__mark {
+  color: var(--color-text-disabled);
+}
