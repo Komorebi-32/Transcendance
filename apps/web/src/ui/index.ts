@@ -14,3 +14,4 @@ export { FormCard } from './form-card/FormCard';
 export { RequiredLegend } from './required-legend/RequiredLegend';
 export { Avatar, type AvatarSize } from './avatar/Avatar';
 export { Notice, type NoticeTone } from './notice/Notice';
+export { SpeechBubble } from './speech-bubble/SpeechBubble';

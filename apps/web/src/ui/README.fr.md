@@ -28,6 +28,7 @@ import { Button, FormCard, RequiredLegend, TextArea, TextField, toFieldErrors } 
 | `FormCard`, `RequiredLegend` | La carte autour d'un formulaire, et la ligne qui explique la marque `*` |
 | `Avatar` | La photo d'un membre, ou ses initiales ; `isOnline` ajoute le point « en ligne ». Passez `alt=""` quand le nom est écrit à côté |
 | `Notice` | Un court message dans la page : `tone="info"` ou `"error"` |
+| `SpeechBubble` | Un message du chat ou une étiquette, avec sa pointe en haut (`top`) ou en bas (`bottom`) |
 | `toFieldErrors` | Transforme une erreur Zod en un message par champ, pour leur prop `error` |
 
 ## Un formulaire

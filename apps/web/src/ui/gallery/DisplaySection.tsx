@@ -1,6 +1,7 @@
 import { Avatar, type AvatarSize } from '../avatar/Avatar';
 import pictureUrl from '../icons/friends-and-chat.png';
 import { Notice } from '../notice/Notice';
+import { SpeechBubble } from '../speech-bubble/SpeechBubble';
 import { GallerySection } from './GallerySection';
 
 const avatarSizes: AvatarSize[] = ['small', 'medium', 'large'];
@@ -25,6 +26,12 @@ export function DisplaySection() {
       <div className="gallery-grid">
         <Notice>Tags below were suggested from your picture. Keep the ones you like.</Notice>
         <Notice tone="error">The upload failed. Check your connection and try again.</Notice>
+      </div>
+
+      <h3 className="gallery-section__subtitle">SpeechBubble</h3>
+      <div className="gallery-row gallery-row--wrap">
+        <SpeechBubble>Music</SpeechBubble>
+        <SpeechBubble tail="top">Music</SpeechBubble>
       </div>
     </GallerySection>
   );

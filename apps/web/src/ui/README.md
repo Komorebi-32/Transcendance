@@ -28,6 +28,7 @@ import { Button, FormCard, RequiredLegend, TextArea, TextField, toFieldErrors } 
 | `FormCard`, `RequiredLegend` | The card around a form, and the line that explains the `*` mark |
 | `Avatar` | A member's picture, or their initials; `isOnline` adds the online dot. Pass `alt=""` when the name is written next to it |
 | `Notice` | A short message in the page: `tone="info"` or `"error"` |
+| `SpeechBubble` | A chat message or a label, with its tail at the `top` or `bottom` |
 | `toFieldErrors` | Turns a Zod error into one message per field, for their `error` prop |
 
 ## A form
