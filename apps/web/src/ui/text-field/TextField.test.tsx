@@ -40,6 +40,7 @@ describe('TextField (and the Field frame it shares)', () => {
 
     expect(input).toHaveAttribute('aria-invalid', 'true');
     expect(input).toHaveAccessibleDescription('We never show it. This field is required.');
+    expect(screen.getByRole('alert')).toHaveTextContent('This field is required.');
   });
 
   it('works uncontrolled: the browser keeps what the member types', async () => {

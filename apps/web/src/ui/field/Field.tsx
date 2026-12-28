@@ -65,7 +65,11 @@ function FieldLabel({ id, label, required }: { id: string; label: string; requir
   );
 }
 
-/** Renders the hint, the error and the counter, with the ids `linkControl` points to. */
+/**
+ * Renders the hint, the error and the counter, with the ids `linkControl` points to.
+ *
+ * The error is an alert: screen readers say it when it appears, wherever the focus is.
+ */
 function FieldMessages({ id, hint, error, counter }: FieldMessagesProps & { id: string }) {
   return (
     <>
@@ -75,7 +79,7 @@ function FieldMessages({ id, hint, error, counter }: FieldMessagesProps & { id: 
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="field__error">
+        <p id={`${id}-error`} className="field__error" role="alert">
           {error}
         </p>
       )}
