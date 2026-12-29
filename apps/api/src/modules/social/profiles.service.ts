@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import type { Profile, Uuid } from '@ft/shared';
+import type { Profile, UpdateProfile, Uuid } from '@ft/shared';
+import { findDemoMember } from '../../common/demo-member';
 import { ApiException } from '../../common/errors/api.exception';
 import { PrismaService } from '../../common/prisma/prisma.service';
 
@@ -15,5 +16,26 @@ export class ProfilesService {
     const profile = await this.prisma.user.findUnique({ where: { id }, select: PROFILE_COLUMNS });
     if (!profile) throw new ApiException('not_found', `Member ${id} not found`);
     return profile;
+  }
+
+  /** Changes the fields sent, on the profile of the demo member. */
+  async update(changes: UpdateProfile): Promise<Profile> {
+    const member = await findDemoMember(this.prisma);
+    if (changes.avatarFileId) await this.checkAvatar(changes.avatarFileId, member.id);
+    return this.prisma.user.update({
+      where: { id: member.id },
+      data: changes,
+      select: PROFILE_COLUMNS,
+    });
+  }
+
+  /** An avatar is an image that the member uploaded: not a PDF, not someone else's file. */
+  private async checkAvatar(fileId: Uuid, memberId: string): Promise<void> {
+    const file = await this.prisma.file.findUnique({ where: { id: fileId } });
+    if (file?.ownerId !== memberId || !file.mimeType.startsWith('image/')) {
+      throw new ApiException('validation_failed', 'Request is invalid', [
+        { path: 'avatarFileId', message: 'Not one of your images' },
+      ]);
+    }
   }
 }
