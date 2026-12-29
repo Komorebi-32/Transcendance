@@ -1,0 +1,244 @@
+**English** · [Français](user-story-map-building.fr.md)
+
+# What is this doc
+
+Instructions for an AI to generate the User Story Map of this project in FigJam, the whiteboard tool of Figma. The team can also read it as the list of everything a user can do on the site.
+
+- §1 to §3 are the content of the map.
+- §4 says how to draw it.
+
+This doc is the source and the board is a copy of it. To change a story, change it here first, then on the board.
+
+Sources: [modules_and_workload.md](modules_and_workload.md), [front.md](front.md), [database_schema.md](database_schema.md), `en.subject.transcenDANCE.pdf`. Last update: Dec 29 2026.
+
+# 1. Personas and releases
+
+**Personas**
+
+- **Member**: a person with an account. Every story is about a member, unless it says otherwise.
+- **New member**: a person who is creating their account.
+- **Visitor**: a person without an account. Only in release 4.
+
+What members can and cannot do with their account is settled in [decision 0006](decisions/0006-accounts-and-room-access.md).
+
+**Releases** (proposal, to validate with the whole team at the next meeting)
+
+| Release | Name | What it holds |
+|---|---|---|
+| 1 | v1: the four pages | Welcome, Create and edit profile, Showcase room (own room only), Add a content |
+| 2 | Core | The rest of the mandatory part and of the 14 core points |
+| 3 | Buffer | The 7 buffer modules, and the forgotten password |
+| 4 | If there is time | Extras that no module needs |
+
+The forgotten password is in release 3 because it needs to send emails, like the GDPR module.
+
+**Not on the map**: technical work that is not a user action, such as Docker, the ORM, the design system or the support of more browsers.
+
+# 2. Activities and steps
+
+The top two rows of the map, in the order a member meets them. The numbered items are the activities. The items under them are their steps, and each step is one column of the map.
+
+1. **Join and log in** (`JOIN`)
+    - Sign up
+    - Log in
+    - Recover access
+    - Log out
+2. **Manage my profile** (`PROF`)
+    - Edit my info
+    - Manage my avatar
+    - See my profile
+3. **Explore my room** (`ROOM`)
+    - Enter my room
+    - Move around
+    - Browse a category
+4. **Manage my contents** (`CONT`)
+    - Add a content
+    - Attach a file
+    - Tag a content
+    - Open a content
+    - Edit or delete a content
+5. **Search** (`FIND`)
+    - Search everything
+    - Filter and sort
+    - Browse the results
+6. **Visit a room** (`VISIT`)
+    - Open a room
+    - Look around
+    - See it live
+7. **Manage my friends** (`FRIEND`)
+    - View a member's profile
+    - Request a friend
+    - Answer a request
+    - Follow my friends
+8. **Chat with a friend** (`CHAT`)
+    - Exchange messages
+    - Read the history
+9. **Follow my notifications** (`NOTIF`)
+    - Get notified
+    - Review notifications
+10. **Manage my account** (`ACCOUNT`)
+    - Change my password
+    - Set my room's visibility
+    - Manage 2FA
+    - Get my data
+    - Delete my account
+11. **Use the site my way** (`SITE`)
+    - Choose a language
+    - Install the app
+    - Read the legal pages
+
+# 3. User stories by release
+
+- **ID**: the code of the activity and a number. An ID never changes, even if the story moves to another release. The ID of a deleted story is not used again.
+- **Step**: the column of the map, written exactly as in §2.
+- **Done when**: what must work. It stays in this doc and is not copied to the board.
+
+## Release 1: v1, the four pages
+
+Each story applies to a member, unless stated otherwise.
+
+| ID | Step | Story | Done when |
+|---|---|---|---|
+| JOIN-1 | Sign up | As a new member, I want to sign up with my email and a password, so that I get my own room. | The form shows its errors next to each field. An email already used is refused. The room is created with the account. |
+| JOIN-2 | Log in | I want to log in with my email and password, so that I find my room again. | Wrong credentials show one message that does not say which field is wrong. |
+| JOIN-3 | Log out | I want to log out, so that nobody else uses my account on this device. | The session is deleted and the Welcome page opens. |
+| PROF-1 | Edit my info | I want to fill in and edit my profile, so that others know who I am. | The same page creates and edits the profile. |
+| PROF-2 | Manage my avatar | I want to upload or replace my avatar, so that others recognise me. | The type and size of the file are checked, and a preview is shown. |
+| PROF-3 | Manage my avatar | I want to remove my avatar, so that my picture is no longer shown. | The default avatar replaces it. |
+| ROOM-1 | Enter my room | I want to arrive in my room after logging in, so that I feel at home. | The room picture fills the page, with the site title and the menus on top. |
+| ROOM-3 | Move around | I want a side menu, so that I can reach every page without the picture. | It is folded on the room page and works on a phone. |
+| CONT-1 | Add a content | I want to add a content to one of the 7 categories, so that I share what I love. | The form shows the shared fields, then the fields of the category. Only the title is required. The form opens from the "Add content" button of the menu, and from nowhere in the room. |
+| CONT-2 | Attach a file | I want to attach a file to a content, so that others can see it. | A wrong type or a file too large is refused. The upload progress and a preview are shown. |
+| CONT-3 | Attach a file | I want to remove an attached file, so that I can correct a mistake. | The file is also deleted from the server. |
+
+## Release 2: core
+
+Each story applies to a member, unless stated otherwise.
+
+| ID | Step | Story | Done when |
+|---|---|---|---|
+| JOIN-4 | Log in | I want to log in with my 42 account, so that I don't need another password. | The first login creates the account and its room. Refusing access at 42 shows a clear message. An email that already has an account is not linked: a message asks to log in with the password. |
+| PROF-4 | See my profile | I want to see my profile page, so that I know what others see. | An Edit button leads to the edit page. |
+| ROOM-4 | Browse a category | I want to click an object in my room, so that I see the contents of its category. | Each of the 7 categories opens from its object and from the side menu. |
+| CONT-4 | Tag a content | I want to add my own tags to a content, so that it is easier to find. | Tags can be added and removed. |
+| CONT-5 | Tag a content | I want tags suggested by AI for my photos and paintings, so that I tag them faster. | The member keeps or removes each suggested tag. |
+| CONT-6 | Edit or delete a content | I want to edit a content, so that it stays correct. | The add form opens, already filled in. |
+| CONT-7 | Edit or delete a content | I want to delete a content, so that my room only shows what I like. | A confirmation is asked first. The attached file is deleted too. |
+| CONT-10 | Open a content | I want to open a content, so that I see all its details. | The page shows the shared fields, the fields of the category, the file and the tags. |
+| FIND-1 | Search everything | I want one search bar for rooms, members and contents, so that I find anything from one place. | The results only show what the member is allowed to see. |
+| FIND-2 | Filter and sort | I want to choose between rooms, members and contents, so that I only see what I look for. | An "Advanced search" button next to the bar opens the filters. |
+| FIND-3 | Filter and sort | I want to filter contents by category and tag, so that I narrow the results. | These filters only appear when contents are searched. |
+| FIND-4 | Filter and sort | I want to sort the results, so that the best ones come first. | Everything sorts by name. Contents also sort by date added, year and rating. |
+| FIND-5 | Browse the results | I want results split into pages, so that a long list stays readable. | The results have their own page. The filters are kept from one page to the next. |
+| VISIT-1 | Open a room | I want to open a public room or a friend's room, so that I discover what they love. | The owner's name is shown. A "friends only" room opens for accepted friends only. |
+| VISIT-3 | Look around | I want to browse the contents of the room I visit, so that I get to know its owner. | The room is read-only: nothing can be added, edited or deleted. |
+| VISIT-4 | See it live | I want to see who else is in the room, so that I don't feel alone. | The list updates when someone enters or leaves. |
+| VISIT-5 | See it live | I want new contents to appear while I visit, so that I always see the latest. | They appear without reloading the page. |
+| FRIEND-1 | View a member's profile | I want to view someone's profile, so that I decide to visit or befriend them. | It shows the avatar, the name, the online status and a link to the room. |
+| FRIEND-2 | Request a friend | I want to send a friend request, so that we can share our rooms. | Two members cannot have two requests at the same time. |
+| FRIEND-3 | Request a friend | I want to cancel a request I sent, so that I can change my mind. | Only a pending request can be cancelled. |
+| FRIEND-4 | Answer a request | I want to accept or decline a request, so that I choose who sees my friends-only room. | Requests received and sent are listed separately. |
+| FRIEND-5 | Follow my friends | I want to see my friends and who is online, so that I know who I can talk to. | The online status updates live. |
+| FRIEND-6 | Follow my friends | I want to remove a friend, so that they no longer see my friends-only room. | Both members lose the friendship at once. |
+| CHAT-1 | Exchange messages | I want to send messages to a friend and receive theirs live, so that we can talk. | Messages arrive without reloading the page. |
+| CHAT-2 | Read the history | I want to read our past messages, so that I can pick up the conversation. | The messages are still there after logging out and in again. |
+| ACCOUNT-1 | Change my password | I want to change my password, so that my account stays safe. | The current password is asked first. |
+| ACCOUNT-2 | Set my room's visibility | I want to make my room public, friends only or private, so that I choose who enters. | The change applies at once to the room, its contents and its files. |
+| SITE-1 | Read the legal pages | I want to read the Privacy Policy, so that I know how my data is used. | It is linked from the footer of every page, and opens without an account. |
+| SITE-2 | Read the legal pages | I want to read the Terms of Service, so that I know the rules. | It is linked from the footer of every page, and opens without an account. |
+
+## Release 3: buffer
+
+Each story applies to a member, unless stated otherwise.
+
+| ID | Step | Story | Done when |
+|---|---|---|---|
+| JOIN-5 | Log in | As a member with 2FA, I want to enter a code from my authenticator app, so that my password alone is not enough. | Nothing else is accessible until the code is accepted. |
+| JOIN-6 | Recover access | I want to choose a new password when I forgot mine, so that I don't lose my room. | A link is sent by email. It works once and expires. The page never says whether an email has an account. |
+| JOIN-7 | Recover access | As a member who lost their phone, I want to log in with a recovery code, so that I am not locked out. | Each code works once. |
+| PROF-5 | Edit my info | I want to know why a profile text is refused, so that I can correct it. | The reason given by the moderation AI is shown and the text stays in the form. |
+| CONT-8 | Add a content | I want to know why the text of a content is refused, so that I can correct it. | The reason given by the moderation AI is shown and the form stays filled in. |
+| CHAT-3 | Exchange messages | I want to know why a message is refused, so that I can rephrase it. | The message is not sent and its author is warned. |
+| NOTIF-1 | Get notified | I want live notifications, so that I don't miss what concerns me. | They appear without reloading the page. The team still has to agree on which actions notify whom. |
+| NOTIF-2 | Review notifications | I want to open the list of my notifications, so that I can catch up. | It opens from the bell icon. Each one links to what it is about. |
+| NOTIF-3 | Review notifications | I want to mark notifications as read, so that I only see what is new. | The number of unread notifications updates. |
+| ACCOUNT-3 | Manage 2FA | I want to turn on 2FA, so that my account is better protected. | The member scans a QR code, then enters a first code. 2FA is on only once that code is accepted. |
+| ACCOUNT-4 | Manage 2FA | I want recovery codes when I turn on 2FA, so that I can log in without my phone. | The codes are shown once, with a reminder to save them. |
+| ACCOUNT-5 | Manage 2FA | I want to turn off 2FA, so that I can change my phone or stop using it. | A valid code is asked first. |
+| ACCOUNT-6 | Get my data | I want to request a copy of my data, so that I know what the site keeps. | A popup says that an email was sent. The export starts only after the link in the email is opened. |
+| ACCOUNT-7 | Get my data | I want to download my data, so that I can keep it. | The page opened from the email gives the file, in a readable format. |
+| ACCOUNT-8 | Delete my account | I want to delete my account and my data, so that nothing about me stays on the site. | A popup says that an email was sent. The deletion starts only after the link in the email is opened. |
+| ACCOUNT-9 | Delete my account | As a former member, I want an email when my data is deleted, so that I am sure it is done. | The email is sent once the deletion is finished. |
+| SITE-3 | Choose a language | I want the site in English, French or Spanish, so that I read it comfortably. | The switcher is in the footer and the choice is remembered. |
+| SITE-4 | Install the app | I want to install the site as an app, so that I open it like any other app. | It installs from Chrome and opens in its own window. |
+| SITE-5 | Install the app | I want the installed app to open offline, so that I understand what is happening. | It says "No connection" and offers to try again. |
+
+## Release 4: if there is time
+
+Each story applies to a member, unless stated otherwise.
+
+| ID | Step | Story | Done when |
+|---|---|---|---|
+| ROOM-6 | Enter my room | I want to explore my room in 3D, so that it feels more real. | The same objects open the same pages as in 2D. |
+| ROOM-7 | Move around | I want a menu where the categories orbit like planets, so that browsing is more fun. | Each planet is a real link. The movement stops for members who prefer reduced motion. |
+| CONT-9 | Add a content | I want to create my own category in the treasure chest, so that I share other passions. | The category has a name and uses the shared fields. |
+| VISIT-6 | Open a room | As a visitor, I want to view a public room without an account, so that I can discover the site before joining. | Only public rooms open, in read-only mode. |
+
+# 4. How to draw the map
+
+## 4.1 Before drawing
+
+1. Ask which Figma team holds the board. The student plan is on the 42AI team: the personal team is limited to a few calls per month.
+2. Load the skills `figma-create-new-file`, `figma-use` and `figma-use-figjam`, with its references on sections, stickies, shapes, text, colors and positions.
+3. If a board already exists, read it with `get_figjam` and update it instead of creating a second one. Never delete a sticky that is not in this doc: it may come from a teammate. List it in your report.
+4. Otherwise, create a **FigJam** file named `Showcase Room - User Story Map`.
+
+## 4.2 What each element becomes
+
+| Element | FigJam node | Color | Text |
+|---|---|---|---|
+| Title | Text, at the top left | Default | `Showcase Room - User Story Map` |
+| Legend | Text and one sample of each element, to the right of the title | Same as the element | The name of the element |
+| Activity (§2) | Rectangle with text, as wide as all its steps | Blue | The name of the activity, without its code |
+| Step (§2) | Rectangle with text, 240 px wide | Light blue | The name of the step |
+| Release (§3) | Section, as wide as the whole map | 1: light green, 2: light yellow, 3: light orange, 4: light gray | `Release 1 - v1: the four pages`, and so on |
+| Story of a member | Square sticky | Yellow `#FFE299` | The ID on the first line, then the story |
+| Story of a visitor | Square sticky | Violet `#D3BDFF` | The ID on the first line, then the story |
+
+- The board is in English. Copy the texts word for word from the English version of this doc. Do not shorten, translate, add or merge stories.
+- Take the colors from the FigJam palettes of the skill. Hide the author on the stickies.
+- No arrows: the position gives the meaning.
+
+## 4.3 Layout
+
+```text
+Title                            Legend
+[ Activity 1                 ]  [ Activity 2        ]  ...
+[ Step ] [ Step ] [ Step ]      [ Step ] [ Step ]      ...
++- Release 1 -------------------------------------------+
+| story    story                 story                  |
+| story                          story                  |
++- Release 2 -------------------------------------------+
+|          story    story                 story         |
++-------------------------------------------------------+
+```
+
+- **Columns**: one per step, in the order of §2, from left to right. 240 px wide, 24 px between two steps, 72 px between two activities.
+- **Rows**: the activities, the steps, then releases 1 to 4 from top to bottom.
+- **Stories**: each one goes in the column of its step and in the section of its release. Several stories in the same place are stacked from top to bottom, in the order of their ID, 24 px apart.
+- **Empty places** stay empty: most steps have no story in some releases.
+- **Height of a release**: the tallest stack it holds, plus 64 px above and below. Stickies grow with their text: create them all, read their real height, then place them.
+- Inside a section, positions start from the corner of the section. Add the sticky to the section first, then set its position, so that it stays aligned with its step.
+
+Draw in this order: activities and steps, then one release at a time, then the title and the legend.
+
+## 4.4 Check the board
+
+Read the board again with `get_figjam`, and look at a screenshot of each release. The board is ready when:
+
+- [ ] It has 11 activities, 37 steps and 63 stories: 11 in release 1, 29 in release 2, 19 in release 3 and 4 in release 4.
+- [ ] Every ID of §3 is there exactly once.
+- [ ] Every sticky is under its step and inside its release.
+- [ ] No sticky overlaps another one or goes out of its section, and all texts are readable.
+
+Then give the link to the board, and report anything that is missing or different from this doc.
