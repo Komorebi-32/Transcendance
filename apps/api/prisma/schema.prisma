@@ -59,6 +59,8 @@ model User {
   /// Argon2id or bcrypt. Null for accounts that only use OAuth. Never returned, never logged.
   passwordHash String?   @map("password_hash")
   displayName  String    @map("display_name")
+  /// Up to 280 characters: BIO_MAX_LENGTH in @ft/shared
+  bio          String?   @db.VarChar(280)
   /// Null means the default avatar
   avatarFileId String?   @map("avatar_file_id") @db.Uuid
   createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
