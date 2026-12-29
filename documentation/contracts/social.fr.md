@@ -1,0 +1,34 @@
+[English](social.md) · **Français** (traduction : la version anglaise fait foi)
+
+# Contrats du groupe social
+
+_Responsable : groupe C, Social et docs (Amandine). Profils : Merve._
+
+Les schémas et les routes du groupe social. Vue d'ensemble de tous les contrats : [contracts.fr.md](../platform/contracts.fr.md).
+
+## Profil
+
+Défini une seule fois dans `packages/shared/src/social/profiles.ts` (issue #102), et utilisé par l'application web et par l'API. `ProfileSchema` est le profil **public** d'un membre : tout le monde peut le lire, donc il ne contient jamais l'e-mail ni le hash du mot de passe.
+
+| Champ | Valeur |
+| --- | --- |
+| `id` | l'id du membre |
+| `displayName` | texte |
+| `bio` | texte, 280 caractères au maximum (`BIO_MAX_LENGTH`), ou `null` |
+| `avatarFileId` | l'id de l'image, lue avec `GET /api/files/:id` ; `null` est l'avatar par défaut |
+
+## Routes
+
+### `GET /api/users/:id`
+
+Donne le profil public d'un membre. Code : `apps/api/src/modules/social/` (issue #102).
+
+- **Réponse :** `200` avec le profil, comme dans `ProfileSchema`.
+- **Qui peut le voir :** tout le monde.
+
+| Problème | Code d'erreur | Statut |
+| --- | --- | --- |
+| L'id n'est pas un UUID | `validation_failed` | 400 |
+| Aucun membre avec cet id | `not_found` | 404 |
+
+L'API lit seulement ces quatre colonnes de `users` (`PROFILE_COLUMNS`) : les colonnes privées ne quittent jamais la base de données.

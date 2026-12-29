@@ -34,6 +34,7 @@ After changing a shared file, rebuild it with `pnpm --filter @ft/shared build`. 
 | `notes.ts` _(example, temporary)_ | The example feature of [adding-a-feature.md](adding-a-feature.md): `Note`, `CreateNote`, `NotePage`. Removed with the example | Merve                                        | Nobody: not part of the product |
 | `enums.ts` _(Day 4)_              | `ContentType`, `RoomVisibility`, `FriendshipStatus`… mirrored from the database                                               | Merve creates it, each group owns its values | Everyone                        |
 | `content/*.ts` _(to come)_        | One Zod schema per content type (`details`)                                                                                   | Samira                                       | Benjamin, Amandine              |
+| `social/profiles.ts`              | The public profile of a member: `Profile`, `BIO_MAX_LENGTH`                                                                   | Merve                                        | Everyone                        |
 | `auth.ts` _(to come)_             | The logged-in user on a request                                                                                               | Benjamin                                     | Amandine, Samira                |
 
 Naming in every file: a Zod schema `XxxSchema` and its type `Xxx = z.infer<typeof XxxSchema>`.
