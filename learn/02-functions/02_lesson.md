@@ -268,10 +268,14 @@ const signal = controller.signal;
 It works on parameters too. From `upload.data.ts`:
 
 ```ts
-export async function uploadFile(file: File, { signal }: UploadOptions);
+export async function uploadFile(
+  file: File,
+  { signal, onProgress }: UploadOptions,
+): Promise<UploadedFile> { … }
 ```
 
-The second argument is an object with several properties; the function takes out only `signal`.
+The second argument is one object with two properties; the function takes out both, `signal` and
+`onProgress`, as if they were separate parameters. The order doesn't matter: the names do.
 And at the top of almost every React component:
 
 ```ts

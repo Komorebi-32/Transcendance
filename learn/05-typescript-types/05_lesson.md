@@ -45,10 +45,13 @@ interface UploadFieldProps {
   upload: (file: File, options: UploadOptions) => Promise<UploadedFile>;
   /** Deletes the uploaded file. */
   remove: (id: string) => Promise<void>;
+  /** Called with the file's id once it is uploaded, and with undefined once it is removed. */
+  onChange?: (fileId: string | undefined) => void;
 }
 ```
 
-Every page that uses `<UploadField>` must give these five things, with these types. The
+Every page that uses `<UploadField>` must give the first five things, with these types. The last
+one, `onChange?`, has a `?`: it's optional, as section 3 explains. The
 `/** … */` comments document each property: VS Code shows them when you hover over the property,
 wherever it's used.
 
@@ -99,6 +102,13 @@ member.avatarUrl?.length ?? 0; // fine: Module 01's tools
 
 `UploadField.tsx` has one in its state: `{ step: 'done'; file: File; id: string; previewUrl?: string }`.
 A PDF has no preview, so there's no `previewUrl`.
+
+A property that holds a function can be optional too, like `onChange?` in `UploadFieldProps`
+(section 1). The page may not have given it, so `UploadField.tsx` calls it with `?.`:
+
+```ts
+onChange?.(id); // calls onChange if the page gave one, otherwise does nothing
+```
 
 Same idea for function parameters (Module 02): `language?: string`.
 
