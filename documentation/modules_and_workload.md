@@ -4,11 +4,11 @@
 
 The modules we chose for the project and the estimated workload, for a team of 4. The analysis of every possible module (and why the others were not chosen) is in [modules_analysis.md](modules_analysis.md).
 
-Sources: `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.md](modules_analysis.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, Nov 10 2026). Last update: Dec 10 2026.
+Sources: `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.md](modules_analysis.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, Nov 10 2026). Last update: Dec 11 2026.
 
 # Modules and workload
 
-Goal: reach the **14 required points** (Major = 2, Minor = 1) with modules that fit our idea, a **showcase room** where each member shares books, films, music, photos, games and paintings through clickable objects in a cosy 2D pixel-art room. On top of that, we plan **7 buffer points**: they protect the 14 if a module fails at evaluation, and they earn the bonus (5 points at most).
+Goal: reach the **14 required points** (Major = 2, Minor = 1) with modules that fit our idea, a **showcase room** where each member shares books, films, music, photos, games and paintings through clickable objects in a cosy room, drawn as one 2D picture. On top of that, we plan **7 buffer points**: they protect the 14 if a module fails at evaluation, and they earn the bonus (5 points at most).
 
 ## 1. How to read the estimates
 
@@ -29,7 +29,7 @@ Goal: reach the **14 required points** (Major = 2, Minor = 1) with modules that 
 | ORM | Minor | 1 | 1-2 | 1.5 | Database access through typed models |
 | File upload and management | Minor | 1 | 4-6 | 5 | Photos and artworks: validation on both sides, access control, preview, progress, delete |
 | OAuth 2.0 | Minor | 1 | 1-3 | 2 | Login with 42 (or Google, GitHub) |
-| Custom design system | Minor | 1 | 4-6 | 5 | The cosy pixel-art identity: 10+ reusable components, palette, typography, icons |
+| Custom design system | Minor | 1 | 4-6 | 5 | The visual identity of the site: 10+ reusable components, palette, typography, icons |
 | Advanced search | Minor | 1 | 3-4 | 3.5 | Find rooms, members and items by category or tag, with filters, sorting and pagination |
 | Image recognition and tagging | Minor | 1 | 3-5 | 4 | Automatic tags on uploaded photos and paintings, which feed the search |
 | **Total** | | **14** | **36-56** | **46** | |
@@ -165,7 +165,7 @@ About **20.75 p-days (≈ 125 h) per person** on average, but the groups are not
 - **Notification scope.** The wording says "all creation, update, and deletion actions". Agree the exact scope with the evaluators' reading in mind before building it.
 - **Bonus conditions.** Bonus points only count once the 14 points are validated, and each extra module needs a README justification and real product value (§3).
 - **Custom modules can be refused** with 0 points. None is in the plan.
-- **2D art cost.** The proposal says 2D needs good artwork to avoid looking like a plain gallery. Budget time for the room illustration (not in the estimates).
+- **2D art cost.** The proposal says 2D needs good artwork to avoid looking like a plain gallery. Budget time for the room picture (not in the estimates). We generate it in four styles and pick one (see [front.md](front.md) §3).
 - **A fixed room is thin on its own.** With no placeable objects, the depth of the product comes from the contents: well-modelled types and attributes, the media integration, search and tags. Invest there.
 - **Multi-user demo without a layout conflict story.** Show concurrency another way: unique constraints on sign-ups and friend requests, and two users adding contents or sending chat messages at the same time while a visitor sees live updates and notifications.
 - **The stretch must not eat the plan.** The 3D room, the galaxy menu and the treasure chest only start once the core modules are demo-ready.

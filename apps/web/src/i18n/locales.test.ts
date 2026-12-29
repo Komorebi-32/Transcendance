@@ -32,16 +32,20 @@ function readKeys(tree: object, prefix = '', keys = new Map<string, KeyInfo>()) 
       continue;
     }
     if (typeof value !== 'string') throw new Error(`${path}: translations must be strings`);
-
-    const plural = PLURAL_SUFFIX.exec(path);
-    const key = plural ? path.slice(0, plural.index) : path;
-    const info = keys.get(key) ?? { plurals: new Set(), variables: new Set(), hasEmpty: false };
-    if (plural?.[1]) info.plurals.add(plural[1]);
-    for (const match of value.matchAll(VARIABLE)) if (match[1]) info.variables.add(match[1]);
-    if (value.trim() === '') info.hasEmpty = true;
-    keys.set(key, info);
+    addForm(keys, path, value);
   }
   return keys;
+}
+
+/** Records one translated text under its key: `a.b_one` is a plural form of `a.b`. */
+function addForm(keys: Map<string, KeyInfo>, path: string, text: string) {
+  const plural = PLURAL_SUFFIX.exec(path);
+  const key = plural ? path.slice(0, plural.index) : path;
+  const info = keys.get(key) ?? { plurals: new Set(), variables: new Set(), hasEmpty: false };
+  if (plural?.[1]) info.plurals.add(plural[1]);
+  for (const match of text.matchAll(VARIABLE)) if (match[1]) info.variables.add(match[1]);
+  if (text.trim() === '') info.hasEmpty = true;
+  keys.set(key, info);
 }
 
 const sorted = (values: Iterable<string>) => [...values].sort();

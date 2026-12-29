@@ -11,6 +11,7 @@ Numérote-les dans l'ordre et ne réécris jamais une fiche acceptée : si une d
 | [0002](0002-orm-prisma.fr.md)               | Prisma comme ORM                                     | Acceptée |
 | [0003](0003-ids-and-timestamps.fr.md)       | Ids UUID, `timestamptz`, chaînes ISO, enums Postgres | Acceptée |
 | [0004](0004-docker-stack.fr.md)             | Stack Docker : trois services, nginx en frontal      | Acceptée |
+| [0005](0005-Socket-IO.fr.md)                | Socket.IO pour la communication en temps réel        | Acceptée |
 
 ## Modèle
 

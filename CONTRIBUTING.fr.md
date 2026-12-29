@@ -231,6 +231,7 @@ Fais la review sous un jour ouvré, pour que les branches restent courtes. Avant
 - [ ] Aucun identifiant dans le code : ils restent dans `.env`, et les nouvelles variables sont ajoutées à `.env.example` (p. 9).
 - [ ] Le texte de l'interface passe par l'i18n, jamais en dur.
 - [ ] Un changement de schéma arrive avec sa migration.
+- [ ] Le code suit [clean-code.fr.md](documentation/clean-code.fr.md) : des noms clairs, un but par fonction, aucun nouveau warning de lint.
 - [ ] Tu comprends assez le code pour l'expliquer à l'évaluation. Sinon, demande dans la review : c'est à ça que servent les reviews.
 - [ ] Le titre suit le §3.
 

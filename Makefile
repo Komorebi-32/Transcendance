@@ -40,7 +40,7 @@ seed: db ## Fill the database with demo data (safe to run twice)
 dev: db ## Local development: the database in Docker, the apps with reload
 	pnpm dev
 
-clean: ## Stop everything and delete the volumes: database data and certificate
+clean: ## Stop everything and delete the volumes: database data, certificate and uploaded files
 	$(COMPOSE) down --volumes --remove-orphans
 
 re: clean up

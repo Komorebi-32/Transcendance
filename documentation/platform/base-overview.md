@@ -224,17 +224,20 @@ The full example, layer by layer: [adding-a-feature.md](adding-a-feature.md).
 
 One command (`make`) starts three services. Only the proxy is published on the host; the reasons are in [decision 0004](../decisions/0004-docker-stack.md).
 
-| File                                | Role                                                                                                                                                                                                                                                                                                  |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `docker-compose.yml`                | The services `db` (Postgres 18), `api` and `proxy`, their volumes, and the startup order through healthchecks: db → api → proxy.                                                                                                                                                                      |
-| `apps/api/Dockerfile`               | Two stages: build the API with pnpm, then run only `dist/` and production dependencies (`pnpm deploy`) as the non-root `node` user.                                                                                                                                                                   |
-| `infra/proxy/Dockerfile`            | Two stages: build the React app, then nginx serves `dist/`.                                                                                                                                                                                                                                           |
-| `infra/proxy/default.conf.template` | nginx config: HTTP → HTTPS redirect, `/api` and `/socket.io` to the API, `index.html` for client-side routes, cache headers (browsers check `index.html` on every visit, so nobody keeps an old build; fingerprinted files in `/assets/` are kept for a year). `${HTTPS_PORT}` is filled in at start. |
-| `infra/proxy/30-generate-cert.sh`   | Creates a self-signed certificate on first start, kept in the `certs` volume.                                                                                                                                                                                                                         |
-| `infra/proxy/31-ipv6-fallback.sh`   | Removes the IPv6 `listen` lines on kernels without IPv6.                                                                                                                                                                                                                                              |
-| `.env.example`                      | Every variable the stack needs; `make` copies it to `.env` on the first run.                                                                                                                                                                                                                          |
-| `.dockerignore`                     | Keeps `node_modules`, builds, docs and secrets out of the images.                                                                                                                                                                                                                                     |
-| `Makefile`                          | Shortcuts: `make`, `make ps`, `make logs`, `make down`, `make db`, `make clean`, `make re`.                                                                                                                                                                                                           |
+| File                 | Role                                                                                                                                                                                                                |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docker-compose.yml` | The services `db` (Postgres 18), `api` and `proxy`, their volumes (`db-data`, `certs`, and `uploads` for uploaded files, on `/app/uploads` in `api`), and the startup order through healthchecks: db → api → proxy. |
+
+                                                                              |
+
+| `apps/api/Dockerfile` | Two stages: build the API with pnpm, then run only `dist/` and production dependencies (`pnpm deploy`) as the non-root `node` user. |
+| `infra/proxy/Dockerfile` | Two stages: build the React app, then nginx serves `dist/`. |
+| `infra/proxy/default.conf.template` | nginx config: HTTP → HTTPS redirect, `/api` and `/socket.io` to the API, `index.html` for client-side routes, cache headers (browsers check `index.html` on every visit, so nobody keeps an old build; fingerprinted files in `/assets/` are kept for a year), and an 11 MB body limit on `/api/` for uploads (10 MB files + the form), answered with a `payload_too_large` ApiError beyond it. `${HTTPS_PORT}` is filled in at start. |
+| `infra/proxy/30-generate-cert.sh` | Creates a self-signed certificate on first start, kept in the `certs` volume. |
+| `infra/proxy/31-ipv6-fallback.sh` | Removes the IPv6 `listen` lines on kernels without IPv6. |
+| `.env.example` | Every variable the stack needs; `make` copies it to `.env` on the first run. |
+| `.dockerignore` | Keeps `node_modules`, builds, docs and secrets out of the images. |
+| `Makefile` | Shortcuts: `make`, `make ps`, `make logs`, `make down`, `make db`, `make clean`, `make re`. |
 
 ---
 

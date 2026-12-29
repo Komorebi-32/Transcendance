@@ -11,6 +11,7 @@ Number them in order and never rewrite an accepted one: if a decision changes, w
 | [0002](0002-orm-prisma.md)               | Prisma as the ORM                                    | Accepted |
 | [0003](0003-ids-and-timestamps.md)       | UUID ids, `timestamptz`, ISO strings, Postgres enums | Accepted |
 | [0004](0004-docker-stack.md)             | Docker stack: three services, nginx in front         | Accepted |
+| [0005](0005-Socket-IO.md)                | Socket.IO for real-time communication                | Accepted |
 
 ## Template
 

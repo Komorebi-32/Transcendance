@@ -23,6 +23,9 @@ server {
 
     # REST API → the api service ("api" is its name on the Docker network)
     location /api/ {
+        # nginx refuses bodies over 1 MB by default. Uploads go up to FILE_MAX_SIZE
+        # (10 MB, in @ft/shared) plus the form around the file: the API checks the exact limit.
+        client_max_body_size 11m;
         proxy_pass http://api:3000;
         proxy_set_header Host              $host;
         proxy_set_header X-Real-IP         $remote_addr;
@@ -42,6 +45,14 @@ server {
         proxy_read_timeout 1h;
     }
 
+    # A body over the limit is refused here, before the API sees it: answer in the shared
+    # ApiError format, so the web app shows "This file is too large" like for the API's own 413.
+    error_page 413 = @payload_too_large;
+    location @payload_too_large {
+        default_type application/json;
+        return 413 '{"statusCode":413,"code":"payload_too_large","message":"Request body too large"}';
+    }
+    
     # React app: built files, and index.html for any other path
     # so client-side routes like /rooms/42 survive a page reload
     root  /usr/share/nginx/html;

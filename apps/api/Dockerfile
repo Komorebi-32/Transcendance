@@ -33,6 +33,9 @@ RUN apk add --no-cache openssl
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build --chown=node:node /out ./
+# Uploaded files: the uploads volume is mounted here. Created as root, then given to
+# node, because the API runs as node and can't create folders in /app (owned by root).
+RUN mkdir -p /app/uploads && chown node:node /app/uploads
 USER node
 EXPOSE 3000
 # Apply pending migrations, then start the API                            

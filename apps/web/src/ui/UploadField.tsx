@@ -25,6 +25,8 @@ interface UploadFieldProps {
   upload: (file: File, options: UploadOptions) => Promise<UploadedFile>;
   /** Deletes the uploaded file. */
   remove: (id: string) => Promise<void>;
+  /** Called with the file's id once it is uploaded, and with undefined once it is removed. */
+  onChange?: (fileId: string | undefined) => void;
 }
 
 type State =
@@ -36,7 +38,7 @@ type State =
  * One file to upload: a drop zone, then the progress, then a card with a preview
  * and a Remove button. Figma: Components > Upload field.
  */
-export function UploadField({ label, hint, accept, upload, remove }: UploadFieldProps) {
+export function UploadField({ label, hint, accept, upload, remove, onChange }: UploadFieldProps) {
   const { t, i18n } = useTranslation(['content', 'errors']);
   const [state, setState] = useState<State>({ step: 'empty' });
   const [error, setError] = useState<ReturnType<typeof errorMessageKey>>();
@@ -69,6 +71,7 @@ export function UploadField({ label, hint, accept, upload, remove }: UploadField
       const isImage = file.type.startsWith('image/');
       const previewUrl = isImage ? URL.createObjectURL(file) : undefined;
       setState({ step: 'done', file, id, previewUrl });
+      onChange?.(id);
     } catch (error) {
       if (signal.aborted) return;
       setState({ step: 'empty', focus: true });
@@ -82,6 +85,7 @@ export function UploadField({ label, hint, accept, upload, remove }: UploadField
     try {
       await remove(id);
       setState({ step: 'empty', focus: true }); // the Remove button is gone: keep the keyboard here
+      onChange?.(undefined);
     } catch (error) {
       setError(errorMessageKey(error));
     } finally {

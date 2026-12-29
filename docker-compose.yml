@@ -30,6 +30,10 @@ services:
     environment:
       # Built from the db values above, so the password lives in one place (.env)
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      # Where the API saves uploaded files: the uploads volume below
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - uploads:/app/uploads # kept across restarts and rebuilds; deleted by make clean
     depends_on:
       db:
         condition: service_healthy
@@ -60,3 +64,4 @@ services:
 volumes:
   db-data:
   certs:
+  uploads:

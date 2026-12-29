@@ -34,3 +34,4 @@ Three services in `docker-compose.yml`, started with `make`:
 - Image names are fully qualified (`docker.io/library/…`) so Podman never has to ask which registry to use.
 - Postgres 18 mounts its volume at `/var/lib/postgresql`, not `/var/lib/postgresql/data` as older versions did.
 - Group D adds the `uploads` volume with the file upload module.
+  _Update 2026-12-16: group A (Merve) added it in #39, because it also needs a change in the API image (the folder must belong to the `node` user)._

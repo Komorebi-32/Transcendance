@@ -1,0 +1,29 @@
+.icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+/* Interface icons: the SVG is a mask, filled with the text color */
+.icon--mono {
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+/* High contrast mode replaces backgrounds: keep the icon the color of the text */
+@media (forced-colors: active) {
+  .icon--mono {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/* Glossy icons: 128 px pictures shown at 32 px, sharp on high-density screens */
+.icon--glossy {
+  width: 32px;
+  height: 32px;
+}
