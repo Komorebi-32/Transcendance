@@ -32,3 +32,18 @@ Gives the public profile of one member. Code: `apps/api/src/modules/social/` (is
 | No member with this id | `not_found` | 404 |
 
 The API reads only these four columns of `users` (`PROFILE_COLUMNS`): the private ones never leave the database.
+
+
+### `PATCH /api/users/me`
+
+Changes the member's own profile. Code: `apps/api/src/modules/social/` (issue #104).
+
+- **Request:** JSON, checked with `UpdateProfileSchema`. Send only the fields to change: `displayName` (1 to 50 characters, `DISPLAY_NAME_MAX_LENGTH`), `bio`, `avatarFileId`. `null` removes the bio or the avatar. Any other field, such as `email`, is ignored.
+- **Avatar:** send the picture first with `POST /api/files`, then give its id.
+- **Response:** `200` with the new profile, as in `ProfileSchema`.
+- **Whose profile:** the member who sends the request. Until login exists, the demo member Ada (`make seed`).
+
+| Problem | Error code | Status |
+| --- | --- | --- |
+| A field breaks `UpdateProfileSchema` | `validation_failed` | 400 |
+| `avatarFileId` is not an image of the member | `validation_failed` | 400 |
