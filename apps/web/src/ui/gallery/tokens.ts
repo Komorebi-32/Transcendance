@@ -60,6 +60,10 @@ export const colorGroups = [
       '--color-border-brand',
     ],
   },
+  {
+    title: 'Status',
+    tokens: ['--color-status-online'],
+  },
 ];
 
 export const fontFamilies = ['--font-display-family', '--font-body-family'];

@@ -106,7 +106,7 @@ erDiagram
 
 | Table | Champs principaux |
 |---|---|
-| `users` | `id` (UUID), `email` (unique), `password_hash`, `display_name`, `avatar_file_id` |
+| `users` | `id` (UUID), `email` (unique), `password_hash`, `display_name`, `bio`, `avatar_file_id` |
 | `oauth_accounts` | `user_id`, `provider`, `provider_user_id` |
 | `sessions` | `user_id`, `expires_at` |
 | `rooms` | `owner_id` (unique), `slug` (unique), `title`, `visibility` (publique, amis seulement ou privée) |
@@ -148,7 +148,7 @@ Le sujet demande 14 points. Nous en prévoyons 21 : les 7 points en plus protèg
 | Frameworks, front et back | Majeur | 2 | Une structure commune pour cinq personnes | Merve | Base prête |
 | Temps réel | Majeur | 2 | Voir les nouveaux contenus et les messages en direct | Amandine | En cours |
 | Interactions entre membres | Majeur | 2 | Le chat, les profils et les amis sont au cœur du partage | Amandine | Prévu |
-| Gestion standard des utilisateurs | Majeur | 2 | Chaque membre a besoin d'un profil et d'un avatar | Amandine | Prévu |
+| Gestion standard des utilisateurs | Majeur | 2 | Chaque membre a besoin d'un profil et d'un avatar | Merve, Amandine | En cours |
 | ORM | Mineur | 1 | Un accès typé et sûr à la base de données | Merve | Base prête |
 | Envoi de fichiers | Mineur | 1 | Partager des photos et des œuvres | Samira | En cours |
 | OAuth 2.0 | Mineur | 1 | Se connecter vite avec un compte 42 | Benjamin | Prévu |

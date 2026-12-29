@@ -14,7 +14,7 @@ import { RouteErrorPage } from './pages/RouteErrorPage';
 /**
  * Every page of the app. Owner: Merve (platform).
  * Groups don't edit this file: each adds its pages to features/<area>/routes.tsx.
- * kitRoutes, the toolkit gallery page for dev purposes, is added in ui/gallery/routes.tsx.
+ * The design system does the same in ui/gallery/routes.tsx: /kit stays in every build, for evaluators.
  */
 export const routes: RouteObject[] = [
   {
@@ -32,7 +32,7 @@ export const routes: RouteObject[] = [
           ...socialRoutes,
           ...contentRoutes,
           ...notesRoutes, // EXAMPLE feature, temporary (adding-a-feature.md)
-          ...kitRoutes, // /kit, the toolkit gallery: not a group's page, so added here
+          ...kitRoutes, // /kit, the design system gallery
           { path: '*', element: <NotFoundPage /> },
         ],
       },

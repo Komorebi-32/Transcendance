@@ -34,6 +34,7 @@ Après avoir modifié un fichier partagé, recompile-le avec `pnpm --filter @ft/
 | `notes.ts` _(exemple, temporaire)_ | La fonctionnalité d'exemple d'[adding-a-feature.fr.md](adding-a-feature.fr.md) : `Note`, `CreateNote`, `NotePage`. Retiré avec l'exemple | Merve                                                  | Personne : hors du produit |
 | `enums.ts` _(jour 4)_              | `ContentType`, `RoomVisibility`, `FriendshipStatus`… reflets de la base de données                                                       | Merve le crée, chaque groupe est maître de ses valeurs | Tout le monde              |
 | `content/*.ts` _(à venir)_         | Un schéma Zod par type de contenu (`details`)                                                                                            | Samira                                                 | Benjamin, Amandine         |
+| `social/profiles.ts`               | Le profil public d'un membre : `Profile`, `BIO_MAX_LENGTH`                                                                               | Merve                                                  | Tout le monde              |
 | `auth.ts` _(à venir)_              | L'utilisateur connecté d'une requête                                                                                                     | Benjamin                                               | Amandine, Samira           |
 
 Nommage dans tous les fichiers : un schéma Zod `XxxSchema` et son type `Xxx = z.infer<typeof XxxSchema>`.

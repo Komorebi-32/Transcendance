@@ -1,4 +1,5 @@
-import { useId, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { Card } from '../card/Card';
 import './form-card.css';
 
 type FormCardProps = {
@@ -8,20 +9,11 @@ type FormCardProps = {
   children: ReactNode;
 };
 
-/**
- * Renders a form in a card under a title bar (Figma: Card header; layout of `forms.png`).
- *
- * TEMPORARY until the Card of step 6 (#59) exists: the title bar then moves to `CardHeader`.
- */
+/** Renders a form in a card under a title bar (layout of `forms.png`). */
 export function FormCard({ title, children }: FormCardProps) {
-  const titleId = useId();
-
   return (
-    <section className="form-card" aria-labelledby={titleId}>
-      <h2 id={titleId} className="form-card__title">
-        {title}
-      </h2>
-      <div className="form-card__body">{children}</div>
-    </section>
+    <Card title={title}>
+      <div className="form-card">{children}</div>
+    </Card>
   );
 }

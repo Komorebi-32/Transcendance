@@ -50,6 +50,9 @@
   --color-border-error: #b5341c;
   --color-border-brand: #793316;
 
+  /* Status */
+  --color-status-online: #5a7a2e; /* the dot on the avatar of an online member */
+
   /* Spacing */
   --space-2xs: 2px;
   --space-xs: 4px;
