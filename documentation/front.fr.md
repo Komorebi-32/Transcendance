@@ -32,7 +32,6 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 
 - L'image de la pièce suit la mise en page du brouillon dessiné à la main (§3.1).
 - On génère une image de la pièce par style : pixel art, illustration lo-fi, rendu 3D et briques de jeu, puis on en choisit une. Le pixel art, choisi le 24 nov., devient l'un des quatre (§3.2).
-- La machine à écrire posée sur le bureau est le hotspot de la page Ajout d'un contenu (§3.1).
 - Quel que soit son style, la pièce est un lieu douillet et chaleureux pour une séance de cocooning en hiver : une palette chaude, le soleil à travers la fenêtre et le feu dans la cheminée (§3.1). Le design system prend ensuite ses couleurs dans les tons de l'image choisie (§3.2).
 - Un chat noir et une vue sur un lac et des montagnes s'ajoutent au brouillon (§3.1).
 - La bibliothèque change d'ordre par rapport au brouillon : des livres sur les deux étagères du haut, les films sur la 3e, les jeux vidéo sur la 4e (§3.1).
@@ -50,6 +49,10 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 
 - L'image de la pièce est celle en briques de jeu : `design/prototypes/showcase_room/lego_v2.png` (§3.2).
 - Le design system est le prototype Toy bricks room : https://www.figma.com/design/8y3gcvJmxqYaaiKc65vmYI (§6). Il met fin à la comparaison de prototypes décidée le 9 déc.
+
+**Décisions (29 déc.)**
+
+- Les membres ajoutent un contenu uniquement avec le bouton « Ajouter un contenu » du menu (§4). Dans la pièce, ils ne font que parcourir les contenus.
 
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
@@ -155,7 +158,7 @@ Deux éléments ne sont pas dessinés dans le croquis et s'ajoutent dans l'image
 | Sol, à gauche du bureau | Une chaise de bureau vintage | Aucune |
 | Mur du fond, au centre droit | Une grande fenêtre à deux battants, avec les poignées au milieu, 8 carreaux (4 × 2). Une tringle en haut, un rideau rassemblé à droite. Par les carreaux : un lac, avec des montagnes enneigées au loin. Une guirlande lumineuse entoure la fenêtre | Aucune : c'est la source de lumière |
 | Sous la fenêtre, à gauche | Un bureau en bois : un espace pour les jambes à gauche, une colonne de trois tiroirs à droite, une rangée de tiroirs sous le plateau | Aucune |
-| Sur le bureau, au milieu, devant | Une machine à écrire avec une feuille | Ajout d'un contenu (§5), pas une catégorie |
+| Sur le bureau, au milieu, devant | Une machine à écrire avec une feuille | Aucune |
 | Sur le bureau, autour de la machine à écrire | Au fond, près du mur : un pot à crayons à gauche, et à droite une lampe vintage à abat-jour frangé (son modèle est `lamp.jpeg`, sans le câble). Devant, juste à droite de la machine à écrire : une tasse de thé chaud | Aucune |
 | À droite du bureau | La chaîne hi-fi : une platine vinyle posée sur un grand meuble rempli de vinyles, entre deux enceintes sur de petits socles | Musique |
 | Bord droit, deux étagères du haut | Une grande bibliothèque vue de face, du sol jusqu'aux trois quarts environ de la hauteur de l'image, avec une fleur en pot dessus. Étagère du haut et 2e étagère : des rangées complètes de livres | Livres (une seule zone pour les deux étagères) |
@@ -164,14 +167,14 @@ Deux éléments ne sont pas dessinés dans le croquis et s'ajoutent dans l'image
 | Bibliothèque, en bas, au niveau du sol | Un coffre au trésor : couvercle bombé, planches de bois, une serrure | Coffre au trésor, après les modules (§4) |
 | Sol, en bas à droite | Un second tapis à motifs, aux mêmes couleurs chaudes | Aucune |
 
-Chacune des 7 catégories a un objet. La machine à écrire ouvre la page Ajout d'un contenu, et le coffre attend son hotspot (§4). En mode visiteur, la machine à écrire n'est pas cliquable : les visiteurs n'ajoutent pas de contenus (§5).
+Chacune des 7 catégories a un objet. Le coffre attend son hotspot (§4).
 
 **Règles pour chaque image de la pièce**
 - Même mise en page dans tous les styles : seul le style change, pour ne comparer que les styles.
 - Format paysage 16:9, la forme de la plupart des écrans d'ordinateur. Le croquis est déjà à ce format.
 - Les deux coins du haut restent calmes : le titre du site et le menu latéral replié couvrent le coin en haut à gauche, le menu d'icônes celui en haut à droite (§4). Aucun objet cliquable dessous.
 - Un seul angle de caméra pour toute la pièce (§3.3).
-- Chaque objet cliquable (les 7 objets de catégorie et la machine à écrire) est entièrement visible : rien ne se tient devant, ni le chat ni la chaise, et il ne chevauche aucun autre, pour avoir sa propre zone cliquable. La bibliothèque porte trois zones : les livres (les deux étagères du haut), les films et les jeux vidéo. Elles doivent être bien séparées.
+- Chaque objet cliquable (les 7 objets de catégorie) est entièrement visible : rien ne se tient devant, ni le chat ni la chaise, et il ne chevauche aucun autre, pour avoir sa propre zone cliquable. La bibliothèque porte trois zones : les livres (les deux étagères du haut), les films et les jeux vidéo. Elles doivent être bien séparées.
 - Pas de logo, pas de nom de marque, pas de personnage protégé. Le brouillon cite Mario et Luigi : l'image montre à la place des figurines génériques. La console portable peut ressembler à une Game Boy, sans son logo ni son nom. Les dos des livres et les boîtiers de DVD restent vierges.
 
 ### 3.2 Styles : un prototype par style
@@ -228,7 +231,7 @@ Points d'attention :
 
 Décision (10 déc.) : un seul menu latéral mène à toutes les pages du site. C'est le même composant sur toutes les pages sauf l'accueil : déplié à gauche, sous l'en-tête, sur la plupart des pages (mise en page au §6.1), et replié dans le coin en haut à gauche de la page de la pièce, pour que la pièce garde tout l'écran tant que le membre ne l'ouvre pas.
 
-- Il contient les 7 catégories (livres, films, musique, méditation, photographie, jeux vidéo, peintures), puis les autres pages du §5 (recherche, amis et chat, profil, paramètres du compte...). Les catégories sont générées à partir de la liste des hotspots, donc la pièce et le menu affichent toujours les mêmes. Le coffre au trésor n'est pas dans le MVP (voir plus bas).
+- Il contient le bouton « Ajouter un contenu », seul moyen d'ajouter un contenu, les 7 catégories (livres, films, musique, méditation, photographie, jeux vidéo, peintures), puis les autres pages du §5 (recherche, amis et chat, profil, paramètres du compte...). Les catégories sont générées à partir de la liste des hotspots, donc la pièce et le menu affichent toujours les mêmes. Le coffre au trésor n'est pas dans le MVP (voir plus bas).
 - Un simple `<nav>` avec des listes de liens : il marche au clavier et avec les lecteurs d'écran sans effort supplémentaire.
 - C'est la navigation principale sur téléphone, où l'image de la pièce devient petite. Sur les grands écrans, la pièce est une façon plus riche d'atteindre les catégories, et le menu latéral garantit qu'aucune page n'est accessible uniquement en cliquant sur l'image.
 - Sur la page de la pièce, il répète certains liens du menu d'icônes (recherche, amis et chat). Ce n'est pas un problème : les icônes sont des raccourcis.
