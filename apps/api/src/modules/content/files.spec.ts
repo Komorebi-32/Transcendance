@@ -23,8 +23,8 @@ const ADA = { id: '0193b5d4-0000-7000-8000-00000000ada0', email: 'ada@example.co
 /** Another member, whose room visibility changes from test to test. */
 const BAO = '0193b5d4-0000-7000-8000-000000000ba0';
 
-/** A visibility for Bao's room, and whether Ada is Bao's friend. */
-const world = { visibility: 'public', friends: false };
+/** A visibility for Bao's room, whether Ada is Bao's friend, and Bao's avatar. */
+const world = { visibility: 'public', friends: false, avatarFileId: '' };
 
 /** One row of the files table, as the service writes it. */
 interface FileRow {
@@ -42,6 +42,8 @@ function fakePrisma(rows: FileRow[]) {
     user: {
       findUnique: async ({ where }: { where: { email: string } }) =>
         where.email === ADA.email ? ADA : null,
+      count: async ({ where }: { where: { avatarFileId: string } }) =>
+        where.avatarFileId === world.avatarFileId ? 1 : 0,
     },
     file: {
       create: async ({ data }: { data: Omit<FileRow, 'id'> }) => {
@@ -106,7 +108,7 @@ describe('/api/files', () => {
   beforeEach(async () => {
     rows.splice(0, rows.length);
     await rm(dir, { recursive: true, force: true });
-    Object.assign(world, { visibility: 'public', friends: false });
+    Object.assign(world, { visibility: 'public', friends: false, avatarFileId: '' });
   });
 
   /** Sends one file the way the upload field does: a form with a "file" part. */
@@ -191,6 +193,12 @@ describe('/api/files', () => {
     const res = await fetch(`${url}/${await stored(BAO)}`);
     expect(res.status).toBe(403);
     expect(ApiErrorSchema.parse(await res.json()).code).toBe('forbidden');
+  });
+
+  it('shows an avatar to everyone, even when the room is private', async () => {
+    world.visibility = 'private';
+    world.avatarFileId = await stored(BAO);
+    expect((await fetch(`${url}/${world.avatarFileId}`)).status).toBe(200);
   });
 
   it('lets only friends see a file of a friends-only room', async () => {

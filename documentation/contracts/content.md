@@ -91,7 +91,7 @@ Through the proxy (https://localhost:8443), nginx accepts requests up to 11 MB o
 Sends one file back, so a page can show it. Code: `apps/api/src/modules/content/` (sub-issue #33).
 
 - **Response:** `200` with the file itself, its type in `Content-Type` (`image/png`, `image/jpeg` or `application/pdf`).
-- **Who may see it:** a file follows the visibility of its owner's room. The owner always sees it; for a `public` room, everyone; for a `friends_only` room, accepted friends only; for a `private` room, nobody else. Until login exists, the viewer is the demo member Ada.
+- **Who may see it:** a file follows the visibility of its owner's room. The owner always sees it; for a `public` room, everyone; for a `friends_only` room, accepted friends only; for a `private` room, nobody else. One exception: a member's avatar is visible to everyone, whatever the room. Until login exists, the viewer is the demo member Ada.
 
 | Problem                               | Error code          | Status |
 | ------------------------------------- | ------------------- | ------ |

@@ -32,3 +32,17 @@ Donne le profil public d'un membre. Code : `apps/api/src/modules/social/` (issue
 | Aucun membre avec cet id | `not_found` | 404 |
 
 L'API lit seulement ces quatre colonnes de `users` (`PROFILE_COLUMNS`) : les colonnes privées ne quittent jamais la base de données.
+
+### `PATCH /api/users/me`
+
+Modifie le profil du membre lui-même. Code : `apps/api/src/modules/social/` (issue #104).
+
+- **Requête :** JSON, vérifié avec `UpdateProfileSchema`. Envoie seulement les champs à changer : `displayName` (1 à 50 caractères, `DISPLAY_NAME_MAX_LENGTH`), `bio`, `avatarFileId`. `null` retire la bio ou l'avatar. Tout autre champ, comme `email`, est ignoré.
+- **Avatar :** envoie d'abord l'image avec `POST /api/files`, puis donne son id.
+- **Réponse :** `200` avec le nouveau profil, comme dans `ProfileSchema`.
+- **Le profil de qui :** du membre qui envoie la requête. Tant que la connexion n'existe pas, le membre de démo Ada (`make seed`).
+
+| Problème | Code d'erreur | Statut |
+| --- | --- | --- |
+| Un champ ne respecte pas `UpdateProfileSchema` | `validation_failed` | 400 |
+| `avatarFileId` n'est pas une image du membre | `validation_failed` | 400 |

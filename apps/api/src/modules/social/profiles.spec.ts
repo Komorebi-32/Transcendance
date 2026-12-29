@@ -1,13 +1,13 @@
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { ApiErrorSchema } from '@ft/shared';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { ApiErrorSchema, ProfileSchema } from '@ft/shared';
 import { configureApp } from '../../app.setup';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { ProfilesController } from './profiles.controller';
 import { ProfilesService } from './profiles.service';
 
-/** HTTP tests of GET /api/users/:id, with in-memory data instead of Postgres. */
+/** HTTP tests of the profile routes, with in-memory data instead of Postgres. */
 
 /** A whole row of `users`, private columns included. */
 const ADA = {
@@ -16,22 +16,47 @@ const ADA = {
   passwordHash: 'secret-hash',
   displayName: 'Ada',
   bio: 'I collect old books.',
-  avatarFileId: null,
+  avatarFileId: null as string | null,
 };
 
+/** An image and a PDF of Ada, and an image of another member. */
+const ADA_IMAGE = {
+  id: '0193b5d4-0000-7000-8000-0000000f0001',
+  ownerId: ADA.id,
+  mimeType: 'image/png',
+};
+const ADA_PDF = {
+  ...ADA_IMAGE,
+  id: '0193b5d4-0000-7000-8000-0000000f0002',
+  mimeType: 'application/pdf',
+};
+const BAO_IMAGE = { ...ADA_IMAGE, id: '0193b5d4-0000-7000-8000-0000000f0003', ownerId: 'bao' };
+
+/** Ada's row in the fake database: each test starts from ADA. */
+let row = { ...ADA };
+
 /** Like Prisma: gives the selected columns only, or the whole row without `select`. */
+function pick(select?: object) {
+  if (!select) return row;
+  return Object.fromEntries(Object.entries(row).filter(([column]) => column in select));
+}
+
 const fakePrisma = {
   user: {
-    findUnique: async (query: { where: { id: string }; select?: object }) => {
-      if (query.where.id !== ADA.id) return null;
-      const { select } = query;
-      if (!select) return ADA;
-      return Object.fromEntries(Object.entries(ADA).filter(([column]) => column in select));
+    findUnique: async (query: { where: { id?: string; email?: string }; select?: object }) =>
+      query.where.id === ADA.id || query.where.email === ADA.email ? pick(query.select) : null,
+    update: async (query: { data: object; select?: object }) => {
+      row = { ...row, ...query.data };
+      return pick(query.select);
     },
+  },
+  file: {
+    findUnique: async ({ where }: { where: { id: string } }) =>
+      [ADA_IMAGE, ADA_PDF, BAO_IMAGE].find((file) => file.id === where.id) ?? null,
   },
 };
 
-describe('GET /api/users/:id', () => {
+describe('/api/users', () => {
   let app: INestApplication;
   let url: string;
 
@@ -47,6 +72,17 @@ describe('GET /api/users/:id', () => {
   });
 
   afterAll(() => app.close());
+
+  beforeEach(() => {
+    row = { ...ADA };
+  });
+
+  const edit = (changes: object) =>
+    fetch(`${url}/me`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(changes),
+    });
 
   it('gives the public profile, without the email or the password hash', async () => {
     const res = await fetch(`${url}/${ADA.id}`);
@@ -66,5 +102,39 @@ describe('GET /api/users/:id', () => {
     const res = await fetch(`${url}/${id}`);
     expect(res.status).toBe(status);
     expect(ApiErrorSchema.parse(await res.json()).code).toBe(code);
+  });
+
+  it('changes only the fields sent, and gives the new profile', async () => {
+    const res = await edit({ bio: '  I love maps.  ' });
+    expect(res.status).toBe(200);
+    expect(ProfileSchema.parse(await res.json())).toMatchObject({
+      displayName: 'Ada',
+      bio: 'I love maps.',
+    });
+  });
+
+  it('sets the avatar, then removes it with null', async () => {
+    await edit({ avatarFileId: ADA_IMAGE.id });
+    expect(row.avatarFileId).toBe(ADA_IMAGE.id);
+    await edit({ avatarFileId: null });
+    expect(row.avatarFileId).toBeNull();
+  });
+
+  it('ignores the private columns: the email stays the same', async () => {
+    await edit({ displayName: 'Ada L.', email: 'eve@example.com', passwordHash: 'hacked' });
+    expect(row).toEqual({ ...ADA, displayName: 'Ada L.' });
+  });
+
+  it.each([
+    ['an empty name', { displayName: ' ' }, 'displayName'],
+    ['a name that is too long', { displayName: 'a'.repeat(51) }, 'displayName'],
+    ['a bio that is too long', { bio: 'a'.repeat(281) }, 'bio'],
+    ['a PDF as avatar', { avatarFileId: ADA_PDF.id }, 'avatarFileId'],
+    ["another member's image", { avatarFileId: BAO_IMAGE.id }, 'avatarFileId'],
+  ])('refuses %s, and changes nothing', async (_, changes, path) => {
+    const res = await edit(changes);
+    expect(res.status).toBe(400);
+    expect(ApiErrorSchema.parse(await res.json()).details?.map((d) => d.path)).toEqual([path]);
+    expect(row).toEqual(ADA);
   });
 });

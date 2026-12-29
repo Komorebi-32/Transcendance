@@ -7,7 +7,7 @@ import type { Uuid } from '@ft/shared';
 import { APP_CONFIG, type AppConfig } from '../../common/config/app-config';
 import { ApiException } from '../../common/errors/api.exception';
 import { PrismaService } from '../../common/prisma/prisma.service';
-import { findDemoMember } from './demo-member';
+import { findDemoMember } from '../../common/demo-member';
 
 /**
  * Stores uploaded files on disk, outside the web root, and records them in the files table.
@@ -51,7 +51,7 @@ export class FilesService {
     const viewer = await findDemoMember(this.prisma);
     const row = await this.prisma.file.findUnique({ where: { id } });
     if (!row) throw new ApiException('not_found', `File ${id} not found`);
-    if (!(await this.canSee(viewer.id, row.ownerId))) {
+    if (!(await this.isAvatar(id)) && !(await this.canSee(viewer.id, row.ownerId))) {
       throw new ApiException('forbidden', 'The room showing this file is not visible to you');
     }
 
@@ -71,6 +71,11 @@ export class FilesService {
 
     await this.prisma.file.delete({ where: { id } });
     await rm(join(resolve(this.config.uploadDir), row.storagePath), { force: true });
+  }
+
+  /** An avatar is part of the public profile: everyone sees it, whatever the room. */
+  private async isAvatar(id: Uuid): Promise<boolean> {
+    return (await this.prisma.user.count({ where: { avatarFileId: id } })) > 0;
   }
 
   /** A file follows the visibility of its owner's room (database_schema.md). */
