@@ -1,0 +1,18 @@
+/* Figma: Notice (Tone) */
+.notice {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid;
+  color: var(--color-text-primary);
+  font: var(--font-body-small);
+  overflow-wrap: anywhere;
+}
+
+.notice--info {
+  border-color: var(--color-border-sidebar);
+  background: var(--color-bg-notice);
+}
+
+.notice--error {
+  border-color: var(--color-border-error);
+  background: var(--color-bg-error);
+}

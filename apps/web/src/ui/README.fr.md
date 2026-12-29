@@ -29,6 +29,10 @@ import { Button, FormCard, RequiredLegend, TextArea, TextField, toFieldErrors } 
 | `Tag` | Un mot-clé : `suggested` (un clic l'ajoute) ou `added` (avec une croix pour le supprimer) |
 | `UploadField` | Un fichier à envoyer : zone de dépôt, progression, puis aperçu |
 | `FormCard`, `RequiredLegend` | La carte autour d'un formulaire, et la ligne qui explique la marque `*` |
+| `Avatar` | La photo d'un membre, ou ses initiales ; `isOnline` ajoute le point « en ligne ». Passez `alt=""` quand le nom est écrit à côté |
+| `Notice` | Un court message dans la page : `tone="info"` ou `"error"` |
+| `SpeechBubble` | Un message du chat ou une étiquette, avec sa pointe en haut (`top`) ou en bas (`bottom`) |
+| `Card`, `CardHeader` | Une surface qui regroupe du contenu ; son `title` ajoute la barre de titre (`CardHeader`) |
 | `toFieldErrors` | Transforme une erreur Zod en un message par champ, pour leur prop `error` |
 
 ## Un formulaire

@@ -29,6 +29,10 @@ import { Button, FormCard, RequiredLegend, TextArea, TextField, toFieldErrors } 
 | `Tag` | A keyword: `suggested` (click to add it) or `added` (with a cross to remove it) |
 | `UploadField` | One file to upload: drop zone, progress, then preview |
 | `FormCard`, `RequiredLegend` | The card around a form, and the line that explains the `*` mark |
+| `Avatar` | A member's picture, or their initials; `isOnline` adds the online dot. Pass `alt=""` when the name is written next to it |
+| `Notice` | A short message in the page: `tone="info"` or `"error"` |
+| `SpeechBubble` | A chat message or a label, with its tail at the `top` or `bottom` |
+| `Card`, `CardHeader` | A surface that groups content; its `title` adds the title bar (`CardHeader`) |
 | `toFieldErrors` | Turns a Zod error into one message per field, for their `error` prop |
 
 ## A form

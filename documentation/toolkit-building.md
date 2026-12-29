@@ -118,6 +118,7 @@ The variables already use the names of `tokens.css`, so step 1 changes values an
 | Backgrounds | `bg-page` / `bg-cloud` #f1e2c2, `bg-surface` / `bg-input` #fffaf0, `bg-subtle` #fbf3e2, `bg-notice` #f6ebd3, `bg-sidebar` #eeddb8, `bg-band` #d8b580 |
 | Borders | `border-default` #a9885d, `border-subtle` #e6cfa4, `border-sidebar` #d8b580, `border-primary` #793316, `border-focus` #2e5e78, `border-error` #b5341c |
 | Actions | `action-primary` #af5016, `action-secondary` #e2b44f, `action-accent` #793316, `action-selected` #af5016 |
+| Status | `status-online` #5a7a2e |
 | Spacing | `space-2xs` 2, `xs` 4, `sm` 8, `md` 12, `lg` 16, `xl` 24 (px) |
 | Radius | `radius-none` 0, `sm` 6, `md` 8, `full` 999 (px) |
 | Text styles | Nunito: `Body/Default` 14/20, `Body/Strong` 14/20 bold, `Body/Small` 12/16, `Label/Default` 12/16, `Label/Strong` 12/16 bold. Fredoka: `Button/Default` 14/18 semibold, `Heading/H3` 15/20 semibold, `Brand/Site title` 44/48 bold, `Brand/Site title small` 28/32 bold |
