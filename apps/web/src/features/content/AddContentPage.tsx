@@ -2,7 +2,14 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Form, useActionData, useNavigation } from 'react-router';
 import { ContentTypeSchema, type ContentType } from '@ft/shared';
-import { Button, FormCard, RequiredLegend, Select, UploadField } from '../../ui';
+import {
+  Button,
+  FormCard,
+  RequiredLegend,
+  Select,
+  UploadField,
+  type UploadOptions,
+} from '../../ui';
 import type { addContentAction, AddContentActionResult } from './content.data';
 import { DetailFields, SharedFields } from './ContentFields';
 import { deleteFile, uploadFile } from './upload.data';
@@ -25,7 +32,18 @@ function AddContentForm({ result }: { result?: AddContentActionResult }) {
   const isSending = useNavigation().state === 'submitting';
   const [type, setType] = useState<ContentType>('book');
   const [fileId, setFileId] = useState<string>();
+  const [isUploading, setIsUploading] = useState(false);
   const errors = result?.fieldErrors ?? {};
+
+  /** Sends the file, and blocks Save until it is done: a content sent meanwhile would lose it. */
+  async function uploadWhileBlockingSave(file: File, options: UploadOptions) {
+    setIsUploading(true);
+    try {
+      return await uploadFile(file, options);
+    } finally {
+      setIsUploading(false);
+    }
+  }
 
   return (
     <FormCard title={t('addContent.title')}>
@@ -51,19 +69,30 @@ function AddContentForm({ result }: { result?: AddContentActionResult }) {
           label={t('addContent.file.label')}
           hint={t('addContent.file.hint')}
           accept="image/png,image/jpeg,application/pdf"
-          upload={uploadFile}
+          upload={uploadWhileBlockingSave}
           remove={deleteFile}
           onChange={setFileId}
         />
         {result?.isFileRefused && <p role="alert">{t('addContent.file.refused')}</p>}
         <input type="hidden" name="fileId" value={fileId ?? ''} />
         <RequiredLegend />
-        {result?.formError && <p role="alert">{t(result.formError)}</p>}
-        {result?.savedId && <p role="status">{t('addContent.saved')}</p>}
-        <Button type="submit" disabled={isSending}>
+        <SendResult result={result} />
+        <Button type="submit" disabled={isSending || isUploading}>
           {t('addContent.submit')}
         </Button>
       </Form>
     </FormCard>
+  );
+}
+
+/** Renders the result of the last send: a failure of the request, or the saved content. */
+function SendResult({ result }: { result?: AddContentActionResult }) {
+  const { t } = useTranslation(['content', 'errors']);
+
+  return (
+    <>
+      {result?.formError && <p role="alert">{t(result.formError)}</p>}
+      {result?.savedId && <p role="status">{t('addContent.saved')}</p>}
+    </>
   );
 }
