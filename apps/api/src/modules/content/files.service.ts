@@ -7,7 +7,7 @@ import type { Uuid } from '@ft/shared';
 import { APP_CONFIG, type AppConfig } from '../../common/config/app-config';
 import { ApiException } from '../../common/errors/api.exception';
 import { PrismaService } from '../../common/prisma/prisma.service';
-import { findDemoMember } from './demo-member';
+import { findDemoMember } from '../../common/demo-member';
 
 /**
  * Stores uploaded files on disk, outside the web root, and records them in the files table.
