@@ -1,0 +1,74 @@
+/* Figma: Radio (Selected: Off, On). The legend looks like the label of a field. */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-width: 0; /* a <fieldset> doesn't shrink by default */
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.radio-group__legend {
+  margin-bottom: var(--space-xs);
+  padding: 0;
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+}
+
+.radio-group__option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-text-primary);
+  font: var(--font-body-small);
+  cursor: pointer;
+}
+
+.radio-group__input {
+  display: grid;
+  flex: none;
+  place-content: center; /* centers the dot */
+  box-sizing: border-box; /* 16 px, border included */
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-input);
+  appearance: none; /* hides the browser's circle */
+  cursor: inherit;
+}
+
+.radio-group__input:checked {
+  border-color: var(--color-border-focus);
+}
+
+/* The dot is a border, not a background: high contrast mode removes backgrounds */
+.radio-group__input:checked::before {
+  border: 4px solid var(--color-action-selected);
+  border-radius: var(--radius-full);
+  content: '';
+}
+
+/* Not in Figma: the same focus and disabled looks as the checkbox */
+.radio-group__input:focus-visible {
+  outline: 3px solid transparent; /* shown by high contrast mode, where shadows are removed */
+  box-shadow: var(--focus-ring);
+}
+
+.radio-group:disabled .radio-group__legend,
+.radio-group:disabled .radio-group__option {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.radio-group__input:disabled {
+  border-color: var(--color-border-subtle);
+  background: var(--color-bg-subtle);
+}
+
+.radio-group__input:disabled::before {
+  border-color: var(--color-text-disabled);
+}

@@ -45,4 +45,4 @@ A green check doesn't mean that everything works. Try these yourself:
 
 ## Changing the checks
 
-The names `lint-typecheck-build` and `pr-title` are used in GitHub's settings (**Settings → Rules → Rulesets**). If you rename a job, pull requests wait forever for the old name. **State on December 25, 2026:** `pr-title` still has to be made required, by the repo owner.
+The names `lint-typecheck-build` and `pr-title` are used in GitHub's settings (**Settings → Rules → Rulesets**). If you rename a job, pull requests wait forever for the old name.

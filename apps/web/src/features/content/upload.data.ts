@@ -1,7 +1,7 @@
 import { FILE_MAX_SIZE, FILE_MIME_TYPES, UploadedFileSchema } from '@ft/shared';
 import { api } from '../../app/api/client';
 import { ApiRequestError } from '../../app/api/api-error';
-import type { UploadedFile, UploadOptions } from '../../ui/UploadField';
+import type { UploadedFile, UploadOptions } from '../../ui';
 
 export async function uploadFile(
   file: File,

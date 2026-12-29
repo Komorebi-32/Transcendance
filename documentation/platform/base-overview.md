@@ -216,7 +216,7 @@ The full example, layer by layer: [adding-a-feature.md](adding-a-feature.md).
 | `scripts/setup-github.sh`          | Creates the `group:` labels and milestones of CONTRIBUTING §6, optionally group A's Foundations issues.                            |
 | `CONTRIBUTING.md`                  | The team's Git and GitHub rules (written by Benjamin).                                                                             |
 | `documentation/decisions/`         | Decision records — monorepo + TypeScript, Prisma, UUIDs and timestamps, the Docker stack. Ready answers to "why did you choose X?" |
-| `README.md`                        | Placeholder; group C writes the final one.                                                                                         |
+| `README.md`                        | The project in short, for evaluators (group C).                                                                                    |
 
 **PR = Pull Request**: on GitHub, your request to merge a branch into `main`. It shows the diff, collects reviews and runs CI. Once approved and green, it's squash-merged.
 
@@ -253,17 +253,5 @@ One command (`make`) starts three services. Only the proxy is published on the h
 | Docker     | Three services, nginx in front, HTTPS on 8443, certificate generated at first start      | [0004](../decisions/0004-docker-stack.md)             |
 
 ---
-
-## Coming next from group A (Merve)
-
-Done: Day 1 (monorepo, shared package, CI), Day 2 (Docker stack with HTTPS), Days 3–4 (NestJS base, database), Day 5 (i18n, router, API client, layout) and Day 6 (example feature, [adding-a-feature.md](adding-a-feature.md), API tests).
-
-| Day | Delivers                                                                                 | Unblocks                                 |
-| --- | ---------------------------------------------------------------------------------------- | ---------------------------------------- |
-| 3   | NestJS base (config, validation, error format) + shared enums/errors/pagination          | API work in every group                  |
-| 4   | Prisma schema (9 required tables; the 4 buffer tables come later), first migration, seed | Anything touching the database           |
-| 5   | React router + API client + i18n + CI                                                    | UI work in every group                   |
-| 6   | Full example feature + `adding-a-feature.md` + `contracts.md`                            | Copy-paste starting point for each group |
-| 7   | Tag `v0.1.0-platform` + 30-min handoff                                                   | —                                        |
 
 Questions or something unclear? Open an issue with the `group:A-platform` label or ask Merve on Discord — if this doc didn't answer it, the doc has a bug.

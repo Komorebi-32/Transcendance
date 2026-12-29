@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type DragEvent } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { errorMessageKey } from '../app/api/api-error';
+import { errorMessageKey } from '../../app/api/api-error';
+import { Icon } from '../icons/Icon';
 import { formatFileSize } from './file-size';
 import './upload-field.css';
 
@@ -128,7 +129,7 @@ export function UploadField({ label, hint, accept, upload, remove, onChange }: U
               if (file) void sendFile(file);
             }}
           />
-          <span className="upload-field__icon" />
+          <Icon name="upload" className="upload-field__icon" />
           <span id={ids.prompt} className="upload-field__prompt">
             <Trans
               t={t}
