@@ -105,7 +105,7 @@ erDiagram
 
 | Table | Key fields |
 |---|---|
-| `users` | `id` (UUID), `email` (unique), `password_hash`, `display_name`, `avatar_file_id` |
+| `users` | `id` (UUID), `email` (unique), `password_hash`, `display_name`, `bio`, `avatar_file_id` |
 | `oauth_accounts` | `user_id`, `provider`, `provider_user_id` |
 | `sessions` | `user_id`, `expires_at` |
 | `rooms` | `owner_id` (unique), `slug` (unique), `title`, `visibility` (public, friends only or private) |
@@ -147,7 +147,7 @@ The subject requires 14 points. We plan 21: the 7 extra points protect the proje
 | Frameworks, front and back | Major | 2 | A common structure for five people | Merve | Base ready |
 | Real-time features | Major | 2 | See new contents and messages live | Amandine | In progress |
 | User interaction | Major | 2 | Chat, profiles and friends are the heart of sharing | Amandine | Planned |
-| Standard user management | Major | 2 | Each member needs a profile and an avatar | Amandine | Planned |
+| Standard user management | Major | 2 | Each member needs a profile and an avatar | Merve, Amandine | In progress |
 | ORM | Minor | 1 | Typed and safe access to the database | Merve | Base ready |
 | File upload | Minor | 1 | Share photos and artworks | Samira | In progress |
 | OAuth 2.0 | Minor | 1 | Log in quickly with a 42 account | Benjamin | Planned |
