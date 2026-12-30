@@ -91,6 +91,7 @@ Les deux lignes du haut de la carte, dans l'ordre où un membre les rencontre. L
 
 - **ID** : le code de l'activité et un numéro. Un ID ne change jamais, même si la story passe dans une autre release. L'ID d'une story supprimée n'est pas réutilisé.
 - **Étape** : la colonne de la carte, écrite exactement comme au §2, sans son ✅.
+- **Groupe** : le groupe qui réalise la story : A (Merve), B (Benjamin), C (Amandine) ou D (Samira), selon la répartition de [modules_and_workload.fr.md](modules_and_workload.fr.md) §6.2. La pièce en 3D est un stretch pour Matthieu, qui n'a pas de groupe. Cette colonne reste dans ce doc et n'est pas copiée sur le tableau.
 - **Terminé quand** : ce qui doit marcher. Cette colonne reste dans ce doc et n'est pas copiée sur le tableau.
 - **✅ et un numéro** : la story est terminée. Le numéro mène à la pull request qui l'a terminée (§4.2).
 
@@ -98,93 +99,93 @@ Les deux lignes du haut de la carte, dans l'ordre où un membre les rencontre. L
 
 Chaque story concerne un membre, sauf indication contraire.
 
-| ID | Étape | Story | Terminé quand |
-|---|---|---|---|
-| JOIN-1 | S'inscrire | En tant que nouveau membre, je veux m'inscrire avec mon email et un mot de passe, pour avoir ma propre pièce. | Le formulaire montre ses erreurs à côté de chaque champ. Un email déjà utilisé est refusé. La pièce est créée avec le compte. |
-| JOIN-2 | Se connecter | Je veux me connecter avec mon email et mon mot de passe, pour retrouver ma pièce. | De mauvais identifiants affichent un seul message, qui ne dit pas quel champ est faux. |
-| JOIN-3 | Se déconnecter | Je veux me déconnecter, pour que personne d'autre n'utilise mon compte sur cet appareil. | La session est supprimée et la page d'accueil s'ouvre. |
-| PROF-1 ✅ [#110](https://github.com/Komorebi-32/Transcendance/pull/110) | Modifier mes infos | Je veux remplir et modifier mon profil, pour que les autres sachent qui je suis. | La même page crée et modifie le profil. |
-| PROF-2 ✅ [#110](https://github.com/Komorebi-32/Transcendance/pull/110) | Gérer mon avatar | Je veux uploader ou remplacer mon avatar, pour que les autres me reconnaissent. | Le type et la taille du fichier sont vérifiés, et un aperçu est affiché. |
-| PROF-3 ✅ [#110](https://github.com/Komorebi-32/Transcendance/pull/110) | Gérer mon avatar | Je veux retirer mon avatar, pour que ma photo ne soit plus affichée. | L'avatar par défaut le remplace. |
-| ROOM-1 | Entrer dans ma pièce | Je veux arriver dans ma pièce après la connexion, pour me sentir chez moi. | L'image de la pièce remplit la page, avec le titre du site et les menus par-dessus. |
-| ROOM-3 | Me déplacer | Je veux un menu latéral, pour atteindre toutes les pages sans passer par l'image. | Il est replié sur la page de la pièce et marche sur un téléphone. |
-| CONT-1 | Ajouter un contenu | Je veux ajouter un contenu à l'une des 7 catégories, pour partager ce que j'aime. | Le formulaire montre les champs communs, puis ceux de la catégorie. Seul le titre est obligatoire. Le formulaire s'ouvre depuis le bouton « Ajouter un contenu » du menu, et de nulle part dans la pièce. |
-| CONT-2 ✅ [#99](https://github.com/Komorebi-32/Transcendance/pull/99) | Joindre un fichier | Je veux joindre un fichier à un contenu, pour que les autres le voient. | Un mauvais type ou un fichier trop lourd est refusé. La progression de l'upload et un aperçu sont affichés. |
-| CONT-3 ✅ [#99](https://github.com/Komorebi-32/Transcendance/pull/99) | Joindre un fichier | Je veux retirer un fichier joint, pour corriger une erreur. | Le fichier est aussi supprimé du serveur. |
+| ID | Étape | Groupe | Story | Terminé quand |
+|---|---|---|---|---|
+| JOIN-1 | S'inscrire | B | En tant que nouveau membre, je veux m'inscrire avec mon email et un mot de passe, pour avoir ma propre pièce. | Le formulaire montre ses erreurs à côté de chaque champ. Un email déjà utilisé est refusé. La pièce est créée avec le compte. |
+| JOIN-2 | Se connecter | B | Je veux me connecter avec mon email et mon mot de passe, pour retrouver ma pièce. | De mauvais identifiants affichent un seul message, qui ne dit pas quel champ est faux. |
+| JOIN-3 | Se déconnecter | B | Je veux me déconnecter, pour que personne d'autre n'utilise mon compte sur cet appareil. | La session est supprimée et la page d'accueil s'ouvre. |
+| PROF-1 ✅ [#110](https://github.com/Komorebi-32/Transcendance/pull/110) | Modifier mes infos | A | Je veux remplir et modifier mon profil, pour que les autres sachent qui je suis. | La même page crée et modifie le profil. |
+| PROF-2 ✅ [#110](https://github.com/Komorebi-32/Transcendance/pull/110) | Gérer mon avatar | A | Je veux uploader ou remplacer mon avatar, pour que les autres me reconnaissent. | Le type et la taille du fichier sont vérifiés, et un aperçu est affiché. |
+| PROF-3 ✅ [#110](https://github.com/Komorebi-32/Transcendance/pull/110) | Gérer mon avatar | A | Je veux retirer mon avatar, pour que ma photo ne soit plus affichée. | L'avatar par défaut le remplace. |
+| ROOM-1 | Entrer dans ma pièce | B | Je veux arriver dans ma pièce après la connexion, pour me sentir chez moi. | L'image de la pièce remplit la page, avec le titre du site et les menus par-dessus. |
+| ROOM-3 | Me déplacer | B | Je veux un menu latéral, pour atteindre toutes les pages sans passer par l'image. | Il est replié sur la page de la pièce et marche sur un téléphone. |
+| CONT-1 | Ajouter un contenu | D | Je veux ajouter un contenu à l'une des 7 catégories, pour partager ce que j'aime. | Le formulaire montre les champs communs, puis ceux de la catégorie. Seul le titre est obligatoire. Le formulaire s'ouvre depuis le bouton « Ajouter un contenu » du menu, et de nulle part dans la pièce. |
+| CONT-2 ✅ [#99](https://github.com/Komorebi-32/Transcendance/pull/99) | Joindre un fichier | D | Je veux joindre un fichier à un contenu, pour que les autres le voient. | Un mauvais type ou un fichier trop lourd est refusé. La progression de l'upload et un aperçu sont affichés. |
+| CONT-3 ✅ [#99](https://github.com/Komorebi-32/Transcendance/pull/99) | Joindre un fichier | D | Je veux retirer un fichier joint, pour corriger une erreur. | Le fichier est aussi supprimé du serveur. |
 
 ## Release 2 : core
 
 Chaque story concerne un membre, sauf indication contraire.
 
-| ID | Étape | Story | Terminé quand |
-|---|---|---|---|
-| JOIN-4 | Se connecter | Je veux me connecter avec mon compte 42, pour ne pas avoir un mot de passe de plus. | La première connexion crée le compte et sa pièce. Refuser l'accès chez 42 affiche un message clair. Un email qui a déjà un compte n'est pas lié : un message demande de se connecter avec le mot de passe. |
-| PROF-4 | Voir mon profil | Je veux voir ma page de profil, pour savoir ce que les autres voient. | Un bouton Modifier mène à la page de modification. |
-| ROOM-4 | Parcourir une catégorie | Je veux cliquer sur un objet de ma pièce, pour voir les contenus de sa catégorie. | Chacune des 7 catégories s'ouvre depuis son objet et depuis le menu latéral. |
-| CONT-4 | Taguer un contenu | Je veux ajouter mes propres tags à un contenu, pour qu'il soit plus facile à trouver. | On peut ajouter et retirer des tags. |
-| CONT-5 | Taguer un contenu | Je veux des tags proposés par l'IA pour mes photos et mes peintures, pour les taguer plus vite. | Le membre garde ou retire chaque tag proposé. |
-| CONT-6 | Modifier ou supprimer un contenu | Je veux modifier un contenu, pour qu'il reste juste. | Le formulaire d'ajout s'ouvre, déjà rempli. |
-| CONT-7 | Modifier ou supprimer un contenu | Je veux supprimer un contenu, pour que ma pièce ne montre que ce que j'aime. | Une confirmation est demandée d'abord. Le fichier joint est supprimé aussi. |
-| CONT-10 | Ouvrir un contenu | Je veux ouvrir un contenu, pour voir tous ses détails. | La page montre les champs communs, ceux de la catégorie, le fichier et les tags. |
-| FIND-1 | Tout rechercher | Je veux une seule barre de recherche pour les pièces, les membres et les contenus, pour tout trouver au même endroit. | Les résultats ne montrent que ce que le membre a le droit de voir. |
-| FIND-2 | Filtrer et trier | Je veux choisir entre pièces, membres et contenus, pour ne voir que ce que je cherche. | Un bouton « Recherche avancée » à côté de la barre ouvre les filtres. |
-| FIND-3 | Filtrer et trier | Je veux filtrer les contenus par catégorie et par tag, pour réduire les résultats. | Ces filtres n'apparaissent que quand on cherche des contenus. |
-| FIND-4 | Filtrer et trier | Je veux trier les résultats, pour avoir les meilleurs en premier. | Tout se trie par nom. Les contenus se trient aussi par date d'ajout, année et note. |
-| FIND-5 | Parcourir les résultats | Je veux des résultats répartis en plusieurs pages, pour qu'une longue liste reste lisible. | Les résultats ont leur propre page. Les filtres sont gardés d'une page à l'autre. |
-| VISIT-1 | Ouvrir une pièce | Je veux ouvrir une pièce publique ou celle d'un ami, pour découvrir ce que l'autre aime. | Le nom du propriétaire est affiché. Une pièce « amis seulement » ne s'ouvre que pour les amis acceptés. |
-| VISIT-3 | Regarder autour de moi | Je veux parcourir les contenus de la pièce que je visite, pour mieux connaître son propriétaire. | La pièce est en lecture seule : on ne peut rien ajouter, modifier ou supprimer. |
-| VISIT-4 | Voir les mises à jour en direct | Je veux voir qui d'autre est dans la pièce, pour ne pas me sentir seul. | La liste se met à jour quand quelqu'un entre ou sort. |
-| VISIT-5 | Voir les mises à jour en direct | Je veux que les nouveaux contenus apparaissent pendant ma visite, pour toujours voir les derniers. | Ils apparaissent sans recharger la page. |
-| FRIEND-1 | Voir le profil d'un membre | Je veux voir le profil de quelqu'un, pour décider de visiter sa pièce ou de l'ajouter en ami. | Il montre l'avatar, le nom, le statut en ligne et un lien vers la pièce. Le lien est caché quand la pièce est fermée au membre. |
-| FRIEND-2 | Demander en ami | Je veux envoyer une demande d'ami, pour qu'on partage nos pièces. | Il ne peut pas y avoir deux demandes en même temps entre deux membres. |
-| FRIEND-3 | Demander en ami | Je veux annuler une demande envoyée, pour pouvoir changer d'avis. | Seule une demande en attente peut être annulée. |
-| FRIEND-4 | Répondre à une demande | Je veux accepter ou refuser une demande, pour choisir qui voit ma pièce réservée aux amis. | Les demandes reçues et envoyées sont listées séparément. |
-| FRIEND-5 | Suivre mes amis | Je veux voir mes amis et qui est en ligne, pour savoir avec qui je peux parler. | Le statut en ligne se met à jour en direct. |
-| FRIEND-6 | Suivre mes amis | Je veux retirer un ami, pour qu'il ne voie plus ma pièce réservée aux amis. | L'amitié disparaît aussitôt pour les deux membres. |
-| CHAT-1 | Échanger des messages | Je veux envoyer des messages à un ami et recevoir les siens en direct, pour qu'on puisse discuter. | Les messages arrivent sans recharger la page. |
-| CHAT-2 | Lire l'historique | Je veux lire nos anciens messages, pour reprendre la conversation. | Les messages sont toujours là après une déconnexion et une reconnexion. |
-| ACCOUNT-1 | Changer mon mot de passe | Je veux changer mon mot de passe, pour que mon compte reste sûr. | Le mot de passe actuel est demandé d'abord. |
-| ACCOUNT-2 | Régler la visibilité de ma pièce | Je veux rendre ma pièce publique, réservée aux amis ou privée, pour choisir qui entre. | Le changement s'applique aussitôt à la pièce, à ses contenus et à ses fichiers. |
-| SITE-1 | Lire les pages légales | Je veux lire la Politique de confidentialité, pour savoir comment mes données sont utilisées. | Elle est liée depuis le pied de page de chaque page, et s'ouvre sans compte. |
-| SITE-2 | Lire les pages légales | Je veux lire les Conditions d'utilisation, pour connaître les règles. | Elles sont liées depuis le pied de page de chaque page, et s'ouvrent sans compte. |
+| ID | Étape | Groupe | Story | Terminé quand |
+|---|---|---|---|---|
+| JOIN-4 | Se connecter | B | Je veux me connecter avec mon compte 42, pour ne pas avoir un mot de passe de plus. | La première connexion crée le compte et sa pièce. Refuser l'accès chez 42 affiche un message clair. Un email qui a déjà un compte n'est pas lié : un message demande de se connecter avec le mot de passe. |
+| PROF-4 | Voir mon profil | C | Je veux voir ma page de profil, pour savoir ce que les autres voient. | Un bouton Modifier mène à la page de modification. |
+| ROOM-4 | Parcourir une catégorie | B | Je veux cliquer sur un objet de ma pièce, pour voir les contenus de sa catégorie. | Chacune des 7 catégories s'ouvre depuis son objet et depuis le menu latéral. |
+| CONT-4 | Taguer un contenu | D | Je veux ajouter mes propres tags à un contenu, pour qu'il soit plus facile à trouver. | On peut ajouter et retirer des tags. |
+| CONT-5 | Taguer un contenu | D | Je veux des tags proposés par l'IA pour mes photos et mes peintures, pour les taguer plus vite. | Le membre garde ou retire chaque tag proposé. |
+| CONT-6 | Modifier ou supprimer un contenu | D | Je veux modifier un contenu, pour qu'il reste juste. | Le formulaire d'ajout s'ouvre, déjà rempli. |
+| CONT-7 | Modifier ou supprimer un contenu | D | Je veux supprimer un contenu, pour que ma pièce ne montre que ce que j'aime. | Une confirmation est demandée d'abord. Le fichier joint est supprimé aussi. |
+| CONT-10 | Ouvrir un contenu | D | Je veux ouvrir un contenu, pour voir tous ses détails. | La page montre les champs communs, ceux de la catégorie, le fichier et les tags. |
+| FIND-1 | Tout rechercher | D | Je veux une seule barre de recherche pour les pièces, les membres et les contenus, pour tout trouver au même endroit. | Les résultats ne montrent que ce que le membre a le droit de voir. |
+| FIND-2 | Filtrer et trier | D | Je veux choisir entre pièces, membres et contenus, pour ne voir que ce que je cherche. | Un bouton « Recherche avancée » à côté de la barre ouvre les filtres. |
+| FIND-3 | Filtrer et trier | D | Je veux filtrer les contenus par catégorie et par tag, pour réduire les résultats. | Ces filtres n'apparaissent que quand on cherche des contenus. |
+| FIND-4 | Filtrer et trier | D | Je veux trier les résultats, pour avoir les meilleurs en premier. | Tout se trie par nom. Les contenus se trient aussi par date d'ajout, année et note. |
+| FIND-5 | Parcourir les résultats | D | Je veux des résultats répartis en plusieurs pages, pour qu'une longue liste reste lisible. | Les résultats ont leur propre page. Les filtres sont gardés d'une page à l'autre. |
+| VISIT-1 | Ouvrir une pièce | B | Je veux ouvrir une pièce publique ou celle d'un ami, pour découvrir ce que l'autre aime. | Le nom du propriétaire est affiché. Une pièce « amis seulement » ne s'ouvre que pour les amis acceptés. |
+| VISIT-3 | Regarder autour de moi | B | Je veux parcourir les contenus de la pièce que je visite, pour mieux connaître son propriétaire. | La pièce est en lecture seule : on ne peut rien ajouter, modifier ou supprimer. |
+| VISIT-4 | Voir les mises à jour en direct | C | Je veux voir qui d'autre est dans la pièce, pour ne pas me sentir seul. | La liste se met à jour quand quelqu'un entre ou sort. |
+| VISIT-5 | Voir les mises à jour en direct | C | Je veux que les nouveaux contenus apparaissent pendant ma visite, pour toujours voir les derniers. | Ils apparaissent sans recharger la page. |
+| FRIEND-1 | Voir le profil d'un membre | C | Je veux voir le profil de quelqu'un, pour décider de visiter sa pièce ou de l'ajouter en ami. | Il montre l'avatar, le nom, le statut en ligne et un lien vers la pièce. Le lien est caché quand la pièce est fermée au membre. |
+| FRIEND-2 | Demander en ami | C | Je veux envoyer une demande d'ami, pour qu'on partage nos pièces. | Il ne peut pas y avoir deux demandes en même temps entre deux membres. |
+| FRIEND-3 | Demander en ami | C | Je veux annuler une demande envoyée, pour pouvoir changer d'avis. | Seule une demande en attente peut être annulée. |
+| FRIEND-4 | Répondre à une demande | C | Je veux accepter ou refuser une demande, pour choisir qui voit ma pièce réservée aux amis. | Les demandes reçues et envoyées sont listées séparément. |
+| FRIEND-5 | Suivre mes amis | C | Je veux voir mes amis et qui est en ligne, pour savoir avec qui je peux parler. | Le statut en ligne se met à jour en direct. |
+| FRIEND-6 | Suivre mes amis | C | Je veux retirer un ami, pour qu'il ne voie plus ma pièce réservée aux amis. | L'amitié disparaît aussitôt pour les deux membres. |
+| CHAT-1 | Échanger des messages | C | Je veux envoyer des messages à un ami et recevoir les siens en direct, pour qu'on puisse discuter. | Les messages arrivent sans recharger la page. |
+| CHAT-2 | Lire l'historique | C | Je veux lire nos anciens messages, pour reprendre la conversation. | Les messages sont toujours là après une déconnexion et une reconnexion. |
+| ACCOUNT-1 | Changer mon mot de passe | B | Je veux changer mon mot de passe, pour que mon compte reste sûr. | Le mot de passe actuel est demandé d'abord. |
+| ACCOUNT-2 | Régler la visibilité de ma pièce | B | Je veux rendre ma pièce publique, réservée aux amis ou privée, pour choisir qui entre. | Le changement s'applique aussitôt à la pièce, à ses contenus et à ses fichiers. |
+| SITE-1 | Lire les pages légales | A | Je veux lire la Politique de confidentialité, pour savoir comment mes données sont utilisées. | Elle est liée depuis le pied de page de chaque page, et s'ouvre sans compte. |
+| SITE-2 | Lire les pages légales | A | Je veux lire les Conditions d'utilisation, pour connaître les règles. | Elles sont liées depuis le pied de page de chaque page, et s'ouvrent sans compte. |
 
 ## Release 3 : buffer
 
 Chaque story concerne un membre, sauf indication contraire.
 
-| ID | Étape | Story | Terminé quand |
-|---|---|---|---|
-| JOIN-5 | Se connecter | En tant que membre avec la 2FA, je veux entrer un code de mon app d'authentification, pour que mon mot de passe seul ne suffise pas. | Rien d'autre n'est accessible tant que le code n'est pas accepté. |
-| JOIN-6 | Retrouver l'accès | Je veux choisir un nouveau mot de passe quand j'ai oublié le mien, pour ne pas perdre ma pièce. | Un lien est envoyé par email. Il marche une fois et expire. La page ne dit jamais si un email a un compte. |
-| JOIN-7 | Retrouver l'accès | En tant que membre qui a perdu son téléphone, je veux me connecter avec un code de récupération, pour ne pas être bloqué. | Chaque code marche une fois. |
-| PROF-5 | Modifier mes infos | Je veux savoir pourquoi un texte de mon profil est refusé, pour le corriger. | La raison donnée par l'IA de modération est affichée et le texte reste dans le formulaire. |
-| CONT-8 | Ajouter un contenu | Je veux savoir pourquoi le texte d'un contenu est refusé, pour le corriger. | La raison donnée par l'IA de modération est affichée et le formulaire reste rempli. |
-| CHAT-3 | Échanger des messages | Je veux savoir pourquoi un message est refusé, pour le reformuler. | Le message n'est pas envoyé et la raison donnée par l'IA de modération est affichée. |
-| NOTIF-1 | Être notifié | Je veux des notifications en direct, pour ne pas rater ce qui me concerne. | Elles apparaissent sans recharger la page. L'équipe doit encore se mettre d'accord sur les actions qui notifient, et qui elles notifient. |
-| NOTIF-2 | Consulter les notifications | Je veux ouvrir la liste de mes notifications, pour rattraper ce que j'ai manqué. | Elle s'ouvre depuis l'icône cloche. Chaque notification mène à ce dont elle parle. |
-| NOTIF-3 | Consulter les notifications | Je veux marquer des notifications comme lues, pour ne voir que ce qui est nouveau. | Le nombre de notifications non lues se met à jour. |
-| ACCOUNT-3 | Gérer la 2FA | Je veux activer la 2FA, pour mieux protéger mon compte. | Le membre scanne un QR code, puis entre un premier code. La 2FA n'est active qu'une fois ce code accepté. |
-| ACCOUNT-4 | Gérer la 2FA | Je veux des codes de récupération quand j'active la 2FA, pour pouvoir me connecter sans mon téléphone. | Les codes sont affichés une seule fois, avec un rappel de les garder. |
-| ACCOUNT-5 | Gérer la 2FA | Je veux désactiver la 2FA, pour changer de téléphone ou ne plus l'utiliser. | Un code valide est demandé d'abord. |
-| ACCOUNT-6 | Gérer mes données | RGPD : Je veux demander une copie de mes données, pour savoir ce que le site garde. | Une popup dit qu'un email a été envoyé. L'export ne commence qu'une fois le lien de l'email ouvert. |
-| ACCOUNT-7 | Gérer mes données | RGPD : Je veux télécharger mes données, pour les garder. | La page ouverte depuis l'email donne le fichier, dans un format lisible. |
-| ACCOUNT-8 | Supprimer mon compte | Je veux supprimer mon compte, pour quitter le site définitivement. | Une popup dit qu'un email a été envoyé. Une fois le lien de l'email ouvert, le compte est fermé, le membre est déconnecté et la suppression de ses données commence (ACCOUNT-10). |
-| ACCOUNT-9 | Supprimer mon compte | En tant qu'ancien membre, je veux un email quand mes données sont supprimées, pour être sûr que c'est fait. | L'email est envoyé une fois la suppression terminée. |
-| ACCOUNT-10 | Gérer mes données | RGPD : Je veux que toutes mes données soient supprimées avec mon compte, pour que rien sur moi ne reste sur le site. | Le profil, la pièce, les contenus, les fichiers, les amitiés et les notifications sont supprimés. L'équipe doit encore décider si les messages du chat sont supprimés ou anonymisés. |
-| SITE-3 ✅ [#27](https://github.com/Komorebi-32/Transcendance/pull/27) | Choisir une langue | Je veux le site en anglais, en français ou en espagnol, pour le lire confortablement. | Le sélecteur est dans le pied de page et le choix est retenu. |
-| SITE-4 ✅ [#86](https://github.com/Komorebi-32/Transcendance/pull/86) | Installer l'app | Je veux installer le site comme une app, pour l'ouvrir comme n'importe quelle autre. | Elle s'installe depuis Chrome et s'ouvre dans sa propre fenêtre. |
-| SITE-5 ✅ [#88](https://github.com/Komorebi-32/Transcendance/pull/88) | Installer l'app | Je veux que l'app installée s'ouvre hors ligne, pour comprendre ce qui se passe. | Elle dit « Pas de connexion » et propose de réessayer. |
+| ID | Étape | Groupe | Story | Terminé quand |
+|---|---|---|---|---|
+| JOIN-5 | Se connecter | B | En tant que membre avec la 2FA, je veux entrer un code de mon app d'authentification, pour que mon mot de passe seul ne suffise pas. | Rien d'autre n'est accessible tant que le code n'est pas accepté. |
+| JOIN-6 | Retrouver l'accès | B | Je veux choisir un nouveau mot de passe quand j'ai oublié le mien, pour ne pas perdre ma pièce. | Un lien est envoyé par email. Il marche une fois et expire. La page ne dit jamais si un email a un compte. |
+| JOIN-7 | Retrouver l'accès | B | En tant que membre qui a perdu son téléphone, je veux me connecter avec un code de récupération, pour ne pas être bloqué. | Chaque code marche une fois. |
+| PROF-5 | Modifier mes infos | D | Je veux savoir pourquoi un texte de mon profil est refusé, pour le corriger. | La raison donnée par l'IA de modération est affichée et le texte reste dans le formulaire. |
+| CONT-8 | Ajouter un contenu | D | Je veux savoir pourquoi le texte d'un contenu est refusé, pour le corriger. | La raison donnée par l'IA de modération est affichée et le formulaire reste rempli. |
+| CHAT-3 | Échanger des messages | D | Je veux savoir pourquoi un message est refusé, pour le reformuler. | Le message n'est pas envoyé et la raison donnée par l'IA de modération est affichée. |
+| NOTIF-1 | Être notifié | C | Je veux des notifications en direct, pour ne pas rater ce qui me concerne. | Elles apparaissent sans recharger la page. L'équipe doit encore se mettre d'accord sur les actions qui notifient, et qui elles notifient. |
+| NOTIF-2 | Consulter les notifications | C | Je veux ouvrir la liste de mes notifications, pour rattraper ce que j'ai manqué. | Elle s'ouvre depuis l'icône cloche. Chaque notification mène à ce dont elle parle. |
+| NOTIF-3 | Consulter les notifications | C | Je veux marquer des notifications comme lues, pour ne voir que ce qui est nouveau. | Le nombre de notifications non lues se met à jour. |
+| ACCOUNT-3 | Gérer la 2FA | B | Je veux activer la 2FA, pour mieux protéger mon compte. | Le membre scanne un QR code, puis entre un premier code. La 2FA n'est active qu'une fois ce code accepté. |
+| ACCOUNT-4 | Gérer la 2FA | B | Je veux des codes de récupération quand j'active la 2FA, pour pouvoir me connecter sans mon téléphone. | Les codes sont affichés une seule fois, avec un rappel de les garder. |
+| ACCOUNT-5 | Gérer la 2FA | B | Je veux désactiver la 2FA, pour changer de téléphone ou ne plus l'utiliser. | Un code valide est demandé d'abord. |
+| ACCOUNT-6 | Gérer mes données | D | RGPD : Je veux demander une copie de mes données, pour savoir ce que le site garde. | Une popup dit qu'un email a été envoyé. L'export ne commence qu'une fois le lien de l'email ouvert. |
+| ACCOUNT-7 | Gérer mes données | D | RGPD : Je veux télécharger mes données, pour les garder. | La page ouverte depuis l'email donne le fichier, dans un format lisible. |
+| ACCOUNT-8 | Supprimer mon compte | D | Je veux supprimer mon compte, pour quitter le site définitivement. | Une popup dit qu'un email a été envoyé. Une fois le lien de l'email ouvert, le compte est fermé, le membre est déconnecté et la suppression de ses données commence (ACCOUNT-10). |
+| ACCOUNT-9 | Supprimer mon compte | D | En tant qu'ancien membre, je veux un email quand mes données sont supprimées, pour être sûr que c'est fait. | L'email est envoyé une fois la suppression terminée. |
+| ACCOUNT-10 | Gérer mes données | D | RGPD : Je veux que toutes mes données soient supprimées avec mon compte, pour que rien sur moi ne reste sur le site. | Le profil, la pièce, les contenus, les fichiers, les amitiés et les notifications sont supprimés. L'équipe doit encore décider si les messages du chat sont supprimés ou anonymisés. |
+| SITE-3 ✅ [#27](https://github.com/Komorebi-32/Transcendance/pull/27) | Choisir une langue | A | Je veux le site en anglais, en français ou en espagnol, pour le lire confortablement. | Le sélecteur est dans le pied de page et le choix est retenu. |
+| SITE-4 ✅ [#86](https://github.com/Komorebi-32/Transcendance/pull/86) | Installer l'app | A | Je veux installer le site comme une app, pour l'ouvrir comme n'importe quelle autre. | Elle s'installe depuis Chrome et s'ouvre dans sa propre fenêtre. |
+| SITE-5 ✅ [#88](https://github.com/Komorebi-32/Transcendance/pull/88) | Installer l'app | A | Je veux que l'app installée s'ouvre hors ligne, pour comprendre ce qui se passe. | Elle dit « Pas de connexion » et propose de réessayer. |
 
 ## Release 4 : s'il reste du temps
 
 Chaque story concerne un membre, sauf indication contraire.
 
-| ID | Étape | Story | Terminé quand |
-|---|---|---|---|
-| ROOM-6 | Entrer dans ma pièce | Je veux explorer ma pièce en 3D, pour qu'elle paraisse plus réelle. | Les mêmes objets ouvrent les mêmes pages qu'en 2D. |
-| ROOM-7 | Me déplacer | Version mobile : Je veux un menu où les catégories tournent en orbite comme des planètes, pour naviguer de façon plus amusante. | Chaque planète est un vrai lien. Le mouvement s'arrête pour les membres qui préfèrent moins d'animations. |
-| CONT-9 | Ajouter un contenu | Je veux créer ma propre catégorie dans le coffre au trésor, pour partager d'autres passions. | La catégorie a un nom et utilise les champs communs. |
-| VISIT-6 | Ouvrir une pièce | En tant que visiteur, je veux voir une pièce publique sans compte, pour découvrir le site avant de m'inscrire. | Seules les pièces publiques s'ouvrent, en lecture seule. |
+| ID | Étape | Groupe | Story | Terminé quand |
+|---|---|---|---|---|
+| ROOM-6 | Entrer dans ma pièce | Matthieu | Je veux explorer ma pièce en 3D, pour qu'elle paraisse plus réelle. | Les mêmes objets ouvrent les mêmes pages qu'en 2D. |
+| ROOM-7 | Me déplacer | B | Version mobile : Je veux un menu où les catégories tournent en orbite comme des planètes, pour naviguer de façon plus amusante. | Chaque planète est un vrai lien. Le mouvement s'arrête pour les membres qui préfèrent moins d'animations. |
+| CONT-9 | Ajouter un contenu | D | Je veux créer ma propre catégorie dans le coffre au trésor, pour partager d'autres passions. | La catégorie a un nom et utilise les champs communs. |
+| VISIT-6 | Ouvrir une pièce | B | En tant que visiteur, je veux voir une pièce publique sans compte, pour découvrir le site avant de m'inscrire. | Seules les pièces publiques s'ouvrent, en lecture seule. |
 
 # 4. Comment dessiner la carte
 
