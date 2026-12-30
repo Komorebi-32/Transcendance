@@ -64,7 +64,7 @@ The top two rows of the map, in the order a member meets them. The numbered item
 6. **Visit a room** (`VISIT`)
     - Open a room
     - Look around
-    - See it live
+    - See live updates
 7. **Manage my friends** (`FRIEND`)
     - View a member's profile
     - Request a friend
@@ -132,8 +132,8 @@ Each story applies to a member, unless stated otherwise.
 | FIND-5 | Browse the results | I want results split into pages, so that a long list stays readable. | The results have their own page. The filters are kept from one page to the next. |
 | VISIT-1 | Open a room | I want to open a public room or a friend's room, so that I discover what they love. | The owner's name is shown. A "friends only" room opens for accepted friends only. |
 | VISIT-3 | Look around | I want to browse the contents of the room I visit, so that I get to know its owner. | The room is read-only: nothing can be added, edited or deleted. |
-| VISIT-4 | See it live | I want to see who else is in the room, so that I don't feel alone. | The list updates when someone enters or leaves. |
-| VISIT-5 | See it live | I want new contents to appear while I visit, so that I always see the latest. | They appear without reloading the page. |
+| VISIT-4 | See live updates | I want to see who else is in the room, so that I don't feel alone. | The list updates when someone enters or leaves. |
+| VISIT-5 | See live updates | I want new contents to appear while I visit, so that I always see the latest. | They appear without reloading the page. |
 | FRIEND-1 | View a member's profile | I want to view someone's profile, so that I decide to visit or befriend them. | It shows the avatar, the name, the online status and a link to the room. The link is hidden when the room is closed to the member. |
 | FRIEND-2 | Request a friend | I want to send a friend request, so that we can share our rooms. | Two members cannot have two requests at the same time. |
 | FRIEND-3 | Request a friend | I want to cancel a request I sent, so that I can change my mind. | Only a pending request can be cancelled. |
