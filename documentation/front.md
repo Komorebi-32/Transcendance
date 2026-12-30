@@ -55,6 +55,7 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 **Decisions (Dec 30)**
 
 - The display name has one limit everywhere: 50 characters, `DISPLAY_NAME_MAX_LENGTH` in `@ft/shared`. The profile already uses it, and the sign-up form must use the same constant (§5.1).
+- The galaxy menu, if there is time, is for the mobile version only (§4). Larger screens keep the room picture and the side menu.
 
 # Front: details
 
@@ -245,10 +246,11 @@ Decision (Dec 10): one side menu leads to every page of the site. It is the same
 - It is the main navigation on phones, where the room image becomes small. On larger screens, the room is a richer way to reach the categories, and the side menu makes sure no page can only be reached by clicking the image.
 - On the room page, it repeats some links of the icon menu (search, friends and chat). That is fine: the icons are shortcuts.
 
-**If there is time: galaxy menu**
+**If there is time: galaxy menu (mobile version only)**
+- It is a more fun way to browse the categories on phones, where the room picture is small. The side menu stays next to it, for the other pages.
 - The member's avatar sits in the centre, and the category icons orbit around it like planets, on one or two rings.
 - Built with CSS (or SVG) animations: each planet is a positioned element rotating around the centre. No game engine needed.
-- Each icon stays a real link with a label (shown on hover and focus, always shown on touch screens), so it stays accessible.
+- Each icon stays a real link with a label, always shown because a touch screen has no hover, so it stays accessible.
 - Respect `prefers-reduced-motion`: the orbits stop and the icons stay in place.
 - If it is not ready in time, the side menu already lists the categories. Nothing else depends on it.
 
@@ -334,7 +336,7 @@ The pictures are in `design/inspirations/`. Three folders with different roles g
 | `left_side_menu_and_header.png` | The header and the left side menu of every page, except Welcome and Showcase room | A header across the page: the site title on the left, a short tagline on the right. Below it, a menu column on the left: a few sections, each with a heading and a list of links. The page content fills the rest of the width |
 | `forms.png` | The forms only (create and edit profile, add a content), not the page around them | The form in a card with a title bar. One field per line, with its label above it. Required fields are marked and a legend explains the mark; optional fields say so in their label. A big text area with a character counter under it. The button at the bottom left |
 | `content_list.png` | The part of the Content list page that lists the contents, not the page around it | A list under a title bar. One content per row: its picture on the left; its title, its creator and small action buttons on the right. A dotted line between two contents |
-| `responsive_menu.png` | Galaxy menu (§4) | The items orbit around a central logo, each with its label. Legal links at the bottom |
+| `responsive_menu.png` | Galaxy menu, mobile version only (§4) | The items orbit around a central logo, each with its label. Legal links at the bottom |
 
 The Showcase room page has no layout picture: the room image fills the page, with the site title and the folded side menu in the top left corner, and the icon menu in the top right corner (§4).
 

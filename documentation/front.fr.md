@@ -57,6 +57,7 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 **Décisions (30 déc.)**
 
 - Le nom affiché a une seule limite partout : 50 caractères, `DISPLAY_NAME_MAX_LENGTH` dans `@ft/shared`. Le profil l'utilise déjà, et le formulaire d'inscription doit utiliser la même constante (§5.1).
+- Le menu galaxie, s'il reste du temps, est pour la version mobile seulement (§4). Les grands écrans gardent l'image de la pièce et le menu latéral.
 
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
@@ -240,10 +241,11 @@ Décision (10 déc.) : un seul menu latéral mène à toutes les pages du site. 
 - C'est la navigation principale sur téléphone, où l'image de la pièce devient petite. Sur les grands écrans, la pièce est une façon plus riche d'atteindre les catégories, et le menu latéral garantit qu'aucune page n'est accessible uniquement en cliquant sur l'image.
 - Sur la page de la pièce, il répète certains liens du menu d'icônes (recherche, amis et chat). Ce n'est pas un problème : les icônes sont des raccourcis.
 
-**S'il reste du temps : menu galaxie**
+**S'il reste du temps : menu galaxie (version mobile seulement)**
+- C'est une façon plus amusante de parcourir les catégories sur téléphone, où l'image de la pièce est petite. Le menu latéral reste à côté, pour les autres pages.
 - L'avatar du membre est au centre, et les icônes des catégories tournent autour comme des planètes, sur un ou deux anneaux.
 - Construit avec des animations CSS (ou SVG) : chaque planète est un élément positionné qui tourne autour du centre. Pas besoin de moteur de jeu.
-- Chaque icône reste un vrai lien avec un label (affiché au survol et au focus, toujours affiché sur les écrans tactiles), donc elle reste accessible.
+- Chaque icône reste un vrai lien avec un label, toujours affiché parce qu'un écran tactile n'a pas de survol, donc elle reste accessible.
 - Respecter `prefers-reduced-motion` : les orbites s'arrêtent et les icônes restent en place.
 - S'il n'est pas prêt à temps, le menu latéral liste déjà les catégories. Rien d'autre n'en dépend.
 
@@ -329,7 +331,7 @@ Les images sont dans `design/inspirations/`. Trois dossiers aux rôles différen
 | `left_side_menu_and_header.png` | L'en-tête et le menu latéral gauche de toutes les pages, sauf Accueil et Showcase room | Un en-tête sur toute la largeur : le titre du site à gauche, un court slogan à droite. En dessous, une colonne de menu à gauche : quelques sections, chacune avec un titre et une liste de liens. Le contenu de la page occupe le reste de la largeur |
 | `forms.png` | Les formulaires seulement (création et modification du profil, ajout d'un contenu), pas la page autour | Le formulaire dans une carte avec une barre de titre. Un champ par ligne, avec son label au-dessus. Les champs obligatoires sont signalés et une légende explique le signe ; les champs facultatifs le disent dans leur label. Une grande zone de texte avec un compteur de caractères en dessous. Le bouton en bas à gauche |
 | `content_list.png` | La partie de la page Liste des contenus qui liste les contenus, pas la page autour | Une liste sous une barre de titre. Un contenu par ligne : son image à gauche ; son titre, son créateur et de petits boutons d'action à droite. Une ligne pointillée entre deux contenus |
-| `responsive_menu.png` | Menu galaxie (§4) | Les éléments tournent en orbite autour d'un logo central, chacun avec son label. Liens légaux en bas |
+| `responsive_menu.png` | Menu galaxie, version mobile seulement (§4) | Les éléments tournent en orbite autour d'un logo central, chacun avec son label. Liens légaux en bas |
 
 La page Showcase room n'a pas d'image de mise en page : l'image de la pièce remplit la page, avec le titre du site et le menu latéral replié dans le coin en haut à gauche, et le menu d'icônes dans le coin en haut à droite (§4).
 
