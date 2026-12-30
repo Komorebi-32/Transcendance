@@ -13,6 +13,9 @@ export interface AppEvents {
   /** A content was saved. Emitted by the content module (Samira); broadcast by the social module (Amandine). */
   'content.created': { content: Content; roomId: Uuid; ownerId: Uuid };
 
+  /** A member's avatar changed or was removed. Emitted by the social module (Merve); the content module deletes the old picture. */
+  'avatar.replaced': { oldFileId: Uuid };
+
   /** EXAMPLE feature, temporary: a note was saved. Emitted by the notes module (Merve); no listener yet. */
   'note.created': { note: Note };
 }

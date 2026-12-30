@@ -1,1 +1,14 @@
-{}
+{
+  "editProfile": {
+    "title": "Edit your profile",
+    "displayName": "Display name",
+    "bio": "About you",
+    "avatar": {
+      "label": "Your picture",
+      "hint": "JPG or PNG · 10 MB max",
+      "remove": "Remove my picture"
+    },
+    "submit": "Save",
+    "saved": "Your profile is saved."
+  }
+}

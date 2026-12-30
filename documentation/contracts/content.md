@@ -60,7 +60,7 @@ A file that breaks a rule is refused before it is sent:
 | Wrong type | `unsupported_media_type` | 415    |
 | Too large  | `payload_too_large`      | 413    |
 
-The web app checks every file in `uploadFile` (`apps/web/src/features/content/upload.data.ts`), including files dropped on the field: the `accept` attribute only filters the file picker.
+The web app checks every file in `uploadFile` (`apps/web/src/app/api/files.ts`), including files dropped on the field: the `accept` attribute only filters the file picker.
 
 ## Routes
 
@@ -91,7 +91,7 @@ Through the proxy (https://localhost:8443), nginx accepts requests up to 11 MB o
 Sends one file back, so a page can show it. Code: `apps/api/src/modules/content/` (sub-issue #33).
 
 - **Response:** `200` with the file itself, its type in `Content-Type` (`image/png`, `image/jpeg` or `application/pdf`).
-- **Who may see it:** a file follows the visibility of its owner's room. The owner always sees it; for a `public` room, every logged-in member ([decision 0006](../decisions/0006-accounts-and-room-access.md)); for a `friends_only` room, accepted friends only; for a `private` room, nobody else. Until login exists, the viewer is the demo member Ada.
+- **Who may see it:** a file follows the visibility of its owner's room. The owner always sees it; for a `public` room, every logged-in member ([decision 0006](../decisions/0006-accounts-and-room-access.md)); for a `friends_only` room, accepted friends only; for a `private` room, nobody else. One exception: a member's avatar is visible to everyone, whatever the room. Until login exists, the viewer is the demo member Ada.
 
 | Problem                               | Error code          | Status |
 | ------------------------------------- | ------------------- | ------ |
@@ -103,7 +103,7 @@ The file is read from `UPLOAD_DIR`, under the name kept in its row: never from a
 
 ### `DELETE /api/files/:id`
 
-Deletes one file. Code: `apps/api/src/modules/content/` (sub-issue #34). The remove button of the upload field calls it (`deleteFile` in `upload.data.ts`).
+Deletes one file. Code: `apps/api/src/modules/content/` (sub-issue #34). The remove button of the upload field calls it (`deleteFile` in `app/api/files.ts`).
 
 - **Response:** `204` with no body.
 - **Who may delete it:** only its owner. Until login exists, the demo member Ada.
