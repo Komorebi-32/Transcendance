@@ -80,7 +80,7 @@ Les deux lignes du haut de la carte, dans l'ordre où un membre les rencontre. L
     - Changer mon mot de passe
     - Régler la visibilité de ma pièce
     - Gérer la 2FA
-    - Obtenir mes données
+    - Gérer mes données
     - Supprimer mon compte
 11. **Utiliser le site à ma façon** (`SITE`)
     - Choisir une langue
@@ -165,10 +165,11 @@ Chaque story concerne un membre, sauf indication contraire.
 | ACCOUNT-3 | Gérer la 2FA | Je veux activer la 2FA, pour mieux protéger mon compte. | Le membre scanne un QR code, puis entre un premier code. La 2FA n'est active qu'une fois ce code accepté. |
 | ACCOUNT-4 | Gérer la 2FA | Je veux des codes de récupération quand j'active la 2FA, pour pouvoir me connecter sans mon téléphone. | Les codes sont affichés une seule fois, avec un rappel de les garder. |
 | ACCOUNT-5 | Gérer la 2FA | Je veux désactiver la 2FA, pour changer de téléphone ou ne plus l'utiliser. | Un code valide est demandé d'abord. |
-| ACCOUNT-6 | Obtenir mes données | Je veux demander une copie de mes données, pour savoir ce que le site garde. | Une popup dit qu'un email a été envoyé. L'export ne commence qu'une fois le lien de l'email ouvert. |
-| ACCOUNT-7 | Obtenir mes données | Je veux télécharger mes données, pour les garder. | La page ouverte depuis l'email donne le fichier, dans un format lisible. |
-| ACCOUNT-8 | Supprimer mon compte | Je veux supprimer mon compte et mes données, pour que rien sur moi ne reste sur le site. | Une popup dit qu'un email a été envoyé. La suppression ne commence qu'une fois le lien de l'email ouvert. |
+| ACCOUNT-6 | Gérer mes données | RGPD : Je veux demander une copie de mes données, pour savoir ce que le site garde. | Une popup dit qu'un email a été envoyé. L'export ne commence qu'une fois le lien de l'email ouvert. |
+| ACCOUNT-7 | Gérer mes données | RGPD : Je veux télécharger mes données, pour les garder. | La page ouverte depuis l'email donne le fichier, dans un format lisible. |
+| ACCOUNT-8 | Supprimer mon compte | Je veux supprimer mon compte, pour quitter le site définitivement. | Une popup dit qu'un email a été envoyé. Une fois le lien de l'email ouvert, le compte est fermé, le membre est déconnecté et la suppression de ses données commence (ACCOUNT-10). |
 | ACCOUNT-9 | Supprimer mon compte | En tant qu'ancien membre, je veux un email quand mes données sont supprimées, pour être sûr que c'est fait. | L'email est envoyé une fois la suppression terminée. |
+| ACCOUNT-10 | Gérer mes données | RGPD : Je veux que toutes mes données soient supprimées avec mon compte, pour que rien sur moi ne reste sur le site. | Le profil, la pièce, les contenus, les fichiers, les amitiés et les notifications sont supprimés. L'équipe doit encore décider si les messages du chat sont supprimés ou anonymisés. |
 | SITE-3 | Choisir une langue | Je veux le site en anglais, en français ou en espagnol, pour le lire confortablement. | Le sélecteur est dans le pied de page et le choix est retenu. |
 | SITE-4 | Installer l'app | Je veux installer le site comme une app, pour l'ouvrir comme n'importe quelle autre. | Elle s'installe depuis Chrome et s'ouvre dans sa propre fenêtre. |
 | SITE-5 | Installer l'app | Je veux que l'app installée s'ouvre hors ligne, pour comprendre ce qui se passe. | Elle dit « Pas de connexion » et propose de réessayer. |
@@ -236,7 +237,7 @@ Dessine dans cet ordre : les activités et les étapes, puis une release à la f
 
 Relis le tableau avec `get_figjam`, et regarde une capture d'écran de chaque release. Le tableau est prêt quand :
 
-- [ ] Il a 11 activités, 37 étapes et 63 stories : 11 dans la release 1, 29 dans la release 2, 19 dans la release 3 et 4 dans la release 4.
+- [ ] Il a 11 activités, 37 étapes et 64 stories : 11 dans la release 1, 29 dans la release 2, 20 dans la release 3 et 4 dans la release 4.
 - [ ] Chaque ID du §3 y est exactement une fois.
 - [ ] Chaque sticky est sous son étape et dans sa release.
 - [ ] Aucun sticky n'en recouvre un autre ni ne sort de sa section, et tous les textes sont lisibles.

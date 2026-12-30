@@ -80,7 +80,7 @@ The top two rows of the map, in the order a member meets them. The numbered item
     - Change my password
     - Set my room's visibility
     - Manage 2FA
-    - Get my data
+    - Manage my data
     - Delete my account
 11. **Use the site my way** (`SITE`)
     - Choose a language
@@ -165,10 +165,11 @@ Each story applies to a member, unless stated otherwise.
 | ACCOUNT-3 | Manage 2FA | I want to turn on 2FA, so that my account is better protected. | The member scans a QR code, then enters a first code. 2FA is on only once that code is accepted. |
 | ACCOUNT-4 | Manage 2FA | I want recovery codes when I turn on 2FA, so that I can log in without my phone. | The codes are shown once, with a reminder to save them. |
 | ACCOUNT-5 | Manage 2FA | I want to turn off 2FA, so that I can change my phone or stop using it. | A valid code is asked first. |
-| ACCOUNT-6 | Get my data | I want to request a copy of my data, so that I know what the site keeps. | A popup says that an email was sent. The export starts only after the link in the email is opened. |
-| ACCOUNT-7 | Get my data | I want to download my data, so that I can keep it. | The page opened from the email gives the file, in a readable format. |
-| ACCOUNT-8 | Delete my account | I want to delete my account and my data, so that nothing about me stays on the site. | A popup says that an email was sent. The deletion starts only after the link in the email is opened. |
+| ACCOUNT-6 | Manage my data | GDPR: I want to request a copy of my data, so that I know what the site keeps. | A popup says that an email was sent. The export starts only after the link in the email is opened. |
+| ACCOUNT-7 | Manage my data | GDPR: I want to download my data, so that I can keep it. | The page opened from the email gives the file, in a readable format. |
+| ACCOUNT-8 | Delete my account | I want to delete my account, so that I can leave the site for good. | A popup says that an email was sent. Once the link in the email is opened, the account is closed, the member is logged out and the deletion of their data starts (ACCOUNT-10). |
 | ACCOUNT-9 | Delete my account | As a former member, I want an email when my data is deleted, so that I am sure it is done. | The email is sent once the deletion is finished. |
+| ACCOUNT-10 | Manage my data | GDPR: I want all my data deleted with my account, so that nothing about me stays on the site. | The profile, the room, the contents, the files, the friendships and the notifications are deleted. The team still has to decide whether the chat messages are deleted or anonymised. |
 | SITE-3 | Choose a language | I want the site in English, French or Spanish, so that I read it comfortably. | The switcher is in the footer and the choice is remembered. |
 | SITE-4 | Install the app | I want to install the site as an app, so that I open it like any other app. | It installs from Chrome and opens in its own window. |
 | SITE-5 | Install the app | I want the installed app to open offline, so that I understand what is happening. | It says "No connection" and offers to try again. |
@@ -236,7 +237,7 @@ Draw in this order: activities and steps, then one release at a time, then the t
 
 Read the board again with `get_figjam`, and look at a screenshot of each release. The board is ready when:
 
-- [ ] It has 11 activities, 37 steps and 63 stories: 11 in release 1, 29 in release 2, 19 in release 3 and 4 in release 4.
+- [ ] It has 11 activities, 37 steps and 64 stories: 11 in release 1, 29 in release 2, 20 in release 3 and 4 in release 4.
 - [ ] Every ID of §3 is there exactly once.
 - [ ] Every sticky is under its step and inside its release.
 - [ ] No sticky overlaps another one or goes out of its section, and all texts are readable.
