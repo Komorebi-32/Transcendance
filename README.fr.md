@@ -129,7 +129,6 @@ Les identifiants sont des UUID et les dates sont enregistrées avec leur fuseau 
 | Base de l'API | Valide les requêtes et renvoie toutes les erreurs dans le même format | Merve |
 | Base de l'application web | Pages, navigation, pages d'erreur et appels à l'API avec la progression des envois | Merve |
 | Trois langues | Anglais, français et espagnol, avec un sélecteur de langue | Merve |
-| Exemple | Une petite page « notes » qui montre comment ajouter une fonctionnalité. Elle sera supprimée | Merve |
 
 **En cours, sur des branches**
 

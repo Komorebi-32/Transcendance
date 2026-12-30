@@ -37,7 +37,7 @@ PostgreSQL also listens on this computer only (`127.0.0.1`), for `pnpm dev`.
 
 ## One request, from the click to the database
 
-A member adds a book. This is the path of `POST /api/contents`. (Samira is building the page; the example page `/notes` already works this way.)
+A member adds a book. This is the path of `POST /api/contents`.
 
 ```mermaid
 sequenceDiagram

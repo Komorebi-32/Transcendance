@@ -4,28 +4,28 @@
 
 _Owner: Group A, Platform and data (Merve)_
 
-Every feature goes through the same layers, in the same order: the shared contract, the table, the API, the page, the texts, the tests. This guide walks through them with a working example you can open, run and copy.
+Every feature goes through the same layers, in the same order: the shared contract, the table, the API, the page, the texts, the tests. This guide walks through them with a small example.
 
-**The example: notes.** Anyone can post a short note and see the list. It is not part of the product, only a reference: it will be removed (with a migration) once every group has a real module to point to. The excerpts below stay in this guide after that.
+**The example: notes.** Anyone can post a short note and see the list. It was removed from the code on December 30, 2026 (issue #113): the excerpts stay here, because they are short.
 
-Try it: `make`, then https://localhost:8443/notes (or the link on the home page).
+**In the real code,** look at the profile (the files in the table below), then open it: `make`, `make seed`, and https://localhost:8443/profile/edit.
 
 ---
 
 ## The steps at a glance
 
-| #   | Step              | Where (your feature)                                    | Example                                        |
-| --- | ----------------- | ------------------------------------------------------- | ---------------------------------------------- |
-| 1   | Shared contract   | `packages/shared/src/`                                  | `notes.ts`                                     |
-| 2   | Table + migration | `apps/api/prisma/`                                      | `model Note`, `migrations/…_add_notes/`        |
-| 3   | Service           | `apps/api/src/modules/<area>/`                          | `notes.service.ts`                             |
-| 4   | Controller        | same folder                                             | `notes.controller.ts`                          |
-| 5   | Module            | same folder + `app.module.ts`                           | `notes.module.ts`                              |
-| 6   | API tests         | same folder, `*.spec.ts`                                | `notes.spec.ts`                                |
-| 7   | Page              | `apps/web/src/features/<area>/`                         | `notes.data.ts`, `NotesPage.tsx`, `routes.tsx` |
-| 8   | Texts             | `apps/web/src/i18n/locales/<language>/<namespace>.json` | `common.json`, `notes` block                   |
-| 9   | Web tests         | next to the code, `*.test.ts`                           | `notes.data.test.ts`                           |
-| 10  | Try it, then PR   | —                                                       | —                                              |
+| #   | Step              | Where (your feature)                                    | Real example: the profile                              |
+| --- | ----------------- | ------------------------------------------------------- | ------------------------------------------------------ |
+| 1   | Shared contract   | `packages/shared/src/`                                  | `social/profiles.ts`                                   |
+| 2   | Table + migration | `apps/api/prisma/`                                      | `bio` in `model User`, `migrations/…_add_users_bio/`   |
+| 3   | Service           | `apps/api/src/modules/<area>/`                          | `profiles.service.ts`                                  |
+| 4   | Controller        | same folder                                             | `profiles.controller.ts`                               |
+| 5   | Module            | same folder + `app.module.ts`                           | `social.module.ts`                                     |
+| 6   | API tests         | same folder, `*.spec.ts`                                | `profiles.spec.ts`                                     |
+| 7   | Page              | `apps/web/src/features/<area>/`                         | `profile.data.ts`, `EditProfilePage.tsx`, `routes.tsx` |
+| 8   | Texts             | `apps/web/src/i18n/locales/<language>/<namespace>.json` | `social.json`                                          |
+| 9   | Web tests         | next to the code, `*.test.ts`                           | `EditProfilePage.test.tsx`                             |
+| 10  | Try it, then PR   | —                                                       | —                                                      |
 
 Your `<area>` and namespace: `identity` and `room` (Benjamin), `social` (Amandine), `content` (Samira).
 
@@ -273,7 +273,7 @@ You never edit `app/router.tsx`: it already includes your group's list (see [con
 
 ## 8. Texts
 
-Every text of the page goes in your namespace, in the 3 languages ([i18n.md](i18n.md)). The example keeps its texts in `common` (a `notes` block), because group A has no namespace of its own for features.
+Every text of the page goes in your namespace, in the 3 languages ([i18n.md](i18n.md)). The profile keeps its texts in `social`. (a `notes` block), because group A has no namespace of its own for features.
 
 **Validation messages are already translated.** The web app gives Zod one message per kind of problem: required, too short, too long, wrong format, invalid ("Enter at most 280 characters.", "Saisissez au plus 280 caractères."…). Every shared schema checked in the web app uses them, so a form needs no text of its own for that. See [i18n.md](i18n.md#form-validation-messages).
 
@@ -290,7 +290,7 @@ it('stops an empty note before any request', async () => {
 });
 ```
 
-See `apps/web/src/features/notes/notes.data.test.ts` for the whole file: the page from the URL, the checks, a successful send, an API failure.
+See `apps/web/src/features/content/content.data.test.ts` for a whole file, and `EditProfilePage.test.tsx` to test the page itself.
 
 ## 10. Try it, then open the PR
 
