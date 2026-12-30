@@ -181,7 +181,7 @@ Each story applies to a member, unless stated otherwise.
 | ID | Step | Story | Done when |
 |---|---|---|---|
 | ROOM-6 | Enter my room | I want to explore my room in 3D, so that it feels more real. | The same objects open the same pages as in 2D. |
-| ROOM-7 | Move around | I want a menu where the categories orbit like planets, so that browsing is more fun. | Each planet is a real link. The movement stops for members who prefer reduced motion. |
+| ROOM-7 | Move around | Mobile version: I want a menu where the categories orbit like planets, so that browsing is more fun. | Each planet is a real link. The movement stops for members who prefer reduced motion. |
 | CONT-9 | Add a content | I want to create my own category in the treasure chest, so that I share other passions. | The category has a name and uses the shared fields. |
 | VISIT-6 | Open a room | As a visitor, I want to view a public room without an account, so that I can discover the site before joining. | Only public rooms open, in read-only mode. |
 

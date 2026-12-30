@@ -181,7 +181,7 @@ Chaque story concerne un membre, sauf indication contraire.
 | ID | Étape | Story | Terminé quand |
 |---|---|---|---|
 | ROOM-6 | Entrer dans ma pièce | Je veux explorer ma pièce en 3D, pour qu'elle paraisse plus réelle. | Les mêmes objets ouvrent les mêmes pages qu'en 2D. |
-| ROOM-7 | Me déplacer | Je veux un menu où les catégories tournent en orbite comme des planètes, pour naviguer de façon plus amusante. | Chaque planète est un vrai lien. Le mouvement s'arrête pour les membres qui préfèrent moins d'animations. |
+| ROOM-7 | Me déplacer | Version mobile : Je veux un menu où les catégories tournent en orbite comme des planètes, pour naviguer de façon plus amusante. | Chaque planète est un vrai lien. Le mouvement s'arrête pour les membres qui préfèrent moins d'animations. |
 | CONT-9 | Ajouter un contenu | Je veux créer ma propre catégorie dans le coffre au trésor, pour partager d'autres passions. | La catégorie a un nom et utilise les champs communs. |
 | VISIT-6 | Ouvrir une pièce | En tant que visiteur, je veux voir une pièce publique sans compte, pour découvrir le site avant de m'inscrire. | Seules les pièces publiques s'ouvrent, en lecture seule. |
 
