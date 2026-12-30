@@ -91,7 +91,7 @@ Le fichier est enregistré sous un nom généré (un UUID) dans le dossier `UPLO
 Renvoie un fichier, pour qu'une page puisse l'afficher. Code : `apps/api/src/modules/content/` (sous-issue #33).
 
 - **Réponse :** `200` avec le fichier lui-même, et son type dans `Content-Type` (`image/png`, `image/jpeg` ou `application/pdf`).
-- **Qui peut le voir :** un fichier suit la visibilité de la pièce de son propriétaire. Le propriétaire le voit toujours ; pour une pièce `public`, tout le monde ; pour une pièce `friends_only`, seulement les amis acceptés ; pour une pièce `private`, personne d'autre. Une exception : l'avatar d'un membre est visible par tout le monde, quelle que soit sa pièce. Tant que la connexion n'existe pas, le membre qui regarde est le membre de démo Ada.
+- **Qui peut le voir :** un fichier suit la visibilité de la pièce de son propriétaire. Le propriétaire le voit toujours ; pour une pièce `public`, tous les membres connectés ([décision 0006](../decisions/0006-accounts-and-room-access.fr.md)) ; pour une pièce `friends_only`, seulement les amis acceptés ; pour une pièce `private`, personne d'autre. Une exception : l'avatar d'un membre est visible par tout le monde, quelle que soit sa pièce. Tant que la connexion n'existe pas, le membre qui regarde est le membre de démo Ada.
 
 | Problème                                  | Code d'erreur       | Statut |
 | ----------------------------------------- | ------------------- | ------ |
