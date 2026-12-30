@@ -52,6 +52,10 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 
 - Members add a content only with the "Add content" button of the menu (§4). In the room, they only browse contents.
 
+**Decisions (Dec 30)**
+
+- The display name has one limit everywhere: 50 characters, `DISPLAY_NAME_MAX_LENGTH` in `@ft/shared`. The profile already uses it, and the sign-up form must use the same constant (§5.1).
+
 # Front: details
 
 Context: subject p. 9 requires a "frontend that is clear, responsive, and accessible across all devices". Evaluators ask every team member to explain their code (p. 2-3, p. 6), and only fully demonstrable modules count (p. 11).
@@ -265,7 +269,7 @@ Every page ends with a footer: links to the Privacy Policy and the Terms of Serv
 
 | Page | What it does | Needed by | v1 |
 |---|---|---|---|
-| Welcome | Presents the site and holds the sign-up and log-in forms | Mandatory part (auth), OAuth 2.0 | Yes |
+| Welcome | Presents the site and holds the sign-up and log-in forms. In the sign-up form, the display name follows the same rule as in the profile: 1 to 50 characters, with `DISPLAY_NAME_MAX_LENGTH` from `@ft/shared` | Mandatory part (auth), OAuth 2.0 | Yes |
 | Create and edit profile | One page: empty when the member creates their profile, filled with their current info to edit it. Includes the avatar upload. Its texts are checked by the moderation AI: a flagged text is refused, with the reason | Standard user management, Content moderation AI | Yes |
 | Showcase room | The room image, with the site title and the icon menu (§4). Visitors see the same page in read-only mode: the owner's name, no add buttons, and only if the room's visibility allows it (public, friends only or private) | The product (not a module) | Yes, own room only. Visitor mode comes later |
 | Add and edit a content | A form to add a content to one category (art medium): the shared fields, then the fields of its category. Shows the upload progress, a preview, a delete button and the tags suggested by image recognition. The same page, filled in, edits a content. Its texts are checked by the moderation AI: a flagged text is refused in the form, with the reason | File upload, Image recognition, Content moderation AI | Yes, add only. Edit comes later |

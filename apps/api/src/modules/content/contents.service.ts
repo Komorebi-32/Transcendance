@@ -4,7 +4,7 @@ import { ApiException } from '../../common/errors/api.exception';
 import { AppEventsService } from '../../common/events/app-events.service';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import type { Content as ContentRow } from '../../generated/prisma/client';
-import { findDemoMember } from './demo-member';
+import { findDemoMember } from '../../common/demo-member';
 
 /**
  * Saves the contents of a room in the contents table. The controller has already

@@ -54,6 +54,10 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 
 - Les membres ajoutent un contenu uniquement avec le bouton « Ajouter un contenu » du menu (§4). Dans la pièce, ils ne font que parcourir les contenus.
 
+**Décisions (30 déc.)**
+
+- Le nom affiché a une seule limite partout : 50 caractères, `DISPLAY_NAME_MAX_LENGTH` dans `@ft/shared`. Le profil l'utilise déjà, et le formulaire d'inscription doit utiliser la même constante (§5.1).
+
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
 **2D (une image plate, quel que soit son style : §3.2)**
@@ -260,7 +264,7 @@ Chaque page se termine par un pied de page : les liens vers la Politique de conf
 
 | Page | Ce qu'elle fait | Demandée par | v1 |
 |---|---|---|---|
-| Accueil | Présente le site et contient les formulaires d'inscription et de connexion | Partie obligatoire (authentification), OAuth 2.0 | Oui |
+| Accueil | Présente le site et contient les formulaires d'inscription et de connexion. Dans le formulaire d'inscription, le nom affiché suit la même règle que dans le profil : 1 à 50 caractères, avec `DISPLAY_NAME_MAX_LENGTH` de `@ft/shared` | Partie obligatoire (authentification), OAuth 2.0 | Oui |
 | Création et modification du profil | Une seule page : vide quand le membre crée son profil, remplie avec ses infos actuelles pour les modifier. Contient l'upload de l'avatar. Ses textes sont vérifiés par l'IA de modération : un texte signalé est refusé, avec la raison | Gestion utilisateur standard, IA de modération de contenu | Oui |
 | Showcase room | L'image de la pièce, avec le titre du site et le menu d'icônes (§4). Les visiteurs voient la même page en lecture seule : le nom du propriétaire, pas de boutons d'ajout, et seulement si la visibilité de la pièce le permet (publique, amis seulement ou privée) | Le produit (pas un module) | Oui, sa propre pièce seulement. Le mode visiteur vient plus tard |
 | Ajout et modification d'un contenu | Un formulaire pour ajouter un contenu à une catégorie (médium artistique) : les champs communs, puis les champs de sa catégorie. Montre la progression de l'upload, un aperçu, un bouton de suppression et les tags proposés par la reconnaissance d'images. La même page, pré-remplie, modifie un contenu. Ses textes sont vérifiés par l'IA de modération : un texte signalé est refusé dans le formulaire, avec la raison | Upload et gestion de fichiers, Reconnaissance et tagging d'images, IA de modération de contenu | Oui, ajout seulement. La modification vient plus tard |
