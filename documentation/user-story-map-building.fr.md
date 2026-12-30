@@ -91,7 +91,7 @@ Les deux lignes du haut de la carte, dans l'ordre où un membre les rencontre. L
 
 - **ID** : le code de l'activité et un numéro. Un ID ne change jamais, même si la story passe dans une autre release. L'ID d'une story supprimée n'est pas réutilisé.
 - **Étape** : la colonne de la carte, écrite exactement comme au §2, sans son ✅.
-- **Groupe** : le groupe qui réalise la story : A (Merve), B (Benjamin), C (Amandine) ou D (Samira), selon la répartition de [modules_and_workload.fr.md](modules_and_workload.fr.md) §6.2. La pièce en 3D est un stretch pour Matthieu, qui n'a pas de groupe. Cette colonne reste dans ce doc et n'est pas copiée sur le tableau.
+- **Groupe** : le groupe qui réalise la story : A (Merve), B (Benjamin), C (Amandine) ou D (Samira), selon la répartition de [modules_and_workload.fr.md](modules_and_workload.fr.md) §6.2. La pièce en 3D est un stretch pour Matthieu, qui n'a pas de groupe. Sur les tableaux, c'est la couleur du sticky qui le montre (§4.2).
 - **Terminé quand** : ce qui doit marcher. Cette colonne reste dans ce doc et n'est pas copiée sur le tableau.
 - **✅ et un numéro** : la story est terminée. Le numéro mène à la pull request qui l'a terminée (§4.2).
 
@@ -207,12 +207,16 @@ Il y a **deux tableaux** : un [en anglais](https://www.figma.com/board/cuVwovaLS
 | Activité (§2) | Rectangle avec texte, aussi large que toutes ses étapes | Bleu | Le nom de l'activité, sans son code |
 | Étape (§2) | Rectangle avec texte, 240 px de large | Bleu clair | Le nom de l'étape |
 | Release (§3) | Section, aussi large que toute la carte | 1 : vert clair, 2 : jaune clair, 3 : orange clair, 4 : gris clair | `Release 1 - v1: the four pages`, et ainsi de suite |
-| Story d'un membre | Sticky carré | Jaune `#FFE299` | L'ID sur la première ligne, puis la story |
-| Story d'un visiteur | Sticky carré | Violet `#D3BDFF` | L'ID sur la première ligne, puis la story |
+| Story du groupe A | Sticky carré | Violet `#D3BDFF` | L'ID sur la première ligne, puis la story |
+| Story du groupe B | Sticky carré | Bleu `#A8DAFF` | L'ID sur la première ligne, puis la story |
+| Story du groupe C | Sticky carré | Vert `#B3EFBD` | L'ID sur la première ligne, puis la story |
+| Story du groupe D | Sticky carré | Jaune `#FFE299` | L'ID sur la première ligne, puis la story |
+| Story de la pièce en 3D (ROOM-6, sans groupe) | Sticky carré | Gris `#E6E6E6` | L'ID sur la première ligne, puis la story |
 
 - Copie les textes mot pour mot : depuis la [version anglaise](user-story-map-building.md) de ce doc pour le tableau anglais, depuis la version française pour le tableau français. N'abrège, ne reformule, n'ajoute et ne fusionne aucune story.
 - La table donne les textes du tableau anglais. Les deux tableaux ont les mêmes éléments, les mêmes ID, les mêmes couleurs, la même mise en page et les mêmes ✅.
-- **Terminé** : sur les tableaux, un ✅ se met devant le texte, avec le numéro de la pull request pour une story : par exemple `✅ PROF-1 #110` ou `✅ Gérer mon avatar`. Ajoute un exemple à la légende.
+- La couleur d'un sticky montre le groupe de sa story (la colonne Groupe du §3). Les couleurs sont proches de celles des labels `group:` sur GitHub.
+- **Terminé** : sur les tableaux, un ✅ se met devant le texte, avec le numéro de la pull request pour une story : par exemple `✅ PROF-1 #110` ou `✅ Gérer mon avatar`. Ajoute un exemple à la légende, sur un sticky blanc, parce qu'il peut aller avec n'importe quel groupe.
     - Une story reçoit son ✅ quand tout ce que dit son « Terminé quand » marche sur `main`.
     - Une étape reçoit son ✅ quand toutes ses stories en ont un. Les stories de la release 4 ne comptent pas, parce qu'elles sont optionnelles.
     - Les ✅ se mettent d'abord dans ce doc, à côté de l'ID au §3 et à côté de l'étape au §2, dans les deux langues. Ils sont ensuite copiés sur les deux tableaux. Dans ce doc et sur les tableaux, le numéro d'une story est un lien vers sa pull request.
@@ -248,7 +252,7 @@ Relis chaque tableau avec `get_figjam`, et regarde une capture d'écran de chaqu
 
 - [ ] Il a 11 activités, 37 étapes et 64 stories : 11 dans la release 1, 29 dans la release 2, 20 dans la release 3 et 4 dans la release 4.
 - [ ] Chaque ID du §3 y est exactement une fois.
-- [ ] Chaque sticky est sous son étape et dans sa release.
+- [ ] Chaque sticky est sous son étape et dans sa release, et a la couleur de son groupe.
 - [ ] Chaque étape avec un ✅ a un ✅ sur toutes ses stories des releases 1 à 3, et chaque étape dont toutes ces stories sont terminées a son ✅.
 - [ ] Le tableau français a les mêmes stories et les mêmes ✅ que le tableau anglais.
 - [ ] Aucun sticky n'en recouvre un autre ni ne sort de sa section, et tous les textes sont lisibles.

@@ -91,7 +91,7 @@ The top two rows of the map, in the order a member meets them. The numbered item
 
 - **ID**: the code of the activity and a number. An ID never changes, even if the story moves to another release. The ID of a deleted story is not used again.
 - **Step**: the column of the map, written exactly as in §2, without its ✅.
-- **Group**: the group that implements the story: A (Merve), B (Benjamin), C (Amandine) or D (Samira), as split in [modules_and_workload.md](modules_and_workload.md) §6.2. The 3D room is a stretch for Matthieu, who has no group. It stays in this doc and is not copied to the board.
+- **Group**: the group that implements the story: A (Merve), B (Benjamin), C (Amandine) or D (Samira), as split in [modules_and_workload.md](modules_and_workload.md) §6.2. The 3D room is a stretch for Matthieu, who has no group. On the boards, the color of the sticky shows it (§4.2).
 - **Done when**: what must work. It stays in this doc and is not copied to the board.
 - **✅ and a number**: the story is done. The number links to the pull request that completed it (§4.2).
 
@@ -207,12 +207,16 @@ There are **two boards**: one [in English](https://www.figma.com/board/cuVwovaLS
 | Activity (§2) | Rectangle with text, as wide as all its steps | Blue | The name of the activity, without its code |
 | Step (§2) | Rectangle with text, 240 px wide | Light blue | The name of the step |
 | Release (§3) | Section, as wide as the whole map | 1: light green, 2: light yellow, 3: light orange, 4: light gray | `Release 1 - v1: the four pages`, and so on |
-| Story of a member | Square sticky | Yellow `#FFE299` | The ID on the first line, then the story |
-| Story of a visitor | Square sticky | Violet `#D3BDFF` | The ID on the first line, then the story |
+| Story of group A | Square sticky | Violet `#D3BDFF` | The ID on the first line, then the story |
+| Story of group B | Square sticky | Blue `#A8DAFF` | The ID on the first line, then the story |
+| Story of group C | Square sticky | Green `#B3EFBD` | The ID on the first line, then the story |
+| Story of group D | Square sticky | Yellow `#FFE299` | The ID on the first line, then the story |
+| Story of the 3D room (ROOM-6, no group) | Square sticky | Gray `#E6E6E6` | The ID on the first line, then the story |
 
 - Copy the texts word for word: from the English version of this doc for the English board, from the [French version](user-story-map-building.fr.md) for the French board. Do not shorten, reword, add or merge stories.
 - The table gives the texts of the English board. Both boards have the same elements, IDs, colors, layout and ✅.
-- **Completed**: on the boards, a ✅ goes in front of the text, with the number of the pull request for a story: for example `✅ PROF-1 #110` or `✅ Manage my avatar`. Add a sample of it to the legend.
+- The color of a sticky shows the group of its story (the Group column of §3). The colors are close to those of the `group:` labels on GitHub.
+- **Completed**: on the boards, a ✅ goes in front of the text, with the number of the pull request for a story: for example `✅ PROF-1 #110` or `✅ Manage my avatar`. Add a sample of it to the legend, on a white sticky, because it can go with any group.
     - A story gets its ✅ when everything in its "Done when" works on `main`.
     - A step gets its ✅ when all its stories have one. The stories of release 4 do not count, because they are optional.
     - The ✅ are set in this doc first, next to the ID in §3 and next to the step in §2, in both languages. They are then copied to the two boards. In this doc and on the boards, the number of a story is a link to its pull request.
@@ -248,7 +252,7 @@ Read each board again with `get_figjam`, and look at a screenshot of each releas
 
 - [ ] It has 11 activities, 37 steps and 64 stories: 11 in release 1, 29 in release 2, 20 in release 3 and 4 in release 4.
 - [ ] Every ID of §3 is there exactly once.
-- [ ] Every sticky is under its step and inside its release.
+- [ ] Every sticky is under its step and inside its release, and has the color of its group.
 - [ ] Every step with a ✅ has a ✅ on all its stories of releases 1 to 3, and every step whose stories of these releases are all completed has its ✅.
 - [ ] The French board has the same stories and the same ✅ as the English one.
 - [ ] No sticky overlaps another one or goes out of its section, and all texts are readable.
