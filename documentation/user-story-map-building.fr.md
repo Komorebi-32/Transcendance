@@ -64,7 +64,7 @@ Les deux lignes du haut de la carte, dans l'ordre où un membre les rencontre. L
 6. **Visiter une pièce** (`VISIT`)
     - Ouvrir une pièce
     - Regarder autour de moi
-    - Voir en direct
+    - Voir les mises à jour en direct
 7. **Gérer mes amis** (`FRIEND`)
     - Voir le profil d'un membre
     - Demander en ami
@@ -132,8 +132,8 @@ Chaque story concerne un membre, sauf indication contraire.
 | FIND-5 | Parcourir les résultats | Je veux des résultats répartis en plusieurs pages, pour qu'une longue liste reste lisible. | Les résultats ont leur propre page. Les filtres sont gardés d'une page à l'autre. |
 | VISIT-1 | Ouvrir une pièce | Je veux ouvrir une pièce publique ou celle d'un ami, pour découvrir ce que l'autre aime. | Le nom du propriétaire est affiché. Une pièce « amis seulement » ne s'ouvre que pour les amis acceptés. |
 | VISIT-3 | Regarder autour de moi | Je veux parcourir les contenus de la pièce que je visite, pour mieux connaître son propriétaire. | La pièce est en lecture seule : on ne peut rien ajouter, modifier ou supprimer. |
-| VISIT-4 | Voir en direct | Je veux voir qui d'autre est dans la pièce, pour ne pas me sentir seul. | La liste se met à jour quand quelqu'un entre ou sort. |
-| VISIT-5 | Voir en direct | Je veux que les nouveaux contenus apparaissent pendant ma visite, pour toujours voir les derniers. | Ils apparaissent sans recharger la page. |
+| VISIT-4 | Voir les mises à jour en direct | Je veux voir qui d'autre est dans la pièce, pour ne pas me sentir seul. | La liste se met à jour quand quelqu'un entre ou sort. |
+| VISIT-5 | Voir les mises à jour en direct | Je veux que les nouveaux contenus apparaissent pendant ma visite, pour toujours voir les derniers. | Ils apparaissent sans recharger la page. |
 | FRIEND-1 | Voir le profil d'un membre | Je veux voir le profil de quelqu'un, pour décider de visiter sa pièce ou de l'ajouter en ami. | Il montre l'avatar, le nom, le statut en ligne et un lien vers la pièce. Le lien est caché quand la pièce est fermée au membre. |
 | FRIEND-2 | Demander en ami | Je veux envoyer une demande d'ami, pour qu'on partage nos pièces. | Il ne peut pas y avoir deux demandes en même temps entre deux membres. |
 | FRIEND-3 | Demander en ami | Je veux annuler une demande envoyée, pour pouvoir changer d'avis. | Seule une demande en attente peut être annulée. |
@@ -158,7 +158,7 @@ Chaque story concerne un membre, sauf indication contraire.
 | JOIN-7 | Retrouver l'accès | En tant que membre qui a perdu son téléphone, je veux me connecter avec un code de récupération, pour ne pas être bloqué. | Chaque code marche une fois. |
 | PROF-5 | Modifier mes infos | Je veux savoir pourquoi un texte de mon profil est refusé, pour le corriger. | La raison donnée par l'IA de modération est affichée et le texte reste dans le formulaire. |
 | CONT-8 | Ajouter un contenu | Je veux savoir pourquoi le texte d'un contenu est refusé, pour le corriger. | La raison donnée par l'IA de modération est affichée et le formulaire reste rempli. |
-| CHAT-3 | Échanger des messages | Je veux savoir pourquoi un message est refusé, pour le reformuler. | Le message n'est pas envoyé et son auteur est averti. |
+| CHAT-3 | Échanger des messages | Je veux savoir pourquoi un message est refusé, pour le reformuler. | Le message n'est pas envoyé et la raison donnée par l'IA de modération est affichée. |
 | NOTIF-1 | Être notifié | Je veux des notifications en direct, pour ne pas rater ce qui me concerne. | Elles apparaissent sans recharger la page. L'équipe doit encore se mettre d'accord sur les actions qui notifient, et qui elles notifient. |
 | NOTIF-2 | Consulter les notifications | Je veux ouvrir la liste de mes notifications, pour rattraper ce que j'ai manqué. | Elle s'ouvre depuis l'icône cloche. Chaque notification mène à ce dont elle parle. |
 | NOTIF-3 | Consulter les notifications | Je veux marquer des notifications comme lues, pour ne voir que ce qui est nouveau. | Le nombre de notifications non lues se met à jour. |
