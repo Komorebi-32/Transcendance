@@ -7,7 +7,7 @@ Instructions for an AI to generate the User Story Map of this project in FigJam,
 - §1 to §3 are the content of the map.
 - §4 says how to draw it.
 
-This doc is the source and the board is a copy of it. To change a story, change it here first, then on the board.
+This doc is the source and the two boards, English and French, are copies of it (§4.2). To change a story, change it here first, then on the boards.
 
 Sources: [modules_and_workload.md](modules_and_workload.md), [front.md](front.md), [database_schema.md](database_schema.md), `en.subject.transcenDANCE.pdf`. Last update: Dec 30 2026.
 
@@ -189,12 +189,14 @@ Each story applies to a member, unless stated otherwise.
 
 ## 4.1 Before drawing
 
-1. Ask which Figma team holds the board. The student plan is on the 42AI team: the personal team is limited to a few calls per month.
+1. Use the 42AI team in Figma to draw the boards.
 2. Load the skills `figma-create-new-file`, `figma-use` and `figma-use-figjam`, with its references on sections, stickies, shapes, text, colors and positions.
-3. If a board already exists, read it with `get_figjam` and update it instead of creating a second one. Never delete a sticky that is not in this doc: it may come from a teammate. List it in your report.
-4. Otherwise, create a **FigJam** file named `Showcase Room - User Story Map`.
+3. If a board already exists in a language, read it with `get_figjam` and update it instead of creating another one in that language. Keep every ✅ already on the English board (§4.2). Never delete a sticky that is not in this doc: it may come from a teammate. List it in your report.
+4. Otherwise, create a **FigJam** file named `Showcase Room - User Story Map` for the English board, or `Showcase Room - User Story Map (FR)` for the French one.
 
 ## 4.2 What each element becomes
+
+There are **two boards**: one in English and one in French. The French board is the translation of the English one: if they differ, the English board prevails, and the French one is corrected.
 
 | Element | FigJam node | Color | Text |
 |---|---|---|---|
@@ -206,7 +208,12 @@ Each story applies to a member, unless stated otherwise.
 | Story of a member | Square sticky | Yellow `#FFE299` | The ID on the first line, then the story |
 | Story of a visitor | Square sticky | Violet `#D3BDFF` | The ID on the first line, then the story |
 
-- The board is in English. Copy the texts word for word from the English version of this doc. Do not shorten, translate, add or merge stories.
+- Copy the texts word for word: from the English version of this doc for the English board, from the [French version](user-story-map-building.fr.md) for the French board. Do not shorten, reword, add or merge stories.
+- The table gives the texts of the English board. Both boards have the same elements, IDs, colors, layout and ✅.
+- **Completed**: a ✅ goes in front of the text, for example `✅ JOIN-1` or `✅ Log in`. Add a sample of it to the legend.
+    - A story gets its ✅ when everything in its "Done when" works on `main`.
+    - A step gets its ✅ when all its stories have one. The stories of release 4 do not count, because they are optional.
+    - The ✅ are only on the boards, not in this doc. Put them on the English board first, then on the French one.
 - Take the colors from the FigJam palettes of the skill. Hide the author on the stickies.
 - No arrows: the position gives the meaning.
 
@@ -233,13 +240,15 @@ Title                            Legend
 
 Draw in this order: activities and steps, then one release at a time, then the title and the legend.
 
-## 4.4 Check the board
+## 4.4 Check the boards
 
-Read the board again with `get_figjam`, and look at a screenshot of each release. The board is ready when:
+Read each board again with `get_figjam`, and look at a screenshot of each release. A board is ready when:
 
 - [ ] It has 11 activities, 37 steps and 64 stories: 11 in release 1, 29 in release 2, 20 in release 3 and 4 in release 4.
 - [ ] Every ID of §3 is there exactly once.
 - [ ] Every sticky is under its step and inside its release.
+- [ ] Every step with a ✅ has a ✅ on all its stories of releases 1 to 3, and every step whose stories of these releases are all completed has its ✅.
+- [ ] The French board has the same stories and the same ✅ as the English one.
 - [ ] No sticky overlaps another one or goes out of its section, and all texts are readable.
 
-Then give the link to the board, and report anything that is missing or different from this doc.
+Then give the links to the boards, and report anything that is missing or different from this doc.

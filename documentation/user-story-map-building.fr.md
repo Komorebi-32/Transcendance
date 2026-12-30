@@ -7,7 +7,7 @@ Des instructions pour qu'une IA génère la User Story Map de ce projet dans Fig
 - Les §1 à §3 sont le contenu de la carte.
 - Le §4 dit comment la dessiner.
 
-Ce doc est la source et le tableau en est une copie. Pour changer une story, change-la d'abord ici, puis sur le tableau.
+Ce doc est la source et les deux tableaux, anglais et français, en sont des copies (§4.2). Pour changer une story, change-la d'abord ici, puis sur les tableaux.
 
 Sources : [modules_and_workload.fr.md](modules_and_workload.fr.md), [front.fr.md](front.fr.md), [database_schema.fr.md](database_schema.fr.md), `en.subject.transcenDANCE.pdf`. Dernière mise à jour : 30 déc. 2026.
 
@@ -189,12 +189,14 @@ Chaque story concerne un membre, sauf indication contraire.
 
 ## 4.1 Avant de dessiner
 
-1. Demande quelle équipe Figma accueille le tableau. L'offre étudiante est sur l'équipe 42AI : l'équipe personnelle est limitée à quelques appels par mois.
+1. Utilise l'équipe 42AI dans Figma pour dessiner les tableaux.
 2. Charge les skills `figma-create-new-file`, `figma-use` et `figma-use-figjam`, avec ses références sur les sections, les stickies, les formes, le texte, les couleurs et les positions.
-3. Si un tableau existe déjà, lis-le avec `get_figjam` et mets-le à jour au lieu d'en créer un deuxième. Ne supprime jamais un sticky qui n'est pas dans ce doc : il vient peut-être d'un coéquipier. Signale-le dans ton compte rendu.
-4. Sinon, crée un fichier **FigJam** nommé `Showcase Room - User Story Map`.
+3. Si un tableau existe déjà dans une langue, lis-le avec `get_figjam` et mets-le à jour au lieu d'en créer un autre dans cette langue. Garde tous les ✅ déjà présents sur le tableau anglais (§4.2). Ne supprime jamais un sticky qui n'est pas dans ce doc : il vient peut-être d'un coéquipier. Signale-le dans ton compte rendu.
+4. Sinon, crée un fichier **FigJam** nommé `Showcase Room - User Story Map` pour le tableau anglais, ou `Showcase Room - User Story Map (FR)` pour le tableau français.
 
 ## 4.2 Ce que devient chaque élément
+
+Il y a **deux tableaux** : un en anglais et un en français. Le tableau français est la traduction du tableau anglais : s'ils diffèrent, le tableau anglais fait foi, et le français est corrigé.
 
 | Élément | Objet FigJam | Couleur | Texte |
 |---|---|---|---|
@@ -206,7 +208,12 @@ Chaque story concerne un membre, sauf indication contraire.
 | Story d'un membre | Sticky carré | Jaune `#FFE299` | L'ID sur la première ligne, puis la story |
 | Story d'un visiteur | Sticky carré | Violet `#D3BDFF` | L'ID sur la première ligne, puis la story |
 
-- Le tableau est en anglais. Copie les textes mot pour mot depuis la version anglaise de ce doc. N'abrège, ne traduis, n'ajoute et ne fusionne aucune story.
+- Copie les textes mot pour mot : depuis la [version anglaise](user-story-map-building.md) de ce doc pour le tableau anglais, depuis la version française pour le tableau français. N'abrège, ne reformule, n'ajoute et ne fusionne aucune story.
+- La table donne les textes du tableau anglais. Les deux tableaux ont les mêmes éléments, les mêmes ID, les mêmes couleurs, la même mise en page et les mêmes ✅.
+- **Terminé** : un ✅ se met devant le texte, par exemple `✅ JOIN-1` ou `✅ Se connecter`. Ajoute un exemple à la légende.
+    - Une story reçoit son ✅ quand tout ce que dit son « Terminé quand » marche sur `main`.
+    - Une étape reçoit son ✅ quand toutes ses stories en ont un. Les stories de la release 4 ne comptent pas, parce qu'elles sont optionnelles.
+    - Les ✅ sont seulement sur les tableaux, pas dans ce doc. Mets-les d'abord sur le tableau anglais, puis sur le français.
 - Prends les couleurs dans les palettes FigJam du skill. Cache l'auteur sur les stickies.
 - Pas de flèches : c'est la position qui donne le sens.
 
@@ -233,13 +240,15 @@ Titre                            Légende
 
 Dessine dans cet ordre : les activités et les étapes, puis une release à la fois, puis le titre et la légende.
 
-## 4.4 Vérifier le tableau
+## 4.4 Vérifier les tableaux
 
-Relis le tableau avec `get_figjam`, et regarde une capture d'écran de chaque release. Le tableau est prêt quand :
+Relis chaque tableau avec `get_figjam`, et regarde une capture d'écran de chaque release. Un tableau est prêt quand :
 
 - [ ] Il a 11 activités, 37 étapes et 64 stories : 11 dans la release 1, 29 dans la release 2, 20 dans la release 3 et 4 dans la release 4.
 - [ ] Chaque ID du §3 y est exactement une fois.
 - [ ] Chaque sticky est sous son étape et dans sa release.
+- [ ] Chaque étape avec un ✅ a un ✅ sur toutes ses stories des releases 1 à 3, et chaque étape dont toutes ces stories sont terminées a son ✅.
+- [ ] Le tableau français a les mêmes stories et les mêmes ✅ que le tableau anglais.
 - [ ] Aucun sticky n'en recouvre un autre ni ne sort de sa section, et tous les textes sont lisibles.
 
-Donne ensuite le lien du tableau, et signale tout ce qui manque ou diffère de ce doc.
+Donne ensuite les liens des tableaux, et signale tout ce qui manque ou diffère de ce doc.
