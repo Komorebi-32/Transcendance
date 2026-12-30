@@ -45,7 +45,7 @@ Les deux lignes du haut de la carte, dans l'ordre où un membre les rencontre. L
     - Se déconnecter
 2. **Gérer mon profil** (`PROF`)
     - Modifier mes infos
-    - Gérer mon avatar
+    - Gérer mon avatar ✅
     - Voir mon profil
 3. **Explorer ma pièce** (`ROOM`)
     - Entrer dans ma pièce
@@ -53,7 +53,7 @@ Les deux lignes du haut de la carte, dans l'ordre où un membre les rencontre. L
     - Parcourir une catégorie
 4. **Gérer mes contenus** (`CONT`)
     - Ajouter un contenu
-    - Joindre un fichier
+    - Joindre un fichier ✅
     - Taguer un contenu
     - Ouvrir un contenu
     - Modifier ou supprimer un contenu
@@ -83,15 +83,16 @@ Les deux lignes du haut de la carte, dans l'ordre où un membre les rencontre. L
     - Gérer mes données
     - Supprimer mon compte
 11. **Utiliser le site à ma façon** (`SITE`)
-    - Choisir une langue
-    - Installer l'app
+    - Choisir une langue ✅
+    - Installer l'app ✅
     - Lire les pages légales
 
 # 3. User stories par release
 
 - **ID** : le code de l'activité et un numéro. Un ID ne change jamais, même si la story passe dans une autre release. L'ID d'une story supprimée n'est pas réutilisé.
-- **Étape** : la colonne de la carte, écrite exactement comme au §2.
+- **Étape** : la colonne de la carte, écrite exactement comme au §2, sans son ✅.
 - **Terminé quand** : ce qui doit marcher. Cette colonne reste dans ce doc et n'est pas copiée sur le tableau.
+- **✅ et un numéro** : la story est terminée. Le numéro mène à la pull request qui l'a terminée (§4.2).
 
 ## Release 1 : v1, les quatre pages
 
@@ -102,14 +103,14 @@ Chaque story concerne un membre, sauf indication contraire.
 | JOIN-1 | S'inscrire | En tant que nouveau membre, je veux m'inscrire avec mon email et un mot de passe, pour avoir ma propre pièce. | Le formulaire montre ses erreurs à côté de chaque champ. Un email déjà utilisé est refusé. La pièce est créée avec le compte. |
 | JOIN-2 | Se connecter | Je veux me connecter avec mon email et mon mot de passe, pour retrouver ma pièce. | De mauvais identifiants affichent un seul message, qui ne dit pas quel champ est faux. |
 | JOIN-3 | Se déconnecter | Je veux me déconnecter, pour que personne d'autre n'utilise mon compte sur cet appareil. | La session est supprimée et la page d'accueil s'ouvre. |
-| PROF-1 | Modifier mes infos | Je veux remplir et modifier mon profil, pour que les autres sachent qui je suis. | La même page crée et modifie le profil. |
-| PROF-2 | Gérer mon avatar | Je veux uploader ou remplacer mon avatar, pour que les autres me reconnaissent. | Le type et la taille du fichier sont vérifiés, et un aperçu est affiché. |
-| PROF-3 | Gérer mon avatar | Je veux retirer mon avatar, pour que ma photo ne soit plus affichée. | L'avatar par défaut le remplace. |
+| PROF-1 ✅ [#110](https://github.com/Komorebi-32/Transcendance/pull/110) | Modifier mes infos | Je veux remplir et modifier mon profil, pour que les autres sachent qui je suis. | La même page crée et modifie le profil. |
+| PROF-2 ✅ [#110](https://github.com/Komorebi-32/Transcendance/pull/110) | Gérer mon avatar | Je veux uploader ou remplacer mon avatar, pour que les autres me reconnaissent. | Le type et la taille du fichier sont vérifiés, et un aperçu est affiché. |
+| PROF-3 ✅ [#110](https://github.com/Komorebi-32/Transcendance/pull/110) | Gérer mon avatar | Je veux retirer mon avatar, pour que ma photo ne soit plus affichée. | L'avatar par défaut le remplace. |
 | ROOM-1 | Entrer dans ma pièce | Je veux arriver dans ma pièce après la connexion, pour me sentir chez moi. | L'image de la pièce remplit la page, avec le titre du site et les menus par-dessus. |
 | ROOM-3 | Me déplacer | Je veux un menu latéral, pour atteindre toutes les pages sans passer par l'image. | Il est replié sur la page de la pièce et marche sur un téléphone. |
 | CONT-1 | Ajouter un contenu | Je veux ajouter un contenu à l'une des 7 catégories, pour partager ce que j'aime. | Le formulaire montre les champs communs, puis ceux de la catégorie. Seul le titre est obligatoire. Le formulaire s'ouvre depuis le bouton « Ajouter un contenu » du menu, et de nulle part dans la pièce. |
-| CONT-2 | Joindre un fichier | Je veux joindre un fichier à un contenu, pour que les autres le voient. | Un mauvais type ou un fichier trop lourd est refusé. La progression de l'upload et un aperçu sont affichés. |
-| CONT-3 | Joindre un fichier | Je veux retirer un fichier joint, pour corriger une erreur. | Le fichier est aussi supprimé du serveur. |
+| CONT-2 ✅ [#99](https://github.com/Komorebi-32/Transcendance/pull/99) | Joindre un fichier | Je veux joindre un fichier à un contenu, pour que les autres le voient. | Un mauvais type ou un fichier trop lourd est refusé. La progression de l'upload et un aperçu sont affichés. |
+| CONT-3 ✅ [#99](https://github.com/Komorebi-32/Transcendance/pull/99) | Joindre un fichier | Je veux retirer un fichier joint, pour corriger une erreur. | Le fichier est aussi supprimé du serveur. |
 
 ## Release 2 : core
 
@@ -170,9 +171,9 @@ Chaque story concerne un membre, sauf indication contraire.
 | ACCOUNT-8 | Supprimer mon compte | Je veux supprimer mon compte, pour quitter le site définitivement. | Une popup dit qu'un email a été envoyé. Une fois le lien de l'email ouvert, le compte est fermé, le membre est déconnecté et la suppression de ses données commence (ACCOUNT-10). |
 | ACCOUNT-9 | Supprimer mon compte | En tant qu'ancien membre, je veux un email quand mes données sont supprimées, pour être sûr que c'est fait. | L'email est envoyé une fois la suppression terminée. |
 | ACCOUNT-10 | Gérer mes données | RGPD : Je veux que toutes mes données soient supprimées avec mon compte, pour que rien sur moi ne reste sur le site. | Le profil, la pièce, les contenus, les fichiers, les amitiés et les notifications sont supprimés. L'équipe doit encore décider si les messages du chat sont supprimés ou anonymisés. |
-| SITE-3 | Choisir une langue | Je veux le site en anglais, en français ou en espagnol, pour le lire confortablement. | Le sélecteur est dans le pied de page et le choix est retenu. |
-| SITE-4 | Installer l'app | Je veux installer le site comme une app, pour l'ouvrir comme n'importe quelle autre. | Elle s'installe depuis Chrome et s'ouvre dans sa propre fenêtre. |
-| SITE-5 | Installer l'app | Je veux que l'app installée s'ouvre hors ligne, pour comprendre ce qui se passe. | Elle dit « Pas de connexion » et propose de réessayer. |
+| SITE-3 ✅ [#27](https://github.com/Komorebi-32/Transcendance/pull/27) | Choisir une langue | Je veux le site en anglais, en français ou en espagnol, pour le lire confortablement. | Le sélecteur est dans le pied de page et le choix est retenu. |
+| SITE-4 ✅ [#86](https://github.com/Komorebi-32/Transcendance/pull/86) | Installer l'app | Je veux installer le site comme une app, pour l'ouvrir comme n'importe quelle autre. | Elle s'installe depuis Chrome et s'ouvre dans sa propre fenêtre. |
+| SITE-5 ✅ [#88](https://github.com/Komorebi-32/Transcendance/pull/88) | Installer l'app | Je veux que l'app installée s'ouvre hors ligne, pour comprendre ce qui se passe. | Elle dit « Pas de connexion » et propose de réessayer. |
 
 ## Release 4 : s'il reste du temps
 
@@ -191,7 +192,7 @@ Chaque story concerne un membre, sauf indication contraire.
 
 1. Utilise l'équipe 42AI dans Figma pour dessiner les tableaux.
 2. Charge les skills `figma-create-new-file`, `figma-use` et `figma-use-figjam`, avec ses références sur les sections, les stickies, les formes, le texte, les couleurs et les positions.
-3. Si un tableau existe déjà dans une langue, lis-le avec `get_figjam` et mets-le à jour au lieu d'en créer un autre dans cette langue. Garde tous les ✅ déjà présents sur le tableau anglais (§4.2). Ne supprime jamais un sticky qui n'est pas dans ce doc : il vient peut-être d'un coéquipier. Signale-le dans ton compte rendu.
+3. Si un tableau existe déjà dans une langue, lis-le avec `get_figjam` et mets-le à jour au lieu d'en créer un autre dans cette langue. Mets à jour les ✅ depuis ce doc (§4.2). Ne supprime jamais un sticky qui n'est pas dans ce doc : il vient peut-être d'un coéquipier. Signale-le dans ton compte rendu.
 4. Sinon, crée un fichier **FigJam** nommé `Showcase Room - User Story Map` pour le tableau anglais, ou `Showcase Room - User Story Map (FR)` pour le tableau français.
 
 ## 4.2 Ce que devient chaque élément
@@ -210,10 +211,10 @@ Il y a **deux tableaux** : un en anglais et un en français. Le tableau françai
 
 - Copie les textes mot pour mot : depuis la [version anglaise](user-story-map-building.md) de ce doc pour le tableau anglais, depuis la version française pour le tableau français. N'abrège, ne reformule, n'ajoute et ne fusionne aucune story.
 - La table donne les textes du tableau anglais. Les deux tableaux ont les mêmes éléments, les mêmes ID, les mêmes couleurs, la même mise en page et les mêmes ✅.
-- **Terminé** : un ✅ se met devant le texte, par exemple `✅ JOIN-1` ou `✅ Se connecter`. Ajoute un exemple à la légende.
+- **Terminé** : sur les tableaux, un ✅ se met devant le texte, avec le numéro de la pull request pour une story : par exemple `✅ PROF-1 #110` ou `✅ Gérer mon avatar`. Ajoute un exemple à la légende.
     - Une story reçoit son ✅ quand tout ce que dit son « Terminé quand » marche sur `main`.
     - Une étape reçoit son ✅ quand toutes ses stories en ont un. Les stories de la release 4 ne comptent pas, parce qu'elles sont optionnelles.
-    - Les ✅ sont seulement sur les tableaux, pas dans ce doc. Mets-les d'abord sur le tableau anglais, puis sur le français.
+    - Les ✅ se mettent d'abord dans ce doc, à côté de l'ID au §3 et à côté de l'étape au §2, dans les deux langues. Ils sont ensuite copiés sur les deux tableaux. Dans ce doc, le numéro d'une story est un lien vers sa pull request.
 - Prends les couleurs dans les palettes FigJam du skill. Cache l'auteur sur les stickies.
 - Pas de flèches : c'est la position qui donne le sens.
 

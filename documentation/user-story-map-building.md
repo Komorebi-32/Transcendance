@@ -45,7 +45,7 @@ The top two rows of the map, in the order a member meets them. The numbered item
     - Log out
 2. **Manage my profile** (`PROF`)
     - Edit my info
-    - Manage my avatar
+    - Manage my avatar ✅
     - See my profile
 3. **Explore my room** (`ROOM`)
     - Enter my room
@@ -53,7 +53,7 @@ The top two rows of the map, in the order a member meets them. The numbered item
     - Browse a category
 4. **Manage my contents** (`CONT`)
     - Add a content
-    - Attach a file
+    - Attach a file ✅
     - Tag a content
     - Open a content
     - Edit or delete a content
@@ -83,15 +83,16 @@ The top two rows of the map, in the order a member meets them. The numbered item
     - Manage my data
     - Delete my account
 11. **Use the site my way** (`SITE`)
-    - Choose a language
-    - Install the app
+    - Choose a language ✅
+    - Install the app ✅
     - Read the legal pages
 
 # 3. User stories by release
 
 - **ID**: the code of the activity and a number. An ID never changes, even if the story moves to another release. The ID of a deleted story is not used again.
-- **Step**: the column of the map, written exactly as in §2.
+- **Step**: the column of the map, written exactly as in §2, without its ✅.
 - **Done when**: what must work. It stays in this doc and is not copied to the board.
+- **✅ and a number**: the story is done. The number links to the pull request that completed it (§4.2).
 
 ## Release 1: v1, the four pages
 
@@ -102,14 +103,14 @@ Each story applies to a member, unless stated otherwise.
 | JOIN-1 | Sign up | As a new member, I want to sign up with my email and a password, so that I get my own room. | The form shows its errors next to each field. An email already used is refused. The room is created with the account. |
 | JOIN-2 | Log in | I want to log in with my email and password, so that I find my room again. | Wrong credentials show one message that does not say which field is wrong. |
 | JOIN-3 | Log out | I want to log out, so that nobody else uses my account on this device. | The session is deleted and the Welcome page opens. |
-| PROF-1 | Edit my info | I want to fill in and edit my profile, so that others know who I am. | The same page creates and edits the profile. |
-| PROF-2 | Manage my avatar | I want to upload or replace my avatar, so that others recognise me. | The type and size of the file are checked, and a preview is shown. |
-| PROF-3 | Manage my avatar | I want to remove my avatar, so that my picture is no longer shown. | The default avatar replaces it. |
+| PROF-1 ✅ [#110](https://github.com/Komorebi-32/Transcendance/pull/110) | Edit my info | I want to fill in and edit my profile, so that others know who I am. | The same page creates and edits the profile. |
+| PROF-2 ✅ [#110](https://github.com/Komorebi-32/Transcendance/pull/110) | Manage my avatar | I want to upload or replace my avatar, so that others recognise me. | The type and size of the file are checked, and a preview is shown. |
+| PROF-3 ✅ [#110](https://github.com/Komorebi-32/Transcendance/pull/110) | Manage my avatar | I want to remove my avatar, so that my picture is no longer shown. | The default avatar replaces it. |
 | ROOM-1 | Enter my room | I want to arrive in my room after logging in, so that I feel at home. | The room picture fills the page, with the site title and the menus on top. |
 | ROOM-3 | Move around | I want a side menu, so that I can reach every page without the picture. | It is folded on the room page and works on a phone. |
 | CONT-1 | Add a content | I want to add a content to one of the 7 categories, so that I share what I love. | The form shows the shared fields, then the fields of the category. Only the title is required. The form opens from the "Add content" button of the menu, and from nowhere in the room. |
-| CONT-2 | Attach a file | I want to attach a file to a content, so that others can see it. | A wrong type or a file too large is refused. The upload progress and a preview are shown. |
-| CONT-3 | Attach a file | I want to remove an attached file, so that I can correct a mistake. | The file is also deleted from the server. |
+| CONT-2 ✅ [#99](https://github.com/Komorebi-32/Transcendance/pull/99) | Attach a file | I want to attach a file to a content, so that others can see it. | A wrong type or a file too large is refused. The upload progress and a preview are shown. |
+| CONT-3 ✅ [#99](https://github.com/Komorebi-32/Transcendance/pull/99) | Attach a file | I want to remove an attached file, so that I can correct a mistake. | The file is also deleted from the server. |
 
 ## Release 2: core
 
@@ -170,9 +171,9 @@ Each story applies to a member, unless stated otherwise.
 | ACCOUNT-8 | Delete my account | I want to delete my account, so that I can leave the site for good. | A popup says that an email was sent. Once the link in the email is opened, the account is closed, the member is logged out and the deletion of their data starts (ACCOUNT-10). |
 | ACCOUNT-9 | Delete my account | As a former member, I want an email when my data is deleted, so that I am sure it is done. | The email is sent once the deletion is finished. |
 | ACCOUNT-10 | Manage my data | GDPR: I want all my data deleted with my account, so that nothing about me stays on the site. | The profile, the room, the contents, the files, the friendships and the notifications are deleted. The team still has to decide whether the chat messages are deleted or anonymised. |
-| SITE-3 | Choose a language | I want the site in English, French or Spanish, so that I read it comfortably. | The switcher is in the footer and the choice is remembered. |
-| SITE-4 | Install the app | I want to install the site as an app, so that I open it like any other app. | It installs from Chrome and opens in its own window. |
-| SITE-5 | Install the app | I want the installed app to open offline, so that I understand what is happening. | It says "No connection" and offers to try again. |
+| SITE-3 ✅ [#27](https://github.com/Komorebi-32/Transcendance/pull/27) | Choose a language | I want the site in English, French or Spanish, so that I read it comfortably. | The switcher is in the footer and the choice is remembered. |
+| SITE-4 ✅ [#86](https://github.com/Komorebi-32/Transcendance/pull/86) | Install the app | I want to install the site as an app, so that I open it like any other app. | It installs from Chrome and opens in its own window. |
+| SITE-5 ✅ [#88](https://github.com/Komorebi-32/Transcendance/pull/88) | Install the app | I want the installed app to open offline, so that I understand what is happening. | It says "No connection" and offers to try again. |
 
 ## Release 4: if there is time
 
@@ -191,7 +192,7 @@ Each story applies to a member, unless stated otherwise.
 
 1. Use the 42AI team in Figma to draw the boards.
 2. Load the skills `figma-create-new-file`, `figma-use` and `figma-use-figjam`, with its references on sections, stickies, shapes, text, colors and positions.
-3. If a board already exists in a language, read it with `get_figjam` and update it instead of creating another one in that language. Keep every ✅ already on the English board (§4.2). Never delete a sticky that is not in this doc: it may come from a teammate. List it in your report.
+3. If a board already exists in a language, read it with `get_figjam` and update it instead of creating another one in that language. Update the ✅ from this doc (§4.2). Never delete a sticky that is not in this doc: it may come from a teammate. List it in your report.
 4. Otherwise, create a **FigJam** file named `Showcase Room - User Story Map` for the English board, or `Showcase Room - User Story Map (FR)` for the French one.
 
 ## 4.2 What each element becomes
@@ -210,10 +211,10 @@ There are **two boards**: one in English and one in French. The French board is 
 
 - Copy the texts word for word: from the English version of this doc for the English board, from the [French version](user-story-map-building.fr.md) for the French board. Do not shorten, reword, add or merge stories.
 - The table gives the texts of the English board. Both boards have the same elements, IDs, colors, layout and ✅.
-- **Completed**: a ✅ goes in front of the text, for example `✅ JOIN-1` or `✅ Log in`. Add a sample of it to the legend.
+- **Completed**: on the boards, a ✅ goes in front of the text, with the number of the pull request for a story: for example `✅ PROF-1 #110` or `✅ Manage my avatar`. Add a sample of it to the legend.
     - A story gets its ✅ when everything in its "Done when" works on `main`.
     - A step gets its ✅ when all its stories have one. The stories of release 4 do not count, because they are optional.
-    - The ✅ are only on the boards, not in this doc. Put them on the English board first, then on the French one.
+    - The ✅ are set in this doc first, next to the ID in §3 and next to the step in §2, in both languages. They are then copied to the two boards. In this doc, the number of a story is a link to its pull request.
 - Take the colors from the FigJam palettes of the skill. Hide the author on the stickies.
 - No arrows: the position gives the meaning.
 
