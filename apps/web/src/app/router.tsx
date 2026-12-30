@@ -1,7 +1,6 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
 import { contentRoutes } from '../features/content/routes';
 import { identityRoutes } from '../features/identity/routes';
-import { notesRoutes } from '../features/notes/routes';
 import { roomRoutes } from '../features/room/routes';
 import { socialRoutes } from '../features/social/routes';
 import { kitRoutes } from '../ui/gallery/routes';
@@ -31,7 +30,6 @@ export const routes: RouteObject[] = [
           ...roomRoutes,
           ...socialRoutes,
           ...contentRoutes,
-          ...notesRoutes, // EXAMPLE feature, temporary (adding-a-feature.md)
           ...kitRoutes, // /kit, the design system gallery
           { path: '*', element: <NotFoundPage /> },
         ],
