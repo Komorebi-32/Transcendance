@@ -4,28 +4,28 @@
 
 _Responsable : groupe A, Plateforme et données (Merve)_
 
-Chaque fonctionnalité traverse les mêmes couches, dans le même ordre : le contrat partagé, la table, l'API, la page, les textes, les tests. Ce guide les parcourt avec un exemple qui fonctionne, que tu peux ouvrir, lancer et copier.
+Chaque fonctionnalité traverse les mêmes couches, dans le même ordre : le contrat partagé, la table, l'API, la page, les textes, les tests. Ce guide les parcourt avec un petit exemple.
 
-**L'exemple : les notes.** N'importe qui peut publier une courte note et voir la liste. Ça ne fait pas partie du produit, c'est seulement une référence : il sera retiré (avec une migration) quand chaque groupe aura un vrai module à montrer. Les extraits ci-dessous restent dans ce guide après ça.
+**L'exemple : les notes.** N'importe qui peut publier une courte note et voir la liste. Il a été retiré du code le 30 décembre 2026 (issue #113) : les extraits restent ici, parce qu'ils sont courts.
 
-Pour l'essayer : `make`, puis https://localhost:8443/notes (ou le lien sur la page d'accueil).
+**Dans le vrai code,** regarde le profil (les fichiers du tableau ci-dessous), puis ouvre-le : `make`, `make seed`, et https://localhost:8443/profile/edit.
 
 ---
 
 ## Les étapes en un coup d'œil
 
-| #   | Étape               | Où (ta fonctionnalité)                                | Exemple                                        |
-| --- | ------------------- | ----------------------------------------------------- | ---------------------------------------------- |
-| 1   | Contrat partagé     | `packages/shared/src/`                                | `notes.ts`                                     |
-| 2   | Table + migration   | `apps/api/prisma/`                                    | `model Note`, `migrations/…_add_notes/`        |
-| 3   | Service             | `apps/api/src/modules/<domaine>/`                     | `notes.service.ts`                             |
-| 4   | Contrôleur          | même dossier                                          | `notes.controller.ts`                          |
-| 5   | Module              | même dossier + `app.module.ts`                        | `notes.module.ts`                              |
-| 6   | Tests de l'API      | même dossier, `*.spec.ts`                             | `notes.spec.ts`                                |
-| 7   | Page                | `apps/web/src/features/<domaine>/`                    | `notes.data.ts`, `NotesPage.tsx`, `routes.tsx` |
-| 8   | Textes              | `apps/web/src/i18n/locales/<langue>/<namespace>.json` | `common.json`, bloc `notes`                    |
-| 9   | Tests du web        | à côté du code, `*.test.ts`                           | `notes.data.test.ts`                           |
-| 10  | Essayer, puis la PR | —                                                     | —                                              |
+| #   | Étape               | Où (ta fonctionnalité)                                | Exemple réel : le profil                               |
+| --- | ------------------- | ----------------------------------------------------- | ------------------------------------------------------ |
+| 1   | Contrat partagé     | `packages/shared/src/`                                | `social/profiles.ts`                                   |
+| 2   | Table + migration   | `apps/api/prisma/`                                    | `bio` dans `model User`, `migrations/…_add_users_bio/` |
+| 3   | Service             | `apps/api/src/modules/<domaine>/`                     | `profiles.service.ts`                                  |
+| 4   | Contrôleur          | même dossier                                          | `profiles.controller.ts`                               |
+| 5   | Module              | même dossier + `app.module.ts`                        | `social.module.ts`                                     |
+| 6   | Tests de l'API      | même dossier, `*.spec.ts`                             | `profiles.spec.ts`                                     |
+| 7   | Page                | `apps/web/src/features/<domaine>/`                    | `profile.data.ts`, `EditProfilePage.tsx`, `routes.tsx` |
+| 8   | Textes              | `apps/web/src/i18n/locales/<langue>/<namespace>.json` | `social.json`                                          |
+| 9   | Tests du web        | à côté du code, `*.test.ts`                           | `EditProfilePage.test.tsx`                             |
+| 10  | Essayer, puis la PR | —                                                     | —                                                      |
 
 Ton `<domaine>` et ton namespace : `identity` et `room` (Benjamin), `social` (Amandine), `content` (Samira).
 
@@ -273,7 +273,7 @@ Tu ne modifies jamais `app/router.tsx` : il inclut déjà la liste de ton groupe
 
 ## 8. Les textes
 
-Chaque texte de la page va dans ton namespace, dans les 3 langues ([i18n.fr.md](i18n.fr.md)). L'exemple garde ses textes dans `common` (un bloc `notes`), parce que le groupe A n'a pas de namespace à lui pour les fonctionnalités.
+Chaque texte de la page va dans ton namespace, dans les 3 langues ([i18n.fr.md](i18n.fr.md)). Le profil garde ses textes dans `social`.(un bloc `notes`), parce que le groupe A n'a pas de namespace à lui pour les fonctionnalités.
 
 **Les messages de validation sont déjà traduits.** L'application web donne à Zod un message par type de problème : obligatoire, trop court, trop long, mauvais format, invalide (« Saisissez au plus 280 caractères. », « Enter at most 280 characters. »…). Chaque schéma partagé vérifié dans l'application web les utilise : un formulaire n'a pas besoin de ses propres textes pour ça. Voir [i18n.fr.md](i18n.fr.md#messages-de-validation-des-formulaires).
 
@@ -290,7 +290,7 @@ it('stops an empty note before any request', async () => {
 });
 ```
 
-Voir `apps/web/src/features/notes/notes.data.test.ts` pour le fichier entier : la page depuis l'URL, les vérifications, un envoi réussi, un échec de l'API.
+Voir `apps/web/src/features/content/content.data.test.ts` pour un fichier entier, et `EditProfilePage.test.tsx` pour tester la page elle-même.
 
 ## 10. Essayer, puis ouvrir la PR
 

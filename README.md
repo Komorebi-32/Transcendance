@@ -128,7 +128,6 @@ Ids are UUIDs and dates are stored with their time zone. The optional modules wi
 | API base | Validates the requests and returns every error in the same format | Merve |
 | Web app base | Pages, navigation, error pages and calls to the API with upload progress | Merve |
 | Three languages | English, French and Spanish, with a language switcher | Merve |
-| Example feature | A small "notes" page that shows how to add a feature. It will be removed | Merve |
 
 **In progress, on branches**
 
