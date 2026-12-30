@@ -1,8 +1,9 @@
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiErrorSchema, ProfileSchema } from '@ft/shared';
 import { configureApp } from '../../app.setup';
+import { AppEventsService } from '../../common/events/app-events.service';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { ProfilesController } from './profiles.controller';
 import { ProfilesService } from './profiles.service';
@@ -56,6 +57,9 @@ const fakePrisma = {
   },
 };
 
+/** Remembers the announced events, instead of sending them to the listeners. */
+const emit = vi.fn();
+
 describe('/api/users', () => {
   let app: INestApplication;
   let url: string;
@@ -63,7 +67,11 @@ describe('/api/users', () => {
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       controllers: [ProfilesController],
-      providers: [ProfilesService, { provide: PrismaService, useValue: fakePrisma }],
+      providers: [
+        ProfilesService,
+        { provide: PrismaService, useValue: fakePrisma },
+        { provide: AppEventsService, useValue: { emit } },
+      ],
     }).compile();
     app = moduleRef.createNestApplication({ logger: false });
     configureApp(app); // the same /api prefix and error filter as main.ts
@@ -75,6 +83,7 @@ describe('/api/users', () => {
 
   beforeEach(() => {
     row = { ...ADA };
+    emit.mockClear();
   });
 
   const edit = (changes: object) =>
@@ -118,11 +127,13 @@ describe('/api/users', () => {
     });
   });
 
-  it('sets the avatar, then removes it with null', async () => {
+  it('sets the avatar, then removes it with null and announces the old picture', async () => {
     await edit({ avatarFileId: ADA_IMAGE.id });
     expect(row.avatarFileId).toBe(ADA_IMAGE.id);
+    expect(emit).not.toHaveBeenCalled(); // no old picture yet
     await edit({ avatarFileId: null });
     expect(row.avatarFileId).toBeNull();
+    expect(emit).toHaveBeenCalledWith('avatar.replaced', { oldFileId: ADA_IMAGE.id });
   });
 
   it('ignores the private columns: the email stays the same', async () => {
