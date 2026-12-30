@@ -1,1 +1,14 @@
-{}
+{
+  "editProfile": {
+    "title": "Edita tu perfil",
+    "displayName": "Nombre visible",
+    "bio": "Sobre ti",
+    "avatar": {
+      "label": "Tu foto",
+      "hint": "JPG o PNG · 10 MB máx.",
+      "remove": "Quitar mi foto"
+    },
+    "submit": "Guardar",
+    "saved": "Tu perfil se ha guardado."
+  }
+}

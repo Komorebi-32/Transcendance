@@ -37,7 +37,7 @@ PostgreSQL écoute aussi sur cet ordinateur seulement (`127.0.0.1`), pour `pnpm 
 
 ## Une requête, du clic à la base de données
 
-Un membre ajoute un livre. Voici le chemin de `POST /api/contents`. (Samira construit la page ; la page d'exemple `/notes` fonctionne déjà comme ça.)
+Un membre ajoute un livre. Voici le chemin de `POST /api/contents`.
 
 ```mermaid
 sequenceDiagram

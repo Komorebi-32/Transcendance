@@ -28,7 +28,7 @@ Goal: reach the **14 required points** (Major = 2, Minor = 1) with modules that 
 | Standard user management | Major | 2 | 4-6 | 5 | Profile editing, avatar, friends with online status, profile page |
 | ORM | Minor | 1 | 1-2 | 1.5 | Database access through typed models |
 | File upload and management | Minor | 1 | 4-6 | 5 | Photos and artworks: validation on both sides, access control, preview, progress, delete |
-| OAuth 2.0 | Minor | 1 | 1-3 | 2 | Login with 42 (or Google, GitHub) |
+| OAuth 2.0 | Minor | 1 | 1-3 | 2 | Login with 42 (or Google, GitHub). The first login creates the account; it is never linked to an existing email account ([decision 0006](decisions/0006-accounts-and-room-access.md)) |
 | Custom design system | Minor | 1 | 4-6 | 5 | The visual identity of the site: 10+ reusable components, palette, typography, icons |
 | Advanced search | Minor | 1 | 3-4 | 3.5 | Find rooms, members and items by category or tag, with filters, sorting and pagination |
 | Image recognition and tagging | Minor | 1 | 3-5 | 4 | Automatic tags on uploaded photos and paintings, which feed the search |
@@ -45,7 +45,7 @@ The proposal planned an Advanced 3D room (2 pts). We build the room in 2D, so Ad
 | GDPR compliance | Minor | 1 | 3-4 | 3.5 | Members can request, export and delete their data, with email confirmation |
 | Additional browsers | Minor | 1 | 2-3 | 2.5 | Full support for 2 more browsers (e.g. Firefox, Safari), limits documented |
 | Notification system | Minor | 1 | 3-4 | 3.5 | A notification for every create, update and delete action, shown live. Scope to agree first |
-| Two-factor authentication (2FA) | Minor | 1 | 2-3 | 2.5 | A second login step with a code from an authenticator app (TOTP) |
+| Two-factor authentication (2FA) | Minor | 1 | 2-3 | 2.5 | A second login step with a code from an authenticator app (TOTP), and recovery codes for members who lose their phone |
 | Content moderation AI | Minor | 1 | 3-5 | 4 | Chat messages, profile texts and content texts checked by AI before being saved; a flagged text is refused and its author warned. No image check |
 | **Total** | | **7** | **18-25** | **21** | |
 
@@ -56,6 +56,7 @@ The proposal planned an Advanced 3D room (2 pts). We build the room in 2D, so Ad
 | Advanced 3D graphics: a 3D version of the room | Major | 2 | 15-25 (≈ 20) | Matthieu | Reuses the hotspot data of the 2D room. Start only once the core is demo-ready. See §3 for when it actually adds points. |
 | Galaxy menu | not a module | - | not estimated | - | Animated menu where the category icons orbit like planets. The MVP lists the categories in the side menu (see [front.md](front.md)). |
 | Treasure chest | not a module | - | not estimated | - | Members add their own categories. The MVP ships the 7 fixed categories (see [front.md](front.md)). |
+| Visitors without an account | not a module | - | not estimated | - | They could view the public rooms, in read-only mode. Until then, an account is needed to view any room ([decision 0006](decisions/0006-accounts-and-room-access.md)). |
 
 ## 3. Bonus rules and how we use the buffer
 
@@ -88,6 +89,8 @@ The mandatory part applies whatever modules are chosen.
 
 Product work that is neither a module nor mandatory, but needed: **room page, hotspots and side menu ≈ 3.5 p-days** (a rough guess). The room artwork is not estimated.
 
+The **forgotten password** is not a module or mandatory either (decided Dec 29). Group B builds it with the buffer modules, because it sends emails like GDPR. It is not estimated yet.
+
 ## 5. Total workload for 4 people
 
 | Scenario | Points | p-days | Per person | Hours per person | Weeks at 6 h/day (+30%) | Weeks at 4 h/day (+30%) |
@@ -103,14 +106,14 @@ How the figures are built:
 - Full plan: 62 + 21 (all buffer modules) = 83 p-days.
 - Weeks: p-days × 6 h ÷ (4 people × hours per day × 5 days), then +30%. Example: 83 p-days at 6 h/day = 4.15 weeks, 5.4 with the margin.
 
-Not included: the room artwork, the galaxy menu, the treasure chest, and learning time beyond what each module estimate already contains.
+Not included: the room artwork, the forgotten password, the 2FA recovery codes, the galaxy menu, the treasure chest, the visitors without an account, and learning time beyond what each module estimate already contains.
 
 ## 6. Workload split for 4 people
 
 ### 6.1 How the groups are built
 
 Each group owns one product area end to end: its database tables, API endpoints, WebSocket events and frontend pages. Groups talk to each other only through a few agreed contracts (§6.3), so they can work in parallel against stubs. Cut lines chosen to avoid overlap:
-- **Accounts vs. profiles.** Identity owns the accounts: sign-up, log-in, OAuth and 2FA. Social owns the profile data, the profile page, friends, online status and chat. Standard user management and User interaction both include friends, so one group holds both modules (decided Dec 10). One exception, decided Dec 30: Platform builds the edit profile page, with its avatar upload.
+- **Accounts vs. profiles.** Identity owns the accounts: sign-up, log-in, forgotten password, OAuth and 2FA. Social owns the profile data, the profile page, friends, online status and chat. Standard user management and User interaction both include friends, so one group holds both modules (decided Dec 10). One exception, decided Dec 30: Platform builds the edit profile page, with its avatar upload.
 - **Content vs. live updates.** Content owns the items users share. Social broadcasts the changes and turns them into notifications.
 - **Legal pages → A.** Platform writes the Privacy Policy and Terms of Service pages. They moved from Social on Dec 30.
 
@@ -173,4 +176,4 @@ About **20.75 p-days (≈ 125 h) per person** on average, but the groups are not
 
 ## 8. Data model
 
-The data model lives in [database_schema.md](database_schema.md), in two versions: schema A for the required part (9 tables) and schema B for the required part plus the buffer modules (13 tables, plus 3 new columns).
+The data model lives in [database_schema.md](database_schema.md), in two versions: schema A for the required part (9 tables) and schema B for the required part plus the buffer modules and the forgotten password (15 tables, plus 2 new columns).

@@ -14,6 +14,12 @@ import { ProfilesService } from './profiles.service';
 export class ProfilesController {
   constructor(private readonly profiles: ProfilesService) {}
 
+  /** Before ':id': NestJS takes the first route that matches. */
+  @Get('me')
+  getMine(): Promise<Profile> {
+    return this.profiles.getMine();
+  }
+
   @Get(':id')
   get(@Param('id', new ZodValidationPipe(UuidSchema)) id: Uuid): Promise<Profile> {
     return this.profiles.get(id);

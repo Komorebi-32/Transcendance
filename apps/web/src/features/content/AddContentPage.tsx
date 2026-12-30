@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Form, useActionData, useNavigation } from 'react-router';
 import { ContentTypeSchema, type ContentType } from '@ft/shared';
+import { deleteFile, uploadFile } from '../../app/api/files';
 import {
   Button,
   FormCard,
@@ -12,7 +13,6 @@ import {
 } from '../../ui';
 import type { addContentAction, AddContentActionResult } from './content.data';
 import { DetailFields, SharedFields } from './ContentFields';
-import { deleteFile, uploadFile } from './upload.data';
 
 /** Add a content: its type, the shared fields, the fields of its type and a file. */
 export function AddContentPage() {

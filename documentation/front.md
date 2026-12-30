@@ -52,6 +52,12 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 
 - Members add a content only with the "Add content" button of the menu (§4). In the room, they only browse contents.
 
+Details and reasons: [decision 0006](decisions/0006-accounts-and-room-access.md).
+
+- An account is needed to view a room, even a public one. In this doc, a "visitor" is a member in someone else's room (§5.1).
+- The log-in form has a "Forgot your password?" link (§5.2).
+- 2FA comes with recovery codes (§5.1, §5.2).
+
 **Decisions (Dec 30)**
 
 - The display name has one limit everywhere: 50 characters, `DISPLAY_NAME_MAX_LENGTH` in `@ft/shared`. The profile already uses it, and the sign-up form must use the same constant (§5.1).
@@ -273,14 +279,14 @@ Every page ends with a footer: links to the Privacy Policy and the Terms of Serv
 |---|---|---|---|
 | Welcome | Presents the site and holds the sign-up and log-in forms. In the sign-up form, the display name follows the same rule as in the profile: 1 to 50 characters, with `DISPLAY_NAME_MAX_LENGTH` from `@ft/shared` | Mandatory part (auth), OAuth 2.0 | Yes |
 | Create and edit profile | One page: empty when the member creates their profile, filled with their current info to edit it. Includes the avatar upload. Its texts are checked by the moderation AI: a flagged text is refused, with the reason | Standard user management, Content moderation AI | Yes |
-| Showcase room | The room image, with the site title and the icon menu (§4). Visitors see the same page in read-only mode: the owner's name, no add buttons, and only if the room's visibility allows it (public, friends only or private) | The product (not a module) | Yes, own room only. Visitor mode comes later |
+| Showcase room | The room image, with the site title and the icon menu (§4). Visitors see the same page in read-only mode: the owner's name, no add buttons, and only if the room's visibility allows it (public, meaning every member, friends only or private) | The product (not a module) | Yes, own room only. Visitor mode comes later |
 | Add and edit a content | A form to add a content to one category (art medium): the shared fields, then the fields of its category. Shows the upload progress, a preview, a delete button and the tags suggested by image recognition. The same page, filled in, edits a content. Its texts are checked by the moderation AI: a flagged text is refused in the form, with the reason | File upload, Image recognition, Content moderation AI | Yes, add only. Edit comes later |
 | Content list | One page per category: its contents, each with a short description. One page template serves every category | The product | No |
 | Content detail | A long description of one content. Maybe not in the MVP, but the add form already collects the detailed info, so the page can come later | The product | No |
 | Profile | Any member's info: avatar, name, online status, a button to add or remove them as a friend, and a link to their room, hidden when the room is closed to the member who looks at the profile. On your own profile, an Edit button leads to the edit page | Standard user management, User interaction | No |
 | Friends and chat | The member's friends with their online status, the friend requests (received and sent), and the chat. A chat message flagged by the moderation AI is refused and its author warned | User interaction, Real-time, Content moderation AI | No |
 | Search | Finds rooms, members and contents by category or tag, with filters, sorting and pagination. It is also how members find other rooms | Advanced search | No |
-| Account settings | The private settings, apart from the public profile: password, room visibility, 2FA setup, and the GDPR actions (request, export and delete your data) | 2FA, GDPR | No |
+| Account settings | The private settings, apart from the public profile: password, room visibility, 2FA setup with its recovery codes, and the GDPR actions (request, export and delete your data) | 2FA, GDPR | No |
 | Privacy Policy | Real content, not a placeholder. Linked from the footer of every page | Mandatory part: the project is rejected without it | No |
 | Terms of Service | Same rules as the Privacy Policy | Mandatory part: the project is rejected without it | No |
 
@@ -290,8 +296,9 @@ These are states or panels rather than full pages, but each one needs a design. 
 
 | Screen | What it does | Needed by |
 |---|---|---|
-| 2FA code | Asks for the code from the authenticator app after the password, at login | 2FA |
-| Return from 42 | Shown while the 42 login finishes, with an error message if the member refused access | OAuth 2.0 |
+| 2FA code | Asks for the code from the authenticator app after the password, at login. A link lets the member use a recovery code instead | 2FA |
+| Forgotten password | Two steps: ask for the email, then choose a new password from the link received by email. The first step never says whether the email has an account | The product |
+| Return from 42 | Shown while the 42 login finishes, with an error message if the member refused access, or if the email already has an account (log in with the password instead) | OAuth 2.0 |
 | GDPR confirmation | Where the link in the confirmation email leads: confirms the export (and gives the download) or the deletion | GDPR |
 | Notifications | A dropdown under the bell icon of the icon menu, updated live | Notifications |
 | Errors | Page not found, room not accessible (private or friends only), and an offline page for the installed app | The product, PWA |

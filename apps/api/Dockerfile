@@ -28,15 +28,14 @@ RUN pnpm --filter @ft/api deploy --prod --legacy /out
 
 # ── Stage 2: run ────────────────────────────────────────────────
 FROM docker.io/library/node:22-alpine
-# The Prisma migration engine needs OpenSSL, which Alpine doesn't ship   
-RUN apk add --no-cache openssl
+# openssl: for the Prisma migration engine. su-exec: the entrypoint uses it to become node.
+RUN apk add --no-cache openssl su-exec
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build --chown=node:node /out ./
-# Uploaded files: the uploads volume is mounted here. Created as root, then given to
-# node, because the API runs as node and can't create folders in /app (owned by root).
-RUN mkdir -p /app/uploads && chown node:node /app/uploads
-USER node
+# Uploaded files: the uploads volume is mounted here. No USER line: the container starts as
+# root, then docker-entrypoint.sh gives this folder to node and runs the API as node.
+RUN mkdir -p /app/uploads
 EXPOSE 3000
 # Apply pending migrations, then start the API                            
 CMD ["sh", "docker-entrypoint.sh"]

@@ -28,7 +28,7 @@ Objectif : atteindre les **14 points requis** (majeur = 2, mineur = 1) avec des 
 | Gestion utilisateur standard | Majeur | 2 | 4-6 | 5 | Modification du profil, avatar, amis avec statut en ligne, page de profil |
 | ORM | Mineur | 1 | 1-2 | 1,5 | Accès à la base de données par des modèles typés |
 | Upload et gestion de fichiers | Mineur | 1 | 4-6 | 5 | Photos et œuvres : validation des deux côtés, contrôle d'accès, aperçu, progression, suppression |
-| OAuth 2.0 | Mineur | 1 | 1-3 | 2 | Connexion avec 42 (ou Google, GitHub) |
+| OAuth 2.0 | Mineur | 1 | 1-3 | 2 | Connexion avec 42 (ou Google, GitHub). La première connexion crée le compte ; il n'est jamais lié à un compte email existant ([décision 0006](decisions/0006-accounts-and-room-access.fr.md)) |
 | Design system personnalisé | Mineur | 1 | 4-6 | 5 | L'identité visuelle du site : 10+ composants réutilisables, palette, typographie, icônes |
 | Recherche avancée | Mineur | 1 | 3-4 | 3,5 | Trouver des pièces, des membres et des éléments par catégorie ou par tag, avec filtres, tri et pagination |
 | Reconnaissance et tagging d'images | Mineur | 1 | 3-5 | 4 | Tags automatiques sur les photos et les peintures uploadées, qui alimentent la recherche |
@@ -45,7 +45,7 @@ La proposition prévoyait une pièce en 3D avancée (2 pts). Nous construisons l
 | Conformité RGPD | Mineur | 1 | 3-4 | 3,5 | Les membres peuvent demander, exporter et supprimer leurs données, avec une confirmation par email |
 | Navigateurs supplémentaires | Mineur | 1 | 2-3 | 2,5 | Support complet de 2 navigateurs de plus (par ex. Firefox, Safari), limites documentées |
 | Système de notifications | Mineur | 1 | 3-4 | 3,5 | Une notification pour chaque action de création, de modification et de suppression, affichée en direct. Périmètre à définir d'abord |
-| Authentification à deux facteurs (2FA) | Mineur | 1 | 2-3 | 2,5 | Une deuxième étape de connexion avec un code d'une app d'authentification (TOTP) |
+| Authentification à deux facteurs (2FA) | Mineur | 1 | 2-3 | 2,5 | Une deuxième étape de connexion avec un code d'une app d'authentification (TOTP), et des codes de récupération pour les membres qui perdent leur téléphone |
 | IA de modération de contenu | Mineur | 1 | 3-5 | 4 | Messages du chat, textes du profil et textes des contenus vérifiés par IA avant d'être enregistrés ; un texte signalé est refusé et son auteur averti. Pas de vérification d'image |
 | **Total** | | **7** | **18-25** | **21** | |
 
@@ -56,6 +56,7 @@ La proposition prévoyait une pièce en 3D avancée (2 pts). Nous construisons l
 | Graphismes 3D avancés : une version 3D de la pièce | Majeur | 2 | 15-25 (≈ 20) | Matthieu | Réutilise les données des hotspots de la pièce 2D. À commencer seulement quand le core est prêt pour la démo. Voir le §3 pour savoir quand elle ajoute vraiment des points. |
 | Menu galaxie | pas un module | - | non estimé | - | Un menu animé où les icônes des catégories tournent en orbite comme des planètes. Le MVP liste les catégories dans le menu latéral (voir [front.fr.md](front.fr.md)). |
 | Coffre au trésor | pas un module | - | non estimé | - | Les membres ajoutent leurs propres catégories. Le MVP livre les 7 catégories fixes (voir [front.fr.md](front.fr.md)). |
+| Visiteurs sans compte | pas un module | - | non estimé | - | Ils pourraient voir les pièces publiques, en lecture seule. D'ici là, il faut un compte pour voir une pièce ([décision 0006](decisions/0006-accounts-and-room-access.fr.md)). |
 
 ## 3. Règles du bonus et utilisation du buffer
 
@@ -88,6 +89,8 @@ La partie obligatoire s'applique quels que soient les modules choisis.
 
 Du travail produit qui n'est ni un module ni obligatoire, mais qui est nécessaire : **page de la pièce, hotspots et menu latéral ≈ 3,5 j-p** (une estimation grossière). Le dessin de la pièce n'est pas estimé.
 
+Le **mot de passe oublié** n'est ni un module ni obligatoire non plus (décidé le 29 déc.). Le groupe B le construit avec les modules du buffer, car il envoie des emails comme le RGPD. Il n'est pas encore estimé.
+
 ## 5. Charge totale pour 4 personnes
 
 | Scénario | Points | j-p | Par personne | Heures par personne | Semaines à 6 h/jour (+30 %) | Semaines à 4 h/jour (+30 %) |
@@ -103,14 +106,14 @@ Comment les chiffres sont construits :
 - Plan complet : 62 + 21 (tous les modules du buffer) = 83 j-p.
 - Semaines : j-p × 6 h ÷ (4 personnes × heures par jour × 5 jours), puis +30 %. Exemple : 83 j-p à 6 h/jour = 4,15 semaines, 5,4 avec la marge.
 
-Non inclus : le dessin de la pièce, le menu galaxie, le coffre au trésor, et le temps d'apprentissage au-delà de ce que chaque estimation de module contient déjà.
+Non inclus : le dessin de la pièce, le mot de passe oublié, les codes de récupération de la 2FA, le menu galaxie, le coffre au trésor, les visiteurs sans compte, et le temps d'apprentissage au-delà de ce que chaque estimation de module contient déjà.
 
 ## 6. Répartition du travail pour 4 personnes
 
 ### 6.1 Comment les groupes sont construits
 
 Chaque groupe possède un domaine du produit de bout en bout : ses tables de base de données, ses endpoints d'API, ses événements WebSocket et ses pages front. Les groupes ne communiquent entre eux que par quelques contrats convenus (§6.3), ce qui leur permet de travailler en parallèle avec des stubs. Les lignes de découpe sont choisies pour éviter les recouvrements :
-- **Comptes contre profils.** Identité possède les comptes : inscription, connexion, OAuth et 2FA. Social possède les données du profil, la page de profil, les amis, le statut en ligne et le chat. Gestion utilisateur standard et Interaction utilisateur incluent toutes deux les amis, donc un seul groupe porte les deux modules (décidé le 10 déc.). Une exception, décidée le 30 déc. : Plateforme construit la page de modification du profil, avec l'upload de l'avatar.
+- **Comptes contre profils.** Identité possède les comptes : inscription, connexion, mot de passe oublié, OAuth et 2FA. Social possède les données du profil, la page de profil, les amis, le statut en ligne et le chat. Gestion utilisateur standard et Interaction utilisateur incluent toutes deux les amis, donc un seul groupe porte les deux modules (décidé le 10 déc.). Une exception, décidée le 30 déc. : Plateforme construit la page de modification du profil, avec l'upload de l'avatar.
 - **Contenu contre mises à jour en direct.** Contenu possède les éléments que les utilisateurs partagent. Social diffuse les changements et les transforme en notifications.
 - **Pages légales → A.** Plateforme écrit les pages Politique de confidentialité et Conditions d'utilisation. Elles sont passées de Social à A le 30 déc.
 
@@ -173,4 +176,4 @@ Environ **20,75 j-p (≈ 125 h) par personne** en moyenne, mais les groupes ne s
 
 ## 8. Modèle de données
 
-Le modèle de données est dans [database_schema.fr.md](database_schema.fr.md), en deux versions : le schéma A pour la partie requise (9 tables) et le schéma B pour la partie requise plus les modules du buffer (13 tables, plus 3 nouvelles colonnes).
+Le modèle de données est dans [database_schema.fr.md](database_schema.fr.md), en deux versions : le schéma A pour la partie requise (9 tables) et le schéma B pour la partie requise plus les modules du buffer et le mot de passe oublié (15 tables, plus 2 nouvelles colonnes).

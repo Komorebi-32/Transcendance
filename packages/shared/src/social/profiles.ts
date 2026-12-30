@@ -8,8 +8,8 @@ export const DISPLAY_NAME_MAX_LENGTH = 50;
 export const BIO_MAX_LENGTH = 280;
 
 /**
- * The public profile of a member: `GET /api/users/:id`. Everyone can read it, so it never
- * holds private data, such as the email.
+ * The public profile of a member: `GET /api/users/:id`. Every logged-in member can
+ * read it, so it never holds private data, such as the email.
  */
 export const ProfileSchema = z.object({
   id: UuidSchema,
