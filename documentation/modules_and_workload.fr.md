@@ -4,7 +4,7 @@
 
 Les modules que nous avons choisis pour le projet et l'estimation de la charge de travail, pour une équipe de 4. L'analyse de chaque module possible (et la raison pour laquelle les autres n'ont pas été choisis) est dans [modules_analysis.fr.md](modules_analysis.fr.md).
 
-Sources : `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.fr.md](modules_analysis.fr.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, 10 nov. 2026). Dernière mise à jour : 29 déc. 2026.
+Sources : `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.fr.md](modules_analysis.fr.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, 10 nov. 2026). Dernière mise à jour : 30 déc. 2026.
 
 # Modules et charge de travail
 
@@ -113,8 +113,9 @@ Non inclus : le dessin de la pièce, le mot de passe oublié, les codes de récu
 ### 6.1 Comment les groupes sont construits
 
 Chaque groupe possède un domaine du produit de bout en bout : ses tables de base de données, ses endpoints d'API, ses événements WebSocket et ses pages front. Les groupes ne communiquent entre eux que par quelques contrats convenus (§6.3), ce qui leur permet de travailler en parallèle avec des stubs. Les lignes de découpe sont choisies pour éviter les recouvrements :
-- **Comptes contre profils.** Identité possède les comptes : inscription, connexion, mot de passe oublié, OAuth et 2FA. Social possède les données du profil, l'avatar, la page de profil, les amis, le statut en ligne et le chat. Gestion utilisateur standard et Interaction utilisateur incluent toutes deux les amis, donc un seul groupe porte les deux modules (décidé le 10 déc.).
+- **Comptes contre profils.** Identité possède les comptes : inscription, connexion, mot de passe oublié, OAuth et 2FA. Social possède les données du profil, la page de profil, les amis, le statut en ligne et le chat. Gestion utilisateur standard et Interaction utilisateur incluent toutes deux les amis, donc un seul groupe porte les deux modules (décidé le 10 déc.). Une exception, décidée le 30 déc. : Plateforme construit la page de modification du profil, avec l'upload de l'avatar.
 - **Contenu contre mises à jour en direct.** Contenu possède les éléments que les utilisateurs partagent. Social diffuse les changements et les transforme en notifications.
+- **Pages légales → A.** Plateforme écrit les pages Politique de confidentialité et Conditions d'utilisation. Elles sont passées de Social à A le 30 déc.
 
 Les modules du buffer vont au groupe dont ils prolongent le travail core, puis changent de groupe si l'un d'eux devient trop chargé :
 - **Plusieurs langues → A.** L'i18n doit exister avant que quiconque écrive du texte d'interface, et c'est A qui met en place le front. Le groupe B, son foyer naturel, porte déjà la pièce.
@@ -129,13 +130,13 @@ Les modules du buffer vont au groupe dont ils prolongent le travail core, puis c
 
 | Groupe | Responsable | Thème | Modules core (j-p) | Modules du buffer (j-p) | Éléments obligatoires (j-p) | Total |
 |---|---|---|---|---|---|---|
-| **A. Plateforme et données** | Merve | Les fondations sur lesquelles tout le monde construit | Frameworks front + back (8), ORM (1,5) | Plusieurs langues (2,5), PWA (2,5) | Docker Compose + HTTPS + CI (3,5), schéma de base de données et migrations (2), validation de ses propres formulaires (0,5) | **20,5** |
+| **A. Plateforme et données** | Merve | Les fondations sur lesquelles tout le monde construit | Frameworks front + back (8), ORM (1,5), page de modification du profil avec l'upload de l'avatar (1,5, une partie de Gestion utilisateur standard) | Plusieurs langues (2,5), PWA (2,5) | Docker Compose + HTTPS + CI (3,5), schéma de base de données et migrations (2), Politique de confidentialité et Conditions d'utilisation (1), validation de ses propres formulaires (0,5) | **23** |
 | **B. Identité, kit UI et pièce** | Benjamin | Les comptes, l'identité visuelle et la pièce | OAuth 2.0 (2), Design system personnalisé (5), page de la pièce + hotspots + menu latéral (3,5, pas un module) | 2FA (2,5) | Auth email + mot de passe (2,5), validation de ses propres formulaires (0,5) | **16** |
-| **C. Social et docs** | Amandine | Les profils, et tout ce qui se passe en direct entre utilisateurs | Fonctionnalités temps réel (5), Interaction utilisateur : chat, amis (7), Gestion utilisateur standard : profil, avatar, statut en ligne (5) | Notifications (3,5), Navigateurs supplémentaires (2,5) | README (1,5), Politique de confidentialité et Conditions d'utilisation (1), validation de ses propres formulaires (0,5) | **26** |
+| **C. Social et docs** | Amandine | Les profils, et tout ce qui se passe en direct entre utilisateurs | Fonctionnalités temps réel (5), Interaction utilisateur : chat, amis (7), Gestion utilisateur standard : page de profil, amis, statut en ligne (3,5, la page de modification du profil est dans A) | Notifications (3,5), Navigateurs supplémentaires (2,5) | README (1,5), validation de ses propres formulaires (0,5) | **23,5** |
 | **D. Contenu** | Samira | Ce que les utilisateurs partagent et comment on le parcourt | Upload de fichiers (5), Reconnaissance d'images (4), Recherche avancée (3,5) | RGPD (3,5), IA de modération de contenu (4) | Validation de ses propres formulaires (0,5) | **20,5** |
 | | | | | | **Total** | **83** |
 
-Environ **20,75 j-p (≈ 125 h) par personne** en moyenne, mais les groupes ne sont pas égaux, et c'est voulu : de 16 (B) à 26 (C). Le groupe B a moins de j-p sur le papier pour deux raisons : le front demandera sans doute plus de code que ces estimations, et Benjamin est aussi Project Manager et Product Owner (§6.4). Les 2 j-p de validation des formulaires sont répartis équitablement (0,5 par groupe), puisque chaque groupe valide ses propres formulaires et endpoints. Le groupe B est le plus exposé : le dessin de la pièce n'est pas compté. S'il déborde, D peut prendre les pages de contenus (listes et vues détaillées) vers lesquelles la pièce mène. Le stretch 3D vient en plus, pour Matthieu, seulement une fois le core prêt pour la démo.
+Environ **20,75 j-p (≈ 125 h) par personne** en moyenne, mais les groupes ne sont pas égaux, et c'est voulu : de 16 (B) à 23,5 (C). Le groupe B a moins de j-p sur le papier pour deux raisons : le front demandera sans doute plus de code que ces estimations, et Benjamin est aussi Project Manager et Product Owner (§6.4). Les 2 j-p de validation des formulaires sont répartis équitablement (0,5 par groupe), puisque chaque groupe valide ses propres formulaires et endpoints. Le groupe B est le plus exposé : le dessin de la pièce n'est pas compté. S'il déborde, D peut prendre les pages de contenus (listes et vues détaillées) vers lesquelles la pièce mène. Le stretch 3D vient en plus, pour Matthieu, seulement une fois le core prêt pour la démo.
 
 ### 6.3 Contrats entre groupes
 

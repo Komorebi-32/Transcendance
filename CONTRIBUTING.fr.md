@@ -8,7 +8,7 @@ Les notes qui changent souvent et n'ont pas besoin de review (comptes rendus de 
 
 La plupart des docs ont une version française à côté d'eux, nommée `<nom>.fr.md`, avec un lien en haut pour changer de langue. La version anglaise fait foi. Si tu modifies un doc qui a une version française, mets les deux à jour dans la même pull request.
 
-Sources : `documentation/en.subject.transcenDANCE.pdf` (v21.1), [Conventional Commits 1.0.0](https://www.conventionalcommits.org/fr/v1.0.0/), [modules_and_workload.fr.md](documentation/modules_and_workload.fr.md) pour les groupes. Dernière mise à jour : 10 déc. 2026.
+Sources : `documentation/en.subject.transcenDANCE.pdf` (v21.1), [Conventional Commits 1.0.0](https://www.conventionalcommits.org/fr/v1.0.0/), [modules_and_workload.fr.md](documentation/modules_and_workload.fr.md) pour les groupes. Dernière mise à jour : 30 déc. 2026.
 
 ## Pourquoi ces règles
 
@@ -122,7 +122,7 @@ Les groupes viennent de [modules_and_workload.fr.md](documentation/modules_and_w
 | `auth` | Inscription et connexion par email et mot de passe, sessions | B |
 | `oauth` | Connexion avec 42 | B |
 | `2fa` | Deuxième étape de connexion avec un code TOTP | B |
-| `profile` | Page de profil, modification du profil, avatar | C |
+| `profile` | Page de profil (C), page de modification du profil avec l'avatar (A) | A, C |
 | `ui` | Design system : composants, palette, typographie, icônes | B |
 | `room` | Page de la pièce, hotspots, menu latéral | B |
 | `ws` | Hub WebSocket, présence, mises à jour en direct | C |
@@ -130,7 +130,7 @@ Les groupes viennent de [modules_and_workload.fr.md](documentation/modules_and_w
 | `friends` | Amis et statut en ligne | C |
 | `notif` | Notifications | C |
 | `browsers` | Support de navigateurs supplémentaires et leurs limites documentées | C |
-| `legal` | Pages Politique de confidentialité et Conditions d'utilisation | C |
+| `legal` | Pages Politique de confidentialité et Conditions d'utilisation | A |
 | `readme` | README | C |
 | `content` | Types de contenus et leurs pages (livres, films, musique...) | D |
 | `upload` | Upload de fichiers : validation, stockage, aperçu, suppression | D |

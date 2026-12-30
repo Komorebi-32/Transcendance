@@ -30,7 +30,6 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 
 - The room picture follows the layout of the hand-drawn draft (§3.1).
 - We generate one room picture per style: pixel art, lo-fi illustration, 3D render and toy bricks, then pick one. Pixel art, chosen on Nov 24, becomes one of the four (§3.2).
-- The typewriter on the desk is the hotspot of the Add a content page (§3.1).
 - Whatever its style, the room is a cosy, warm place for a winter cocooning session: a warm palette, the sun through the window and the fire in the fireplace (§3.1). The design system then takes its colors from the tones of the chosen picture (§3.2).
 - A black cat and a view of a lake and mountains are added to the draft (§3.1).
 - The bookshelf changes order from the draft: books on the top two shelves, movies on the 3rd, video games on the 4th (§3.1).
@@ -51,6 +50,8 @@ Both extras read the same hotspot list as the MVP, so they never block it.
 
 **Decisions (Dec 29)**
 
+- Members add a content only with the "Add content" button of the menu (§4). In the room, they only browse contents.
+
 Details and reasons: [decision 0006](decisions/0006-accounts-and-room-access.md).
 
 - An account is needed to view a room, even a public one. In this doc, a "visitor" is a member in someone else's room (§5.1).
@@ -60,6 +61,7 @@ Details and reasons: [decision 0006](decisions/0006-accounts-and-room-access.md)
 **Decisions (Dec 30)**
 
 - The display name has one limit everywhere: 50 characters, `DISPLAY_NAME_MAX_LENGTH` in `@ft/shared`. The profile already uses it, and the sign-up form must use the same constant (§5.1).
+- The galaxy menu, if there is time, is for the mobile version only (§4). Larger screens keep the room picture and the side menu.
 
 # Front: details
 
@@ -172,7 +174,7 @@ Two things are not drawn in the sketch and are added in the picture: the subject
 | Floor, left of the desk | A vintage desk chair | None |
 | Back wall, centre right | A large window with two leaves and the handles in the middle, 8 panes (4 × 2). A curtain rod across the top, one curtain gathered on the right. Through the panes: a lake, with snowy mountains in the background. String lights hang around the window | None: it is the light source |
 | Under the window, on the left | A wooden desk: knee space on the left, a column of three drawers on the right, a row of drawers under the top | None |
-| On the desk, in the middle, in front | A typewriter with a sheet of paper | Add a content (§5), not a category |
+| On the desk, in the middle, in front | A typewriter with a sheet of paper | None |
 | On the desk, around the typewriter | At the back, close to the wall: a pot of pencils on the left, and on the right a vintage lamp with a fringed shade (its model is `lamp.jpeg`, without the cable). In front, just to the right of the typewriter: a cup of hot tea | None |
 | Right of the desk | The hi-fi: a turntable on a tall cabinet full of vinyl records, between two speakers on low stands | Music |
 | Right edge, top two shelves | A tall bookshelf facing us, from the floor to about three quarters of the height of the picture, with a flower in a pot on top. Top shelf and 2nd shelf: full rows of books | Books (one zone for the two shelves) |
@@ -181,14 +183,14 @@ Two things are not drawn in the sketch and are added in the picture: the subject
 | Bookshelf, bottom, at floor level | A treasure chest: domed lid, wooden boards, a lock | Treasure chest, after the modules (§4) |
 | Floor, bottom right | A second patterned rug, in the same warm colors | None |
 
-Each of the 7 categories has one object. The typewriter opens the Add a content page, and the chest waits for its hotspot (§4). In visitor mode the typewriter is not clickable: visitors do not add contents (§5).
+Each of the 7 categories has one object. The chest waits for its hotspot (§4).
 
 **Rules for every room picture**
 - Same layout in every style: only the style changes, so we compare styles and nothing else.
 - Landscape 16:9, the shape of most computer screens. The sketch is already in this format.
 - The two top corners stay calm: the site title and the folded side menu cover the top left corner, the icon menu the top right one (§4). No clickable object under them.
 - One camera angle for the whole room (§3.3).
-- Each clickable object (the 7 category objects and the typewriter) is fully visible: nothing stands in front of it, the cat and the chair included, and it does not overlap another one, so it gets its own clickable zone. The bookshelf holds three zones: books (the top two shelves), movies and video games. They must be clearly apart.
+- Each clickable object (the 7 category objects) is fully visible: nothing stands in front of it, the cat and the chair included, and it does not overlap another one, so it gets its own clickable zone. The bookshelf holds three zones: books (the top two shelves), movies and video games. They must be clearly apart.
 - No logo, no brand name, no trademarked character. The draft names Mario and Luigi: the picture shows generic figurines instead. The handheld console can look like a Game Boy, without its logo or its name. Book spines and DVD cases are blank.
 
 ### 3.2 Styles: one prototype per style
@@ -245,15 +247,16 @@ Things to watch:
 
 Decision (Dec 10): one side menu leads to every page of the site. It is the same component on every page except Welcome: unfolded on the left, under the header, on most pages (layout in §6.1), and folded in the top left corner of the room page, so the room keeps the whole screen until the member opens it.
 
-- It holds the 7 categories (books, movies, music, meditation, photography, video games, paintings), then the other pages of §5 (search, friends and chat, profile, account settings...). The categories are generated from the hotspot list, so the room and the menu always show the same ones. The treasure chest is not in the MVP (see below).
+- It holds the "Add content" button, the only way to add a content, the 7 categories (books, movies, music, meditation, photography, video games, paintings), then the other pages of §5 (search, friends and chat, profile, account settings...). The categories are generated from the hotspot list, so the room and the menu always show the same ones. The treasure chest is not in the MVP (see below).
 - A plain `<nav>` with lists of links: it works with the keyboard and screen readers without extra effort.
 - It is the main navigation on phones, where the room image becomes small. On larger screens, the room is a richer way to reach the categories, and the side menu makes sure no page can only be reached by clicking the image.
 - On the room page, it repeats some links of the icon menu (search, friends and chat). That is fine: the icons are shortcuts.
 
-**If there is time: galaxy menu**
+**If there is time: galaxy menu (mobile version only)**
+- It is a more fun way to browse the categories on phones, where the room picture is small. The side menu stays next to it, for the other pages.
 - The member's avatar sits in the centre, and the category icons orbit around it like planets, on one or two rings.
 - Built with CSS (or SVG) animations: each planet is a positioned element rotating around the centre. No game engine needed.
-- Each icon stays a real link with a label (shown on hover and focus, always shown on touch screens), so it stays accessible.
+- Each icon stays a real link with a label, always shown because a touch screen has no hover, so it stays accessible.
 - Respect `prefers-reduced-motion`: the orbits stop and the icons stay in place.
 - If it is not ready in time, the side menu already lists the categories. Nothing else depends on it.
 
@@ -280,7 +283,7 @@ Every page ends with a footer: links to the Privacy Policy and the Terms of Serv
 | Add and edit a content | A form to add a content to one category (art medium): the shared fields, then the fields of its category. Shows the upload progress, a preview, a delete button and the tags suggested by image recognition. The same page, filled in, edits a content. Its texts are checked by the moderation AI: a flagged text is refused in the form, with the reason | File upload, Image recognition, Content moderation AI | Yes, add only. Edit comes later |
 | Content list | One page per category: its contents, each with a short description. One page template serves every category | The product | No |
 | Content detail | A long description of one content. Maybe not in the MVP, but the add form already collects the detailed info, so the page can come later | The product | No |
-| Profile | Any member's info: avatar, name, online status, a button to add or remove them as a friend, and a link to their room. On your own profile, an Edit button leads to the edit page | Standard user management, User interaction | No |
+| Profile | Any member's info: avatar, name, online status, a button to add or remove them as a friend, and a link to their room, hidden when the room is closed to the member who looks at the profile. On your own profile, an Edit button leads to the edit page | Standard user management, User interaction | No |
 | Friends and chat | The member's friends with their online status, the friend requests (received and sent), and the chat. A chat message flagged by the moderation AI is refused and its author warned | User interaction, Real-time, Content moderation AI | No |
 | Search | Finds rooms, members and contents by category or tag, with filters, sorting and pagination. It is also how members find other rooms | Advanced search | No |
 | Account settings | The private settings, apart from the public profile: password, room visibility, 2FA setup with its recovery codes, and the GDPR actions (request, export and delete your data) | 2FA, GDPR | No |
@@ -340,7 +343,7 @@ The pictures are in `design/inspirations/`. Three folders with different roles g
 | `left_side_menu_and_header.png` | The header and the left side menu of every page, except Welcome and Showcase room | A header across the page: the site title on the left, a short tagline on the right. Below it, a menu column on the left: a few sections, each with a heading and a list of links. The page content fills the rest of the width |
 | `forms.png` | The forms only (create and edit profile, add a content), not the page around them | The form in a card with a title bar. One field per line, with its label above it. Required fields are marked and a legend explains the mark; optional fields say so in their label. A big text area with a character counter under it. The button at the bottom left |
 | `content_list.png` | The part of the Content list page that lists the contents, not the page around it | A list under a title bar. One content per row: its picture on the left; its title, its creator and small action buttons on the right. A dotted line between two contents |
-| `responsive_menu.png` | Galaxy menu (§4) | The items orbit around a central logo, each with its label. Legal links at the bottom |
+| `responsive_menu.png` | Galaxy menu, mobile version only (§4) | The items orbit around a central logo, each with its label. Legal links at the bottom |
 
 The Showcase room page has no layout picture: the room image fills the page, with the site title and the folded side menu in the top left corner, and the icon menu in the top right corner (§4).
 

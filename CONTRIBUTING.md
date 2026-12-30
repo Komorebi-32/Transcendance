@@ -8,7 +8,7 @@ Notes that change often and need no review (meeting notes, glossary, how-tos) go
 
 Most docs have a French version next to them, named `<name>.fr.md`, with a link at the top to switch language. The English version is the reference. If you change a doc that has a French version, update both in the same pull request.
 
-Sources: `documentation/en.subject.transcenDANCE.pdf` (v21.1), [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), [modules_and_workload.md](documentation/modules_and_workload.md) for the groups. Last update: Dec 10 2026.
+Sources: `documentation/en.subject.transcenDANCE.pdf` (v21.1), [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), [modules_and_workload.md](documentation/modules_and_workload.md) for the groups. Last update: Dec 30 2026.
 
 ## Why these rules
 
@@ -122,7 +122,7 @@ The groups come from [modules_and_workload.md](documentation/modules_and_workloa
 | `auth` | Email and password sign-up and login, sessions | B |
 | `oauth` | Login with 42 | B |
 | `2fa` | Second login step with a TOTP code | B |
-| `profile` | Profile page, profile editing, avatar | C |
+| `profile` | Profile page (C), edit profile page with the avatar (A) | A, C |
 | `ui` | Design system: components, palette, typography, icons | B |
 | `room` | Room page, hotspots, side menu | B |
 | `ws` | WebSocket hub, presence, live updates | C |
@@ -130,7 +130,7 @@ The groups come from [modules_and_workload.md](documentation/modules_and_workloa
 | `friends` | Friends and online status | C |
 | `notif` | Notifications | C |
 | `browsers` | Support for extra browsers and their documented limits | C |
-| `legal` | Privacy Policy and Terms of Service pages | C |
+| `legal` | Privacy Policy and Terms of Service pages | A |
 | `readme` | README | C |
 | `content` | Content types and their pages (books, films, music...) | D |
 | `upload` | File upload: validation, storage, preview, delete | D |

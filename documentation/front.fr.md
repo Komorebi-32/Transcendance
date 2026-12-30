@@ -32,7 +32,6 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 
 - L'image de la pièce suit la mise en page du brouillon dessiné à la main (§3.1).
 - On génère une image de la pièce par style : pixel art, illustration lo-fi, rendu 3D et briques de jeu, puis on en choisit une. Le pixel art, choisi le 24 nov., devient l'un des quatre (§3.2).
-- La machine à écrire posée sur le bureau est le hotspot de la page Ajout d'un contenu (§3.1).
 - Quel que soit son style, la pièce est un lieu douillet et chaleureux pour une séance de cocooning en hiver : une palette chaude, le soleil à travers la fenêtre et le feu dans la cheminée (§3.1). Le design system prend ensuite ses couleurs dans les tons de l'image choisie (§3.2).
 - Un chat noir et une vue sur un lac et des montagnes s'ajoutent au brouillon (§3.1).
 - La bibliothèque change d'ordre par rapport au brouillon : des livres sur les deux étagères du haut, les films sur la 3e, les jeux vidéo sur la 4e (§3.1).
@@ -53,6 +52,8 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 
 **Décisions (29 déc.)**
 
+- Les membres ajoutent un contenu uniquement avec le bouton « Ajouter un contenu » du menu (§4). Dans la pièce, ils ne font que parcourir les contenus.
+
 Détails et raisons : [décision 0006](decisions/0006-accounts-and-room-access.fr.md).
 
 - Il faut un compte pour voir une pièce, même publique. Dans ce doc, un « visiteur » est un membre dans la pièce de quelqu'un d'autre (§5.1).
@@ -62,6 +63,7 @@ Détails et raisons : [décision 0006](decisions/0006-accounts-and-room-access.f
 **Décisions (30 déc.)**
 
 - Le nom affiché a une seule limite partout : 50 caractères, `DISPLAY_NAME_MAX_LENGTH` dans `@ft/shared`. Le profil l'utilise déjà, et le formulaire d'inscription doit utiliser la même constante (§5.1).
+- Le menu galaxie, s'il reste du temps, est pour la version mobile seulement (§4). Les grands écrans gardent l'image de la pièce et le menu latéral.
 
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
@@ -167,7 +169,7 @@ Deux éléments ne sont pas dessinés dans le croquis et s'ajoutent dans l'image
 | Sol, à gauche du bureau | Une chaise de bureau vintage | Aucune |
 | Mur du fond, au centre droit | Une grande fenêtre à deux battants, avec les poignées au milieu, 8 carreaux (4 × 2). Une tringle en haut, un rideau rassemblé à droite. Par les carreaux : un lac, avec des montagnes enneigées au loin. Une guirlande lumineuse entoure la fenêtre | Aucune : c'est la source de lumière |
 | Sous la fenêtre, à gauche | Un bureau en bois : un espace pour les jambes à gauche, une colonne de trois tiroirs à droite, une rangée de tiroirs sous le plateau | Aucune |
-| Sur le bureau, au milieu, devant | Une machine à écrire avec une feuille | Ajout d'un contenu (§5), pas une catégorie |
+| Sur le bureau, au milieu, devant | Une machine à écrire avec une feuille | Aucune |
 | Sur le bureau, autour de la machine à écrire | Au fond, près du mur : un pot à crayons à gauche, et à droite une lampe vintage à abat-jour frangé (son modèle est `lamp.jpeg`, sans le câble). Devant, juste à droite de la machine à écrire : une tasse de thé chaud | Aucune |
 | À droite du bureau | La chaîne hi-fi : une platine vinyle posée sur un grand meuble rempli de vinyles, entre deux enceintes sur de petits socles | Musique |
 | Bord droit, deux étagères du haut | Une grande bibliothèque vue de face, du sol jusqu'aux trois quarts environ de la hauteur de l'image, avec une fleur en pot dessus. Étagère du haut et 2e étagère : des rangées complètes de livres | Livres (une seule zone pour les deux étagères) |
@@ -176,14 +178,14 @@ Deux éléments ne sont pas dessinés dans le croquis et s'ajoutent dans l'image
 | Bibliothèque, en bas, au niveau du sol | Un coffre au trésor : couvercle bombé, planches de bois, une serrure | Coffre au trésor, après les modules (§4) |
 | Sol, en bas à droite | Un second tapis à motifs, aux mêmes couleurs chaudes | Aucune |
 
-Chacune des 7 catégories a un objet. La machine à écrire ouvre la page Ajout d'un contenu, et le coffre attend son hotspot (§4). En mode visiteur, la machine à écrire n'est pas cliquable : les visiteurs n'ajoutent pas de contenus (§5).
+Chacune des 7 catégories a un objet. Le coffre attend son hotspot (§4).
 
 **Règles pour chaque image de la pièce**
 - Même mise en page dans tous les styles : seul le style change, pour ne comparer que les styles.
 - Format paysage 16:9, la forme de la plupart des écrans d'ordinateur. Le croquis est déjà à ce format.
 - Les deux coins du haut restent calmes : le titre du site et le menu latéral replié couvrent le coin en haut à gauche, le menu d'icônes celui en haut à droite (§4). Aucun objet cliquable dessous.
 - Un seul angle de caméra pour toute la pièce (§3.3).
-- Chaque objet cliquable (les 7 objets de catégorie et la machine à écrire) est entièrement visible : rien ne se tient devant, ni le chat ni la chaise, et il ne chevauche aucun autre, pour avoir sa propre zone cliquable. La bibliothèque porte trois zones : les livres (les deux étagères du haut), les films et les jeux vidéo. Elles doivent être bien séparées.
+- Chaque objet cliquable (les 7 objets de catégorie) est entièrement visible : rien ne se tient devant, ni le chat ni la chaise, et il ne chevauche aucun autre, pour avoir sa propre zone cliquable. La bibliothèque porte trois zones : les livres (les deux étagères du haut), les films et les jeux vidéo. Elles doivent être bien séparées.
 - Pas de logo, pas de nom de marque, pas de personnage protégé. Le brouillon cite Mario et Luigi : l'image montre à la place des figurines génériques. La console portable peut ressembler à une Game Boy, sans son logo ni son nom. Les dos des livres et les boîtiers de DVD restent vierges.
 
 ### 3.2 Styles : un prototype par style
@@ -240,15 +242,16 @@ Points d'attention :
 
 Décision (10 déc.) : un seul menu latéral mène à toutes les pages du site. C'est le même composant sur toutes les pages sauf l'accueil : déplié à gauche, sous l'en-tête, sur la plupart des pages (mise en page au §6.1), et replié dans le coin en haut à gauche de la page de la pièce, pour que la pièce garde tout l'écran tant que le membre ne l'ouvre pas.
 
-- Il contient les 7 catégories (livres, films, musique, méditation, photographie, jeux vidéo, peintures), puis les autres pages du §5 (recherche, amis et chat, profil, paramètres du compte...). Les catégories sont générées à partir de la liste des hotspots, donc la pièce et le menu affichent toujours les mêmes. Le coffre au trésor n'est pas dans le MVP (voir plus bas).
+- Il contient le bouton « Ajouter un contenu », seul moyen d'ajouter un contenu, les 7 catégories (livres, films, musique, méditation, photographie, jeux vidéo, peintures), puis les autres pages du §5 (recherche, amis et chat, profil, paramètres du compte...). Les catégories sont générées à partir de la liste des hotspots, donc la pièce et le menu affichent toujours les mêmes. Le coffre au trésor n'est pas dans le MVP (voir plus bas).
 - Un simple `<nav>` avec des listes de liens : il marche au clavier et avec les lecteurs d'écran sans effort supplémentaire.
 - C'est la navigation principale sur téléphone, où l'image de la pièce devient petite. Sur les grands écrans, la pièce est une façon plus riche d'atteindre les catégories, et le menu latéral garantit qu'aucune page n'est accessible uniquement en cliquant sur l'image.
 - Sur la page de la pièce, il répète certains liens du menu d'icônes (recherche, amis et chat). Ce n'est pas un problème : les icônes sont des raccourcis.
 
-**S'il reste du temps : menu galaxie**
+**S'il reste du temps : menu galaxie (version mobile seulement)**
+- C'est une façon plus amusante de parcourir les catégories sur téléphone, où l'image de la pièce est petite. Le menu latéral reste à côté, pour les autres pages.
 - L'avatar du membre est au centre, et les icônes des catégories tournent autour comme des planètes, sur un ou deux anneaux.
 - Construit avec des animations CSS (ou SVG) : chaque planète est un élément positionné qui tourne autour du centre. Pas besoin de moteur de jeu.
-- Chaque icône reste un vrai lien avec un label (affiché au survol et au focus, toujours affiché sur les écrans tactiles), donc elle reste accessible.
+- Chaque icône reste un vrai lien avec un label, toujours affiché parce qu'un écran tactile n'a pas de survol, donc elle reste accessible.
 - Respecter `prefers-reduced-motion` : les orbites s'arrêtent et les icônes restent en place.
 - S'il n'est pas prêt à temps, le menu latéral liste déjà les catégories. Rien d'autre n'en dépend.
 
@@ -275,7 +278,7 @@ Chaque page se termine par un pied de page : les liens vers la Politique de conf
 | Ajout et modification d'un contenu | Un formulaire pour ajouter un contenu à une catégorie (médium artistique) : les champs communs, puis les champs de sa catégorie. Montre la progression de l'upload, un aperçu, un bouton de suppression et les tags proposés par la reconnaissance d'images. La même page, pré-remplie, modifie un contenu. Ses textes sont vérifiés par l'IA de modération : un texte signalé est refusé dans le formulaire, avec la raison | Upload et gestion de fichiers, Reconnaissance et tagging d'images, IA de modération de contenu | Oui, ajout seulement. La modification vient plus tard |
 | Liste des contenus | Une page par catégorie : ses contenus, chacun avec une courte description. Un seul modèle de page sert pour toutes les catégories | Le produit | Non |
 | Détail d'un contenu | Une longue description d'un contenu. Peut-être pas dans le MVP, mais le formulaire d'ajout collecte déjà les infos détaillées, pour que la page puisse venir plus tard | Le produit | Non |
-| Profil | Les infos de n'importe quel membre : avatar, nom, statut en ligne, un bouton pour l'ajouter ou le retirer des amis, et un lien vers sa pièce. Sur son propre profil, un bouton Modifier mène à la page de modification | Gestion utilisateur standard, Interaction utilisateur | Non |
+| Profil | Les infos de n'importe quel membre : avatar, nom, statut en ligne, un bouton pour l'ajouter ou le retirer des amis, et un lien vers sa pièce, caché quand la pièce est fermée au membre qui regarde le profil. Sur son propre profil, un bouton Modifier mène à la page de modification | Gestion utilisateur standard, Interaction utilisateur | Non |
 | Amis et chat | Les amis du membre avec leur statut en ligne, les demandes d'amis (reçues et envoyées), et le chat. Un message du chat signalé par l'IA de modération est refusé et son auteur averti | Interaction utilisateur, Fonctionnalités temps réel, IA de modération de contenu | Non |
 | Recherche | Trouve des pièces, des membres et des contenus par catégorie ou par tag, avec des filtres, du tri et de la pagination. C'est aussi comme ça que les membres trouvent les autres pièces | Recherche avancée | Non |
 | Paramètres du compte | Les réglages privés, à part du profil public : mot de passe, visibilité de la pièce, activation de la 2FA avec ses codes de récupération, et les actions RGPD (demander, exporter et supprimer ses données) | 2FA, Conformité RGPD | Non |
@@ -335,7 +338,7 @@ Les images sont dans `design/inspirations/`. Trois dossiers aux rôles différen
 | `left_side_menu_and_header.png` | L'en-tête et le menu latéral gauche de toutes les pages, sauf Accueil et Showcase room | Un en-tête sur toute la largeur : le titre du site à gauche, un court slogan à droite. En dessous, une colonne de menu à gauche : quelques sections, chacune avec un titre et une liste de liens. Le contenu de la page occupe le reste de la largeur |
 | `forms.png` | Les formulaires seulement (création et modification du profil, ajout d'un contenu), pas la page autour | Le formulaire dans une carte avec une barre de titre. Un champ par ligne, avec son label au-dessus. Les champs obligatoires sont signalés et une légende explique le signe ; les champs facultatifs le disent dans leur label. Une grande zone de texte avec un compteur de caractères en dessous. Le bouton en bas à gauche |
 | `content_list.png` | La partie de la page Liste des contenus qui liste les contenus, pas la page autour | Une liste sous une barre de titre. Un contenu par ligne : son image à gauche ; son titre, son créateur et de petits boutons d'action à droite. Une ligne pointillée entre deux contenus |
-| `responsive_menu.png` | Menu galaxie (§4) | Les éléments tournent en orbite autour d'un logo central, chacun avec son label. Liens légaux en bas |
+| `responsive_menu.png` | Menu galaxie, version mobile seulement (§4) | Les éléments tournent en orbite autour d'un logo central, chacun avec son label. Liens légaux en bas |
 
 La page Showcase room n'a pas d'image de mise en page : l'image de la pièce remplit la page, avec le titre du site et le menu latéral replié dans le coin en haut à gauche, et le menu d'icônes dans le coin en haut à droite (§4).
 

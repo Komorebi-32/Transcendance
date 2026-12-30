@@ -4,7 +4,7 @@
 
 The modules we chose for the project and the estimated workload, for a team of 4. The analysis of every possible module (and why the others were not chosen) is in [modules_analysis.md](modules_analysis.md).
 
-Sources: `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.md](modules_analysis.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, Nov 10 2026). Last update: Dec 29 2026.
+Sources: `en.subject.transcenDANCE.pdf` (v21.1), [modules_analysis.md](modules_analysis.md), `ft_transcendence Architecture and Tech Stack Proposal-1.pdf` (Merve, Nov 10 2026). Last update: Dec 30 2026.
 
 # Modules and workload
 
@@ -113,8 +113,9 @@ Not included: the room artwork, the forgotten password, the 2FA recovery codes, 
 ### 6.1 How the groups are built
 
 Each group owns one product area end to end: its database tables, API endpoints, WebSocket events and frontend pages. Groups talk to each other only through a few agreed contracts (§6.3), so they can work in parallel against stubs. Cut lines chosen to avoid overlap:
-- **Accounts vs. profiles.** Identity owns the accounts: sign-up, log-in, forgotten password, OAuth and 2FA. Social owns the profile data, the avatar, the profile page, friends, online status and chat. Standard user management and User interaction both include friends, so one group holds both modules (decided Dec 10).
+- **Accounts vs. profiles.** Identity owns the accounts: sign-up, log-in, forgotten password, OAuth and 2FA. Social owns the profile data, the profile page, friends, online status and chat. Standard user management and User interaction both include friends, so one group holds both modules (decided Dec 10). One exception, decided Dec 30: Platform builds the edit profile page, with its avatar upload.
 - **Content vs. live updates.** Content owns the items users share. Social broadcasts the changes and turns them into notifications.
+- **Legal pages → A.** Platform writes the Privacy Policy and Terms of Service pages. They moved from Social on Dec 30.
 
 Buffer modules go to the group whose core work they extend, then move if a group gets too heavy:
 - **Multiple languages → A.** The i18n setup must exist before anyone writes UI text, and A sets up the frontend. Group B, its natural home, already holds the room.
@@ -129,13 +130,13 @@ Buffer modules go to the group whose core work they extend, then move if a group
 
 | Group | Owner | Theme | Core modules (p-days) | Buffer modules (p-days) | Mandatory items (p-days) | Total |
 |---|---|---|---|---|---|---|
-| **A. Platform and data** | Merve | Foundations everyone builds on | Frameworks front + back (8), ORM (1.5) | Multiple languages (2.5), PWA (2.5) | Docker Compose + HTTPS + CI (3.5), database schema and migrations (2), validation of its own forms (0.5) | **20.5** |
+| **A. Platform and data** | Merve | Foundations everyone builds on | Frameworks front + back (8), ORM (1.5), edit profile page with the avatar upload (1.5, part of Standard user management) | Multiple languages (2.5), PWA (2.5) | Docker Compose + HTTPS + CI (3.5), database schema and migrations (2), Privacy Policy and Terms of Service (1), validation of its own forms (0.5) | **23** |
 | **B. Identity, UI kit and room** | Benjamin | Accounts, the visual identity and the room | OAuth 2.0 (2), Custom design system (5), room page + hotspots + side menu (3.5, not a module) | 2FA (2.5) | Email + password auth (2.5), validation of its own forms (0.5) | **16** |
-| **C. Social and docs** | Amandine | Profiles, and everything live between users | Real-time features (5), User interaction: chat, friends (7), Standard user management: profile, avatar, online status (5) | Notifications (3.5), Additional browsers (2.5) | README (1.5), Privacy Policy and Terms of Service (1), validation of its own forms (0.5) | **26** |
+| **C. Social and docs** | Amandine | Profiles, and everything live between users | Real-time features (5), User interaction: chat, friends (7), Standard user management: profile page, friends, online status (3.5, the edit profile page is in A) | Notifications (3.5), Additional browsers (2.5) | README (1.5), validation of its own forms (0.5) | **23.5** |
 | **D. Content** | Samira | What users share and how it is browsed | File upload (5), Image recognition (4), Advanced search (3.5) | GDPR (3.5), Content moderation AI (4) | Validation of its own forms (0.5) | **20.5** |
 | | | | | | **Total** | **83** |
 
-About **20.75 p-days (≈ 125 h) per person** on average, but the groups are not equal on purpose: from 16 (B) to 26 (C). Group B gets fewer p-days on paper for two reasons: the front will likely need more code than these estimates say, and Benjamin is also Project Manager and Product Owner (§6.4). The 2 p-days of form validation are split evenly (0.5 per group), since each group validates its own forms and endpoints. Group B is the most exposed: the room artwork is not counted. If it overflows, D can take the content pages (lists and detail views) that the room links to. The 3D stretch comes on top, for Matthieu, only once the core is demo-ready.
+About **20.75 p-days (≈ 125 h) per person** on average, but the groups are not equal on purpose: from 16 (B) to 23.5 (C). Group B gets fewer p-days on paper for two reasons: the front will likely need more code than these estimates say, and Benjamin is also Project Manager and Product Owner (§6.4). The 2 p-days of form validation are split evenly (0.5 per group), since each group validates its own forms and endpoints. Group B is the most exposed: the room artwork is not counted. If it overflows, D can take the content pages (lists and detail views) that the room links to. The 3D stretch comes on top, for Matthieu, only once the core is demo-ready.
 
 ### 6.3 Contracts between groups
 
