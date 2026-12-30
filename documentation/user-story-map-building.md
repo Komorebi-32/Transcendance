@@ -197,7 +197,7 @@ Each story applies to a member, unless stated otherwise.
 
 ## 4.2 What each element becomes
 
-There are **two boards**: one in English and one in French. The French board is the translation of the English one: if they differ, the English board prevails, and the French one is corrected.
+There are **two boards**: one [in English](https://www.figma.com/board/cuVwovaLS4oiSva7a0YfSb) and one [in French](https://www.figma.com/board/5db5qSzm4sVxK9Y0tLMRP7). The French board is the translation of the English one: if they differ, the English board prevails, and the French one is corrected.
 
 | Element | FigJam node | Color | Text |
 |---|---|---|---|
@@ -214,7 +214,7 @@ There are **two boards**: one in English and one in French. The French board is 
 - **Completed**: on the boards, a ✅ goes in front of the text, with the number of the pull request for a story: for example `✅ PROF-1 #110` or `✅ Manage my avatar`. Add a sample of it to the legend.
     - A story gets its ✅ when everything in its "Done when" works on `main`.
     - A step gets its ✅ when all its stories have one. The stories of release 4 do not count, because they are optional.
-    - The ✅ are set in this doc first, next to the ID in §3 and next to the step in §2, in both languages. They are then copied to the two boards. In this doc, the number of a story is a link to its pull request.
+    - The ✅ are set in this doc first, next to the ID in §3 and next to the step in §2, in both languages. They are then copied to the two boards. In this doc and on the boards, the number of a story is a link to its pull request.
 - Take the colors from the FigJam palettes of the skill. Hide the author on the stickies.
 - No arrows: the position gives the meaning.
 

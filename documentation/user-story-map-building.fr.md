@@ -197,7 +197,7 @@ Chaque story concerne un membre, sauf indication contraire.
 
 ## 4.2 Ce que devient chaque élément
 
-Il y a **deux tableaux** : un en anglais et un en français. Le tableau français est la traduction du tableau anglais : s'ils diffèrent, le tableau anglais fait foi, et le français est corrigé.
+Il y a **deux tableaux** : un [en anglais](https://www.figma.com/board/cuVwovaLS4oiSva7a0YfSb) et un [en français](https://www.figma.com/board/5db5qSzm4sVxK9Y0tLMRP7). Le tableau français est la traduction du tableau anglais : s'ils diffèrent, le tableau anglais fait foi, et le français est corrigé.
 
 | Élément | Objet FigJam | Couleur | Texte |
 |---|---|---|---|
@@ -214,7 +214,7 @@ Il y a **deux tableaux** : un en anglais et un en français. Le tableau françai
 - **Terminé** : sur les tableaux, un ✅ se met devant le texte, avec le numéro de la pull request pour une story : par exemple `✅ PROF-1 #110` ou `✅ Gérer mon avatar`. Ajoute un exemple à la légende.
     - Une story reçoit son ✅ quand tout ce que dit son « Terminé quand » marche sur `main`.
     - Une étape reçoit son ✅ quand toutes ses stories en ont un. Les stories de la release 4 ne comptent pas, parce qu'elles sont optionnelles.
-    - Les ✅ se mettent d'abord dans ce doc, à côté de l'ID au §3 et à côté de l'étape au §2, dans les deux langues. Ils sont ensuite copiés sur les deux tableaux. Dans ce doc, le numéro d'une story est un lien vers sa pull request.
+    - Les ✅ se mettent d'abord dans ce doc, à côté de l'ID au §3 et à côté de l'étape au §2, dans les deux langues. Ils sont ensuite copiés sur les deux tableaux. Dans ce doc et sur les tableaux, le numéro d'une story est un lien vers sa pull request.
 - Prends les couleurs dans les palettes FigJam du skill. Cache l'auteur sur les stickies.
 - Pas de flèches : c'est la position qui donne le sens.
 
