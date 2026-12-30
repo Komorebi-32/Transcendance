@@ -23,8 +23,8 @@ const ADA = { id: '0193b5d4-0000-7000-8000-00000000ada0', email: 'ada@example.co
 /** Another member, whose room visibility changes from test to test. */
 const BAO = '0193b5d4-0000-7000-8000-000000000ba0';
 
-/** A visibility for Bao's room, whether Ada is Bao's friend, and Bao's avatar. */
-const world = { visibility: 'public', friends: false, avatarFileId: '' };
+/** A visibility for Bao's room, whether Ada is Bao's friend, Bao's avatar, and a content's file. */
+const world = { visibility: 'public', friends: false, avatarFileId: '', contentFileId: '' };
 
 /** One row of the files table, as the service writes it. */
 interface FileRow {
@@ -58,6 +58,10 @@ function fakePrisma(rows: FileRow[]) {
           rows.findIndex((row) => row.id === where.id),
           1,
         )[0],
+    },
+    content: {
+      count: async ({ where }: { where: { fileId: string } }) =>
+        where.fileId === world.contentFileId ? 1 : 0,
     },
     room: {
       findUnique: async ({ where }: { where: { ownerId: string } }) =>
@@ -108,7 +112,12 @@ describe('/api/files', () => {
   beforeEach(async () => {
     rows.splice(0, rows.length);
     await rm(dir, { recursive: true, force: true });
-    Object.assign(world, { visibility: 'public', friends: false, avatarFileId: '' });
+    Object.assign(world, {
+      visibility: 'public',
+      friends: false,
+      avatarFileId: '',
+      contentFileId: '',
+    });
   });
 
   /** Sends one file the way the upload field does: a form with a "file" part. */
@@ -215,6 +224,17 @@ describe('/api/files', () => {
     expect(res.status).toBe(204);
     expect(rows).toHaveLength(0);
     expect(await readdir(dir)).toEqual([]);
+  });
+
+  it('deletes a former avatar, but keeps it when a content shows it', async () => {
+    const files = app.get(FilesService);
+    const oldFileId = await stored(ADA.id);
+    world.contentFileId = oldFileId;
+    await files.removeOldAvatar({ oldFileId });
+    expect(rows).toHaveLength(1);
+    world.contentFileId = '';
+    await files.removeOldAvatar({ oldFileId });
+    expect(rows).toHaveLength(0);
   });
 
   it('refuses to delete with an id that is not a UUID', async () => {

@@ -6,6 +6,8 @@ import type {} from 'multer';
 import type { Uuid } from '@ft/shared';
 import { APP_CONFIG, type AppConfig } from '../../common/config/app-config';
 import { ApiException } from '../../common/errors/api.exception';
+import type { AppEvents } from '../../common/events/app-events';
+import { OnAppEvent } from '../../common/events/app-events.service';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { findDemoMember } from '../../common/demo-member';
 
@@ -71,6 +73,13 @@ export class FilesService {
 
     await this.prisma.file.delete({ where: { id } });
     await rm(join(resolve(this.config.uploadDir), row.storagePath), { force: true });
+  }
+
+  /** Deletes a former avatar, unless a content shows the same file. */
+  @OnAppEvent('avatar.replaced')
+  async removeOldAvatar({ oldFileId }: AppEvents['avatar.replaced']): Promise<void> {
+    const contentCount = await this.prisma.content.count({ where: { fileId: oldFileId } });
+    if (contentCount === 0) await this.remove(oldFileId);
   }
 
   /** An avatar is part of the public profile: everyone sees it, whatever the room. */

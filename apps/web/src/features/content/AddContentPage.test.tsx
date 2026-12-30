@@ -3,11 +3,11 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
+import { uploadFile } from '../../app/api/files';
 import '../../i18n/i18n';
 import { contentRoutes } from './routes';
-import { uploadFile } from './upload.data';
 
-vi.mock('./upload.data', () => ({ uploadFile: vi.fn(), deleteFile: vi.fn() }));
+vi.mock('../../app/api/files', () => ({ uploadFile: vi.fn(), deleteFile: vi.fn() }));
 
 function renderAddContentPage() {
   const router = createMemoryRouter(contentRoutes, { initialEntries: ['/content/new'] });
