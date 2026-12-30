@@ -18,6 +18,12 @@ export class ProfilesService {
     return profile;
   }
 
+  /** Gives the profile of the demo member. */
+  async getMine(): Promise<Profile> {
+    const member = await findDemoMember(this.prisma);
+    return this.get(member.id);
+  }
+
   /** Changes the fields sent, on the profile of the demo member. */
   async update(changes: UpdateProfile): Promise<Profile> {
     const member = await findDemoMember(this.prisma);

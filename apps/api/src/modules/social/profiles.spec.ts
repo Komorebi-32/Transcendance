@@ -104,6 +104,11 @@ describe('/api/users', () => {
     expect(ApiErrorSchema.parse(await res.json()).code).toBe(code);
   });
 
+  it("gives the member's own profile, without knowing their id", async () => {
+    const res = await fetch(`${url}/me`);
+    expect(ProfileSchema.parse(await res.json()).id).toBe(ADA.id);
+  });
+
   it('changes only the fields sent, and gives the new profile', async () => {
     const res = await edit({ bio: '  I love maps.  ' });
     expect(res.status).toBe(200);
