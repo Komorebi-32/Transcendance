@@ -60,7 +60,7 @@ Un fichier qui ne respecte pas une règle est refusé avant d'être envoyé :
 | Mauvais type | `unsupported_media_type` | 415    |
 | Trop gros    | `payload_too_large`      | 413    |
 
-L'application web vérifie chaque fichier dans `uploadFile` (`apps/web/src/features/content/upload.data.ts`), y compris les fichiers déposés sur le champ : l'attribut `accept` ne filtre que le sélecteur de fichiers.
+L'application web vérifie chaque fichier dans `uploadFile` (`apps/web/src/app/api/files.ts`), y compris les fichiers déposés sur le champ : l'attribut `accept` ne filtre que le sélecteur de fichiers.
 
 ## Routes
 
@@ -103,7 +103,7 @@ Le fichier est lu dans `UPLOAD_DIR`, sous le nom gardé dans sa ligne : jamais d
 
 ### `DELETE /api/files/:id`
 
-Supprime un fichier. Code : `apps/api/src/modules/content/` (sous-issue #34). Le bouton « Supprimer » du champ d'envoi l'appelle (`deleteFile` dans `upload.data.ts`).
+Supprime un fichier. Code : `apps/api/src/modules/content/` (sous-issue #34). Le bouton « Supprimer » du champ d'envoi l'appelle (`deleteFile` dans `app/api/files.ts`).
 
 - **Réponse :** `204` sans corps.
 - **Qui peut le supprimer :** seulement son propriétaire. Tant que la connexion n'existe pas, le membre de démo Ada.

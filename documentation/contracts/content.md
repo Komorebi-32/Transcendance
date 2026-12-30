@@ -60,7 +60,7 @@ A file that breaks a rule is refused before it is sent:
 | Wrong type | `unsupported_media_type` | 415    |
 | Too large  | `payload_too_large`      | 413    |
 
-The web app checks every file in `uploadFile` (`apps/web/src/features/content/upload.data.ts`), including files dropped on the field: the `accept` attribute only filters the file picker.
+The web app checks every file in `uploadFile` (`apps/web/src/app/api/files.ts`), including files dropped on the field: the `accept` attribute only filters the file picker.
 
 ## Routes
 
@@ -103,7 +103,7 @@ The file is read from `UPLOAD_DIR`, under the name kept in its row: never from a
 
 ### `DELETE /api/files/:id`
 
-Deletes one file. Code: `apps/api/src/modules/content/` (sub-issue #34). The remove button of the upload field calls it (`deleteFile` in `upload.data.ts`).
+Deletes one file. Code: `apps/api/src/modules/content/` (sub-issue #34). The remove button of the upload field calls it (`deleteFile` in `app/api/files.ts`).
 
 - **Response:** `204` with no body.
 - **Who may delete it:** only its owner. Until login exists, the demo member Ada.
