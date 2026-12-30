@@ -158,7 +158,7 @@ Each story applies to a member, unless stated otherwise.
 | JOIN-7 | Recover access | As a member who lost their phone, I want to log in with a recovery code, so that I am not locked out. | Each code works once. |
 | PROF-5 | Edit my info | I want to know why a profile text is refused, so that I can correct it. | The reason given by the moderation AI is shown and the text stays in the form. |
 | CONT-8 | Add a content | I want to know why the text of a content is refused, so that I can correct it. | The reason given by the moderation AI is shown and the form stays filled in. |
-| CHAT-3 | Exchange messages | I want to know why a message is refused, so that I can rephrase it. | The message is not sent and its author is warned. |
+| CHAT-3 | Exchange messages | I want to know why a message is refused, so that I can rephrase it. | The message is not sent and the reason given by the moderation AI is shown. |
 | NOTIF-1 | Get notified | I want live notifications, so that I don't miss what concerns me. | They appear without reloading the page. The team still has to agree on which actions notify whom. |
 | NOTIF-2 | Review notifications | I want to open the list of my notifications, so that I can catch up. | It opens from the bell icon. Each one links to what it is about. |
 | NOTIF-3 | Review notifications | I want to mark notifications as read, so that I only see what is new. | The number of unread notifications updates. |
