@@ -9,7 +9,7 @@ Instructions for an AI to generate the User Story Map of this project in FigJam,
 
 This doc is the source and the board is a copy of it. To change a story, change it here first, then on the board.
 
-Sources: [modules_and_workload.md](modules_and_workload.md), [front.md](front.md), [database_schema.md](database_schema.md), `en.subject.transcenDANCE.pdf`. Last update: Dec 29 2026.
+Sources: [modules_and_workload.md](modules_and_workload.md), [front.md](front.md), [database_schema.md](database_schema.md), `en.subject.transcenDANCE.pdf`. Last update: Dec 30 2026.
 
 # 1. Personas and releases
 
@@ -134,7 +134,7 @@ Each story applies to a member, unless stated otherwise.
 | VISIT-3 | Look around | I want to browse the contents of the room I visit, so that I get to know its owner. | The room is read-only: nothing can be added, edited or deleted. |
 | VISIT-4 | See it live | I want to see who else is in the room, so that I don't feel alone. | The list updates when someone enters or leaves. |
 | VISIT-5 | See it live | I want new contents to appear while I visit, so that I always see the latest. | They appear without reloading the page. |
-| FRIEND-1 | View a member's profile | I want to view someone's profile, so that I decide to visit or befriend them. | It shows the avatar, the name, the online status and a link to the room. |
+| FRIEND-1 | View a member's profile | I want to view someone's profile, so that I decide to visit or befriend them. | It shows the avatar, the name, the online status and a link to the room. The link is hidden when the room is closed to the member. |
 | FRIEND-2 | Request a friend | I want to send a friend request, so that we can share our rooms. | Two members cannot have two requests at the same time. |
 | FRIEND-3 | Request a friend | I want to cancel a request I sent, so that I can change my mind. | Only a pending request can be cancelled. |
 | FRIEND-4 | Answer a request | I want to accept or decline a request, so that I choose who sees my friends-only room. | Requests received and sent are listed separately. |

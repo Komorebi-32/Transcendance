@@ -9,7 +9,7 @@ Des instructions pour qu'une IA génère la User Story Map de ce projet dans Fig
 
 Ce doc est la source et le tableau en est une copie. Pour changer une story, change-la d'abord ici, puis sur le tableau.
 
-Sources : [modules_and_workload.fr.md](modules_and_workload.fr.md), [front.fr.md](front.fr.md), [database_schema.fr.md](database_schema.fr.md), `en.subject.transcenDANCE.pdf`. Dernière mise à jour : 29 déc. 2026.
+Sources : [modules_and_workload.fr.md](modules_and_workload.fr.md), [front.fr.md](front.fr.md), [database_schema.fr.md](database_schema.fr.md), `en.subject.transcenDANCE.pdf`. Dernière mise à jour : 30 déc. 2026.
 
 # 1. Personas et releases
 
@@ -134,7 +134,7 @@ Chaque story concerne un membre, sauf indication contraire.
 | VISIT-3 | Regarder autour de moi | Je veux parcourir les contenus de la pièce que je visite, pour mieux connaître son propriétaire. | La pièce est en lecture seule : on ne peut rien ajouter, modifier ou supprimer. |
 | VISIT-4 | Voir en direct | Je veux voir qui d'autre est dans la pièce, pour ne pas me sentir seul. | La liste se met à jour quand quelqu'un entre ou sort. |
 | VISIT-5 | Voir en direct | Je veux que les nouveaux contenus apparaissent pendant ma visite, pour toujours voir les derniers. | Ils apparaissent sans recharger la page. |
-| FRIEND-1 | Voir le profil d'un membre | Je veux voir le profil de quelqu'un, pour décider de visiter sa pièce ou de l'ajouter en ami. | Il montre l'avatar, le nom, le statut en ligne et un lien vers la pièce. |
+| FRIEND-1 | Voir le profil d'un membre | Je veux voir le profil de quelqu'un, pour décider de visiter sa pièce ou de l'ajouter en ami. | Il montre l'avatar, le nom, le statut en ligne et un lien vers la pièce. Le lien est caché quand la pièce est fermée au membre. |
 | FRIEND-2 | Demander en ami | Je veux envoyer une demande d'ami, pour qu'on partage nos pièces. | Il ne peut pas y avoir deux demandes en même temps entre deux membres. |
 | FRIEND-3 | Demander en ami | Je veux annuler une demande envoyée, pour pouvoir changer d'avis. | Seule une demande en attente peut être annulée. |
 | FRIEND-4 | Répondre à une demande | Je veux accepter ou refuser une demande, pour choisir qui voit ma pièce réservée aux amis. | Les demandes reçues et envoyées sont listées séparément. |
