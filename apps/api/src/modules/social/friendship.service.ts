@@ -10,7 +10,7 @@ export class FriendshipService {
     const rows = await this.prisma.friendship.findMany({
       where: {
         status: 'accepted',
-        OR: [{ requesterId: userId }, { addresseeId: userId }], 
+        OR: [{ requesterId: userId }, { addresseeId: userId }],
       },
       select: { requesterId: true, addresseeId: true },
     });

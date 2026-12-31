@@ -45,5 +45,3 @@ export interface PresenceList {
 export interface ClientToServerEvents {
   'presence.list': (ack: (reply: Ack<PresenceList>) => void) => void;
 }
-
-
