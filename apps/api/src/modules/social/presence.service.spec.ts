@@ -1,11 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { PresenceService } from './presence.service';
 
 describe('PresenceService', () => {
-  const friendships = { getFriendIds: vi.fn() };
-
   it('keeps a member online until the last connection closes', () => {
-    const presence = new PresenceService(friendships as any);
+    const presence = new PresenceService();
 
     expect(presence.add('ada', 'tab1')).toBe(true);
     expect(presence.add('ada', 'tab2')).toBe(false);
