@@ -59,6 +59,8 @@ model User {
   /// Argon2id or bcrypt. Null for accounts that only use OAuth. Never returned, never logged.
   passwordHash String?   @map("password_hash")
   displayName  String    @map("display_name")
+  /// Up to 280 characters: BIO_MAX_LENGTH in @ft/shared
+  bio          String?   @db.VarChar(280)
   /// Null means the default avatar
   avatarFileId String?   @map("avatar_file_id") @db.Uuid
   createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
@@ -225,20 +227,4 @@ model Message {
   @@index([senderId, recipientId, createdAt])
   @@index([recipientId, readAt])
   @@map("messages")
-}
-
-
-// ── EXAMPLE feature, group A (Merve): temporary ─────────────────────────────
-// The reference for documentation/platform/adding-a-feature.md. Removed (with a
-// migration) once every group has a real module to point to.
-
-model Note {
-  id        String   @id @default(uuid(7)) @db.Uuid
-  /// Up to 280 characters, also checked by CreateNoteSchema in @ft/shared
-  text      String   @db.VarChar(280)
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
-
-  /// The list is sorted by date, newest first
-  @@index([createdAt])
-  @@map("notes")
 }

@@ -1,0 +1,63 @@
+/* Figma: Avatar. A square with a thin border, like the profile pictures of 2008. */
+.avatar {
+  position: relative; /* places the online dot */
+  display: inline-flex;
+  flex: none; /* stays square next to a long name */
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-band);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.avatar--small {
+  width: 24px;
+  height: 24px;
+  font: var(--font-label-strong);
+}
+
+.avatar--medium {
+  width: 40px;
+  height: 40px;
+  font: var(--font-body-strong);
+}
+
+.avatar--large {
+  width: 96px;
+  height: 96px;
+  font: var(--font-heading-1);
+}
+
+.avatar__picture {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover; /* a picture that is not square is cropped, not stretched */
+}
+
+/* Not in Figma: a dot on the corner, with a light ring that keeps it visible on any picture */
+.avatar__online {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-bg-surface);
+  border-radius: var(--radius-full);
+  background: var(--color-status-online);
+}
+
+.avatar--small .avatar__online {
+  width: 8px;
+  height: 8px;
+  border-width: 1px; /* the initials stay readable */
+}
+
+.avatar--large .avatar__online {
+  width: 20px;
+  height: 20px;
+}

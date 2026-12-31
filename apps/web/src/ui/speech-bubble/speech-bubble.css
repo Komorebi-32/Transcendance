@@ -1,0 +1,42 @@
+/* Figma: Speech bubble (Tail) */
+.speech-bubble {
+  position: relative; /* places the tail */
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-popover);
+  color: var(--color-text-primary);
+  font: var(--font-body-strong);
+  overflow-wrap: anywhere; /* a long link in a chat message stays inside */
+}
+
+/* The tail sticks out of the box: the margin keeps its place */
+.speech-bubble--tail-bottom {
+  margin-bottom: 9px;
+}
+
+.speech-bubble--tail-top {
+  margin-top: 9px;
+}
+
+/* A 16 × 10 px triangle that overlaps the box by 1 px, so no line shows between them */
+.speech-bubble::after {
+  position: absolute;
+  left: var(--space-lg);
+  width: 16px;
+  height: 10px;
+  background: inherit;
+  content: '';
+}
+
+.speech-bubble--tail-bottom::after {
+  top: calc(100% - 1px);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.speech-bubble--tail-top::after {
+  bottom: calc(100% - 1px);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}

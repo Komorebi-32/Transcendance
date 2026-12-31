@@ -45,4 +45,4 @@ Une vérification verte ne veut pas dire que tout marche. Essaie toi-même :
 
 ## Modifier les vérifications
 
-Les noms `lint-typecheck-build` et `pr-title` sont utilisés dans les réglages de GitHub (**Settings → Rules → Rulesets**). Si tu renommes un job, les pull requests attendent l'ancien nom pour toujours. **État au 25 décembre 2026 :** `pr-title` doit encore être rendu obligatoire, par le propriétaire du dépôt.
+Les noms `lint-typecheck-build` et `pr-title` sont utilisés dans les réglages de GitHub (**Settings → Rules → Rulesets**). Si tu renommes un job, les pull requests attendent l'ancien nom pour toujours.

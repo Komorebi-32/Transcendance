@@ -118,6 +118,7 @@ The variables already use the names of `tokens.css`, so step 1 changes values an
 | Backgrounds | `bg-page` / `bg-cloud` #f1e2c2, `bg-surface` / `bg-input` #fffaf0, `bg-subtle` #fbf3e2, `bg-notice` #f6ebd3, `bg-sidebar` #eeddb8, `bg-band` #d8b580 |
 | Borders | `border-default` #a9885d, `border-subtle` #e6cfa4, `border-sidebar` #d8b580, `border-primary` #793316, `border-focus` #2e5e78, `border-error` #b5341c |
 | Actions | `action-primary` #af5016, `action-secondary` #e2b44f, `action-accent` #793316, `action-selected` #af5016 |
+| Status | `status-online` #5a7a2e |
 | Spacing | `space-2xs` 2, `xs` 4, `sm` 8, `md` 12, `lg` 16, `xl` 24 (px) |
 | Radius | `radius-none` 0, `sm` 6, `md` 8, `full` 999 (px) |
 | Text styles | Nunito: `Body/Default` 14/20, `Body/Strong` 14/20 bold, `Body/Small` 12/16, `Label/Default` 12/16, `Label/Strong` 12/16 bold. Fredoka: `Button/Default` 14/18 semibold, `Heading/H3` 15/20 semibold, `Brand/Site title` 44/48 bold, `Brand/Site title small` 28/32 bold |
@@ -282,12 +283,12 @@ Steps 2, 8 and 9 touch files that belong to Merve. `CODEOWNERS` still has placeh
 **Goal:** the forms of every group (profile, add a content, 2FA, account settings) are built from these. The layout follows `design/inspirations/elements_layout/forms.png` ([front.md](front.md) §6.1).
 
 - `Field`: the shared wrapper. It renders the label above the field, the required mark or the "optional" mention, the hint, and the error message, and links them to the input (`useId`, `aria-describedby`, `aria-invalid`). The three fields below use it, so the rules live in one place.
-- `TextField` (`<input>`), `TextArea` (`<textarea>`, with an optional character counter: `maxLength` shows "12 / 280"), `Select` (a native `<select>`, styled; the Figma "Open" state is the browser's own list, which keeps keyboard and phone support for free).
+- `TextField` (`<input>`), `TextArea` (`<textarea>`, with an optional character counter, as in Figma: `characterLimit={140}` shows "140 characters left", then "12 characters too many" in red. Typing is not blocked at the limit, unlike the native `maxLength`, which would make Figma's error state impossible: the form's schema refuses a text that is too long), `Select` (a native `<select>`, styled; the Figma "Open" state is the browser's own list, which keeps keyboard and phone support for free).
 - `FormCard`: the card with a title bar of `forms.png` (it reuses `Card` from step 6 once it exists; until then it holds its own title bar, moved to `Card` in step 6).
 - `RequiredLegend`: the line that explains the required mark.
-- **Errors from Zod:** a small helper, `fieldErrors(zodError)`, turns a Zod error into `{ fieldName: message }`, so a page validates with the schema of `@ft/shared` and passes each message to its field. The **moderation AI refusal** ([front.md](front.md) §5.1) is shown the same way: the reason comes back from the API and goes to the field's `error`.
+- **Errors from Zod:** a small helper, `toFieldErrors(zodError)`, turns a Zod error into `{ fieldName: message }`, so a page validates with the schema of `@ft/shared` and passes each message to its field. The **moderation AI refusal** ([front.md](front.md) §5.1) is shown the same way: the reason comes back from the API and goes to the field's `error`.
 - Fields stay uncontrolled-friendly: they accept `value`/`onChange` or `defaultValue`/`name`, like the native elements, so both a `FormData` form and a React state form work. Why: a simple form is shorter with `FormData` (the browser keeps the values, the page reads them on submit), while a form that reacts as the member types (a live check, a Save button that waits for valid input) needs React state, so each page picks what it needs.
-  - **The `TextArea` counter** ("12 / 280") needs the current length. In controlled mode the length comes from `value`; in uncontrolled mode the component tracks it itself, by listening to the input. The tests cover both cases.
+  - **The `TextArea` counter** ("140 characters left") needs the current length. In controlled mode the length comes from `value`; in uncontrolled mode the component tracks it itself, by listening to the input, and to the reset of its form. The tests cover both cases.
 
 - **First README and publication:** a short `ui/README.md` (how to import, the link to `/kit`, the rules of §3 a page must follow), then a message to the team that the first components are ready (modules_and_workload.md §6.3). Step 10 completes the README.
 

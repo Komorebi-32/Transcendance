@@ -1,0 +1,15 @@
+/*
+ * Layout of forms.png: one field per line and the button at the bottom left.
+ * The page's <form> is usually the only child: it gets the same layout.
+ */
+.form-card,
+.form-card > form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* the button keeps its own width; fields stretch (field.css) */
+  gap: var(--space-lg);
+}
+
+.form-card > form {
+  align-self: stretch; /* as wide as the card, so its fields are too */
+}

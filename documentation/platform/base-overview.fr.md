@@ -143,7 +143,6 @@ Lis les fichiers comme une chaîne :
 | `src/app.module.ts`                       | Module racine. Chaque groupe y branche son module : `IdentityModule`, `SocialModule`, `ContentModule`.                                                                                                                         |
 | `src/modules/system/system.module.ts`     | Un module de fonctionnalité (du groupe A). Un module regroupe des controllers et des services liés.                                                                                                                            |
 | `src/modules/system/health.controller.ts` | Gère `GET /api/health`.                                                                                                                                                                                                        |
-| `src/modules/notes/`                      | La fonctionnalité d'exemple, temporaire : module, contrôleur, service et leurs tests. Parcourue dans [adding-a-feature.fr.md](adding-a-feature.fr.md).                                                                         |
 | `vitest.config.mts`                       | Les tests de l'API (`*.spec.ts`) avec Vitest ; SWC les compile pour que NestJS garde les métadonnées de ses décorateurs.                                                                                                       |
 | `nest-cli.json`, `tsconfig.build.json`    | Disent à `nest build` comment compiler.                                                                                                                                                                                        |
 
@@ -185,7 +184,6 @@ L'exemple complet, couche par couche : [adding-a-feature.fr.md](adding-a-feature
 | `src/app/pages/`                    | La page d'accueil temporaire (son loader appelle `/api/health`), et les pages de chargement, introuvable et d'erreur.                                                                                                                                                                                                                                                                                                                    |
 | `src/app/api/client.ts`             | `api.get/post/patch/put/delete` : appelle `/api`, vérifie la réponse avec le schéma partagé, lève une `ApiRequestError` à chaque échec ([contracts.fr.md](contracts.fr.md#lapplication-web--pages-et-appels-à-lapi)).                                                                                                                                                                                                                    |
 | `src/features/<domaine>/routes.tsx` | Les pages de chaque groupe.                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `src/features/notes/`               | La page de la fonctionnalité d'exemple, temporaire : loader et action, composant, route, tests.                                                                                                                                                                                                                                                                                                                                          |
 | `src/i18n/`                         | Les traductions en anglais, français et espagnol ([i18n.fr.md](i18n.fr.md)).                                                                                                                                                                                                                                                                                                                                                             |
 | `vite.config.ts`                    | Plugin React ; en dev local, transmet `/api` et `/socket.io` à `localhost:3000` pour que le navigateur ne parle qu'à une seule adresse ; lance les tests avec Vitest.                                                                                                                                                                                                                                                                    |
 
@@ -216,7 +214,7 @@ L'exemple complet, couche par couche : [adding-a-feature.fr.md](adding-a-feature
 | `scripts/setup-github.sh`          | Crée les labels `group:` et les milestones du §6 de CONTRIBUTING, et en option les issues Foundations du groupe A.                                      |
 | `CONTRIBUTING.md`                  | Les règles Git et GitHub de l'équipe (écrites par Benjamin). Version française : `CONTRIBUTING.fr.md`.                                                  |
 | `documentation/decisions/`         | Fiches de décision : monorepo + TypeScript, Prisma, UUID et timestamps, la stack Docker. Des réponses toutes prêtes à « pourquoi avez-vous choisi X ? » |
-| `README.md`                        | Provisoire ; le groupe C écrit la version finale.                                                                                                       |
+| `README.md`                        | Le projet en bref, pour les évaluateurs (groupe C).                                                                                                     |
 
 **PR = pull request** : sur GitHub, ta demande de merger une branche dans `main`. Elle montre le diff, recueille les reviews et lance la CI. Une fois approuvée et verte, elle est mergée en squash.
 
@@ -250,17 +248,5 @@ Une commande (`make`) démarre trois services. Seul le proxy est publié sur l'h
 | Docker           | Trois services, nginx en frontal, HTTPS sur 8443, certificat généré au premier démarrage         | [0004](../decisions/0004-docker-stack.fr.md)             |
 
 ---
-
-## À venir du groupe A (Merve)
-
-Fait : jour 1 (monorepo, package partagé, CI), jour 2 (stack Docker avec HTTPS), jours 3–4 (base NestJS, base de données), jour 5 (i18n, router, client de l'API, layout) et jour 6 (fonctionnalité d'exemple, [adding-a-feature.fr.md](adding-a-feature.fr.md), tests de l'API).
-
-| Jour | Livre                                                                                                   | Débloque                                           |
-| ---- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| 3    | Base NestJS (config, validation, format d'erreur) + enums, erreurs et pagination partagés               | Le travail sur l'API dans chaque groupe            |
-| 4    | Schéma Prisma (9 tables requises ; les 4 tables du buffer viennent plus tard), première migration, seed | Tout ce qui touche à la base de données            |
-| 5    | Router React + client API + i18n + CI                                                                   | Le travail sur l'interface dans chaque groupe      |
-| 6    | Fonctionnalité d'exemple complète + `adding-a-feature.md` + `contracts.md`                              | Point de départ à copier-coller pour chaque groupe |
-| 7    | Tag `v0.1.0-platform` + passation de 30 min                                                             | —                                                  |
 
 Une question, ou quelque chose de pas clair ? Ouvre une issue avec le label `group:A-platform` ou demande à Merve sur Discord : si ce doc n'y a pas répondu, c'est le doc qui a un bug.

@@ -3,8 +3,7 @@
     "label": "Idioma"
   },
   "home": {
-    "apiRunning": "API: en marcha (versión {{version}})",
-    "notesLink": "Funcionalidad de ejemplo: notas"
+    "apiRunning": "API: en marcha (versión {{version}})"
   },
   "footer": {
     "label": "Información legal",
@@ -35,26 +34,17 @@
     "invalidFormat": "Este formato no es válido.",
     "invalid": "Este valor no es válido."
   },
-  "notes": {
-    "title": "Notas (ejemplo)",
-    "intro": "Una funcionalidad de ejemplo para desarrolladores: publica una nota corta y aparecerá en la lista.",
-    "form": {
-      "label": "Tu nota",
-      "hint_one": "Hasta {{count}} carácter.",
-      "hint_many": "Hasta {{count}} de caracteres.",
-      "hint_other": "Hasta {{count}} caracteres.",
-      "submit": "Publicar",
-      "sending": "Publicando…"
-    },
-    "list": {
-      "count_one": "{{count}} nota",
-      "count_many": "{{count}} de notas",
-      "count_other": "{{count}} notas",
-      "empty": "Todavía no hay notas.",
-      "pages": "Páginas",
-      "page": "Página {{page}} de {{pageCount}}",
-      "previous": "Página anterior",
-      "next": "Página siguiente"
-    }
+  "ui": {
+    "online": "En línea",
+    "optional": "(opcional)",
+    "requiredFields": "Campos obligatorios",
+    "charactersLeft_one": "Queda {{count}} carácter",
+    "charactersLeft_many": "Quedan {{count}} de caracteres",
+    "charactersLeft_other": "Quedan {{count}} caracteres",
+    "charactersOver_one": "{{count}} carácter de más",
+    "charactersOver_many": "{{count}} de caracteres de más",
+    "charactersOver_other": "{{count}} caracteres de más",
+    "addTag": "Añadir la etiqueta {{tag}}",
+    "removeTag": "Eliminar la etiqueta {{tag}}"
   }
 }

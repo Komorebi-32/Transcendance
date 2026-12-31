@@ -3,8 +3,7 @@
     "label": "Language"
   },
   "home": {
-    "apiRunning": "API: running (version {{version}})",
-    "notesLink": "Example feature: notes"
+    "apiRunning": "API: running (version {{version}})"
   },
   "footer": {
     "label": "Legal information",
@@ -33,24 +32,15 @@
     "invalidFormat": "This format is not valid.",
     "invalid": "This value is not valid."
   },
-  "notes": {
-    "title": "Notes (example)",
-    "intro": "An example feature for developers: post a short note and it appears in the list.",
-    "form": {
-      "label": "Your note",
-      "hint_one": "Up to {{count}} character.",
-      "hint_other": "Up to {{count}} characters.",
-      "submit": "Post",
-      "sending": "Posting…"
-    },
-    "list": {
-      "count_one": "{{count}} note",
-      "count_other": "{{count}} notes",
-      "empty": "No notes yet.",
-      "pages": "Pages",
-      "page": "Page {{page}} of {{pageCount}}",
-      "previous": "Previous page",
-      "next": "Next page"
-    }
+  "ui": {
+    "online": "Online",
+    "optional": "(optional)",
+    "requiredFields": "Required fields",
+    "charactersLeft_one": "{{count}} character left",
+    "charactersLeft_other": "{{count}} characters left",
+    "charactersOver_one": "{{count}} character too many",
+    "charactersOver_other": "{{count}} characters too many",
+    "addTag": "Add the tag {{tag}}",
+    "removeTag": "Remove the tag {{tag}}"
   }
 }

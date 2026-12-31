@@ -10,5 +10,5 @@ export * from './content/files';
 export * from './enums';
 export * from './errors';
 export * from './health';
-export * from './notes'; // EXAMPLE feature, temporary (adding-a-feature.md)
+export * from './social/profiles';
 export * from './ws-events';

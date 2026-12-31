@@ -2,9 +2,9 @@
 
 # What is this doc
 
-The database schema, in two versions: **schema A** for the required part of the project (mandatory part + the 14 core points), and **schema B** for the required part plus the 7 buffer modules. The modules themselves are listed in [modules_and_workload.md](modules_and_workload.md).
+The database schema, in two versions: **schema A** for the required part of the project (mandatory part + the 14 core points), and **schema B** for the required part plus the 7 buffer modules and the forgotten password. The modules themselves are listed in [modules_and_workload.md](modules_and_workload.md).
 
-last update 24th of November
+last update 29th of December
 
 # Database schema
 
@@ -27,7 +27,8 @@ Assumptions:
 | content_tags | Add (schema A) | Many-to-many tags, fed by users and by image recognition. |
 | guestbook_entries | Drop | Not required by the subject or our notes, and it adds an endpoint, a UI and moderation rules. Chat, presence and live contents are enough for the real-time module. |
 | files, friendships, messages | Keep (schema A) | Unchanged. |
-| account_requests, notifications, user_totp, moderation_actions | Add (schema B only) | Needed by the GDPR, notification, 2FA and content moderation buffer modules (§4). |
+| account_requests, notifications, user_totp, recovery_codes, moderation_actions | Add (schema B only) | Needed by the GDPR, notification, 2FA and content moderation buffer modules (§4). |
+| password_resets | Add (schema B only) | Needed by the forgotten password ([decision 0006](decisions/0006-accounts-and-room-access.md)). |
 
 A hotspot is a frontend config entry: `vinyl player → type "music"`, `bookshelf → type "book"`, and so on. Clicking it calls the API with a type filter (e.g. `GET /api/rooms/:slug/contents?type=book`). A room is therefore the owner's contents plus a visibility setting. Visibility is enforced on every contents and file request.
 
@@ -35,9 +36,9 @@ A hotspot is a frontend config entry: `vinyl player → type "music"`, `bookshel
 
 | | Schema A: required part | Schema B: required part + buffer |
 |---|---|---|
-| Modules covered | Mandatory part + the 14 core points | + the 7 buffer modules |
-| Tables | 9 | 13 (the 9 of schema A + 4 new) |
-| New tables | - | `account_requests`, `notifications`, `user_totp`, `moderation_actions` |
+| Modules covered | Mandatory part + the 14 core points | + the 7 buffer modules and the forgotten password |
+| Tables | 9 | 15 (the 9 of schema A + 6 new) |
+| New tables | - | `account_requests`, `notifications`, `user_totp`, `recovery_codes`, `password_resets`, `moderation_actions` |
 | New columns on schema A tables | - | `users.locale`, `sessions.mfa_verified` |
 
 Which module needs what:
@@ -53,7 +54,8 @@ Which module needs what:
 | Image recognition and tagging | Core | content_tags (`source = ai`) |
 | GDPR compliance | Buffer | **account_requests** |
 | Notification system | Buffer | **notifications** |
-| Two-factor authentication | Buffer | **user_totp**, **sessions.mfa_verified** |
+| Two-factor authentication | Buffer | **user_totp**, **recovery_codes**, **sessions.mfa_verified** |
+| Forgotten password (not a module) | With the buffer | **password_resets** |
 | Content moderation AI | Buffer | **moderation_actions** |
 | Multiple languages | Buffer | **users.locale** (translations stay in frontend files) |
 | PWA, Additional browsers | Buffer | Nothing: no database change |
@@ -62,10 +64,10 @@ Which module needs what:
 
 | Table | Key fields | Relations and rules |
 |---|---|---|
-| users | id, email (unique), password_hash (nullable), display_name, avatar_file_id (nullable), created_at, last_seen_at (optional) | One room per user, created at sign-up. Email is unique, compared case-insensitively. `password_hash` is Argon2id or bcrypt, never returned by the API and never logged. It is null for accounts that only use OAuth. A null `avatar_file_id` means the default avatar. `users` and `files` reference each other, so make the avatar FK nullable with `ON DELETE SET NULL` and add it after both tables exist. |
-| oauth_accounts | id, user_id, provider, provider_user_id, created_at | Unique on (provider, provider_user_id). A user may link several providers. Deleted with the user. |
+| users | id, email (unique), password_hash (nullable), display_name, bio (nullable), avatar_file_id (nullable), created_at, last_seen_at (optional) | One room per user, created at sign-up. Email is unique, compared case-insensitively. `password_hash` is Argon2id or bcrypt, never returned by the API and never logged. It is null for accounts that only use OAuth. `display_name` is 1 to 50 characters (`DISPLAY_NAME_MAX_LENGTH` in `@ft/shared`), at sign-up and in the profile. A null `avatar_file_id` means the default avatar. `users` and `files` reference each other, so make the avatar FK nullable with `ON DELETE SET NULL` and add it after both tables exist. |
+| oauth_accounts | id, user_id, provider, provider_user_id, created_at | Unique on (provider, provider_user_id). A member cannot link a 42 account to an existing email account: a first 42 login with an email that already has an account is refused ([decision 0006](decisions/0006-accounts-and-room-access.md)). Deleted with the user. |
 | sessions | id, user_id, expires_at, created_at | `id` is a long random token (store only its hash). Deleted on logout. Checked on every request and on every WebSocket handshake. Expired rows are purged periodically. |
-| rooms | id, owner_id (unique), slug (unique), title, visibility, theme (optional), created_at | `visibility` is public, friends only or private. The slug is the share URL. No `version` column. Open decision: can visitors without an account view a public room? |
+| rooms | id, owner_id (unique), slug (unique), title, visibility, theme (optional), created_at | `visibility` is public, friends only or private. The slug is the share URL. No `version` column. An account is needed to view any room: "public" means every member ([decision 0006](decisions/0006-accounts-and-room-access.md)). |
 | contents | id, owner_id, type, title, description, creator, year, rating, file_id (nullable), provider, external_id, source_url, details (JSONB), details_version, created_at, updated_at | `type` is an enum (book, movie, music, meditation, photo, game, painting). `details` is validated against the schema for its `type` (§6). `rating` is 1-5. `file_id` must point to a file owned by the same user. Unique on (owner_id, provider, external_id) when `provider` is not null, so the same movie cannot be added twice. Visibility comes from the owner's room. |
 | content_tags | content_id, tag, source, confidence (nullable) | Primary key (content_id, tag). `source` is user or ai. Tags are stored lowercase and trimmed. Deleted with the content. Index on `tag` for search. A user can remove an AI tag. |
 | files | id, owner_id, mime_type, size, storage_path, thumbnail_path, checksum, created_at | Type and size are validated on both sides. Stored outside the web root and served only by the backend after an access check that follows the visibility of the room showing it. The file on disk is deleted with its row. Referenced by `contents.file_id` and `users.avatar_file_id`. |
@@ -102,7 +104,9 @@ Schema B keeps every table of schema A unchanged and adds the following.
 |---|---|---|---|
 | account_requests | GDPR | id, user_id, kind, token_hash, created_at, expires_at, confirmed_at (nullable) | `kind` is export or deletion. The token is single-use, stored hashed, sent by email and valid for a short time. An export or a deletion runs only after confirmation. A deletion removes the user's rows in every table and their files on disk. What happens to their messages in the other person's history (delete or anonymise) is decided with this module. |
 | notifications | Notification system | id, recipient_id, actor_id (nullable), type, payload (JSONB), created_at, read_at (nullable) | One row per recipient. `type` is an enum (friend request, friend accepted, new message, content created, updated or deleted, moderation warning...). `payload` holds what the notification displays and links to (e.g. the content id and title), so it still makes sense after the item is deleted. Created in the same transaction as the action that causes it, then pushed over the WebSocket. Index on (recipient_id, read_at, created_at) for the unread list. Deleted with the recipient; `actor_id` is set to null if the actor's account is deleted. |
-| user_totp | 2FA | user_id (primary key), secret_encrypted, enabled_at (nullable), last_used_step (nullable), created_at | At most one per user. The TOTP secret is encrypted with a key from `.env`, never stored in plain text and never returned after setup. `enabled_at` is set only once the user has confirmed a first code, so an unfinished setup does not lock them out. `last_used_step` rejects a code that was already used in the same 30-second window. Deleted with the user. Recovery codes (a small `recovery_codes` table with hashed codes) are optional. |
+| user_totp | 2FA | user_id (primary key), secret_encrypted, enabled_at (nullable), last_used_step (nullable), created_at | At most one per user. The TOTP secret is encrypted with a key from `.env`, never stored in plain text and never returned after setup. `enabled_at` is set only once the user has confirmed a first code, so an unfinished setup does not lock them out. `last_used_step` rejects a code that was already used in the same 30-second window. Deleted with the user, or when they turn off 2FA. |
+| recovery_codes | 2FA | id, user_id, code_hash, created_at, used_at (nullable) | Several per user, created when 2FA is turned on and shown once. Only their hash is stored. Each code works once, in place of the code from the app. `user_id` points to `user_totp`, so the codes are deleted with it. |
+| password_resets | Forgotten password | id, user_id, token_hash, created_at, expires_at, used_at (nullable) | The token is single-use, stored hashed, sent by email and valid for a short time. The answer is the same whether the email has an account or not. Changing the password with the link logs the member out on every device, so someone who stole the account is out too. A member who logs in with 42 has no password: the email tells them to log in with 42, with no link. Owned by group B, like the other login tables. Deleted with the user. |
 | moderation_actions | Content moderation AI | id, user_id, target_kind, content_id (nullable), action, reason, score (nullable), created_at | One row per automatic decision: the log behind "auto moderation, auto deletion, auto warning". `target_kind` is message, profile or content. `content_id` is set only when the text of an existing content is edited. `action` is rejected or warned. `reason` is the category returned by the model (e.g. violence, hate, harassment). A refused text is not stored. When the notification module exists, each warning also creates a notification for the author. |
 
 ### 4.2 New columns on schema A tables
@@ -110,7 +114,7 @@ Schema B keeps every table of schema A unchanged and adds the following.
 | Column | Module | Rules |
 |---|---|---|
 | users.locale (nullable) | Multiple languages | The member's preferred language (e.g. `fr`, `en`, `es`), used by the UI and by emails such as the GDPR confirmations. Null means "use the browser language". |
-| sessions.mfa_verified | 2FA | False after the password step for a user with 2FA enabled. Until it is true, the session can only call the "verify code" endpoint. Always true for users without 2FA. |
+| sessions.mfa_verified | 2FA | False after the password step for a user with 2FA enabled. Until it is true, the session can only call the "verify code" endpoint, with a code from the app or a recovery code. Always true for users without 2FA. |
 
 No status column is needed: chat messages, profile texts and content texts are checked before being saved, and refused if flagged (logged in `moderation_actions`). Images are not checked (decided Dec 11).
 
@@ -133,6 +137,8 @@ erDiagram
     users ||--o{ notifications : "receives (notifications)"
     users |o--o{ notifications : "triggers (notifications)"
     users ||--o| user_totp : "secures with (2FA)"
+    user_totp ||--o{ recovery_codes : "has (2FA)"
+    users ||--o{ password_resets : "makes (forgotten password)"
     users ||--o{ moderation_actions : "is subject of (moderation)"
     contents |o--o{ moderation_actions : "concerns (moderation)"
 ```

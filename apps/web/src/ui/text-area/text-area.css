@@ -1,0 +1,6 @@
+/* Figma: Text area. The rest of its look is shared with the other fields (field.css). */
+.text-area {
+  min-height: 96px;
+  padding: var(--space-sm);
+  resize: vertical; /* the member can make it taller, never wider than the form */
+}

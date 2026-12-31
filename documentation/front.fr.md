@@ -51,6 +51,18 @@ Les deux extras lisent la même liste de hotspots que le MVP, donc ils ne le blo
 - L'image de la pièce est celle en briques de jeu : `design/prototypes/showcase_room/lego_v2.png` (§3.2).
 - Le design system est le prototype Toy bricks room : https://www.figma.com/design/8y3gcvJmxqYaaiKc65vmYI (§6). Il met fin à la comparaison de prototypes décidée le 9 déc.
 
+**Décisions (29 déc.)**
+
+Détails et raisons : [décision 0006](decisions/0006-accounts-and-room-access.fr.md).
+
+- Il faut un compte pour voir une pièce, même publique. Dans ce doc, un « visiteur » est un membre dans la pièce de quelqu'un d'autre (§5.1).
+- Le formulaire de connexion a un lien « Mot de passe oublié ? » (§5.2).
+- La 2FA vient avec des codes de récupération (§5.1, §5.2).
+
+**Décisions (30 déc.)**
+
+- Le nom affiché a une seule limite partout : 50 caractères, `DISPLAY_NAME_MAX_LENGTH` dans `@ft/shared`. Le profil l'utilise déjà, et le formulaire d'inscription doit utiliser la même constante (§5.1).
+
 ## 1. Pourquoi la 2D est plus facile à expliquer que la 3D
 
 **2D (une image plate, quel que soit son style : §3.2)**
@@ -257,16 +269,16 @@ Chaque page se termine par un pied de page : les liens vers la Politique de conf
 
 | Page | Ce qu'elle fait | Demandée par | v1 |
 |---|---|---|---|
-| Accueil | Présente le site et contient les formulaires d'inscription et de connexion | Partie obligatoire (authentification), OAuth 2.0 | Oui |
+| Accueil | Présente le site et contient les formulaires d'inscription et de connexion. Dans le formulaire d'inscription, le nom affiché suit la même règle que dans le profil : 1 à 50 caractères, avec `DISPLAY_NAME_MAX_LENGTH` de `@ft/shared` | Partie obligatoire (authentification), OAuth 2.0 | Oui |
 | Création et modification du profil | Une seule page : vide quand le membre crée son profil, remplie avec ses infos actuelles pour les modifier. Contient l'upload de l'avatar. Ses textes sont vérifiés par l'IA de modération : un texte signalé est refusé, avec la raison | Gestion utilisateur standard, IA de modération de contenu | Oui |
-| Showcase room | L'image de la pièce, avec le titre du site et le menu d'icônes (§4). Les visiteurs voient la même page en lecture seule : le nom du propriétaire, pas de boutons d'ajout, et seulement si la visibilité de la pièce le permet (publique, amis seulement ou privée) | Le produit (pas un module) | Oui, sa propre pièce seulement. Le mode visiteur vient plus tard |
+| Showcase room | L'image de la pièce, avec le titre du site et le menu d'icônes (§4). Les visiteurs voient la même page en lecture seule : le nom du propriétaire, pas de boutons d'ajout, et seulement si la visibilité de la pièce le permet (publique, c'est-à-dire tous les membres, amis seulement ou privée) | Le produit (pas un module) | Oui, sa propre pièce seulement. Le mode visiteur vient plus tard |
 | Ajout et modification d'un contenu | Un formulaire pour ajouter un contenu à une catégorie (médium artistique) : les champs communs, puis les champs de sa catégorie. Montre la progression de l'upload, un aperçu, un bouton de suppression et les tags proposés par la reconnaissance d'images. La même page, pré-remplie, modifie un contenu. Ses textes sont vérifiés par l'IA de modération : un texte signalé est refusé dans le formulaire, avec la raison | Upload et gestion de fichiers, Reconnaissance et tagging d'images, IA de modération de contenu | Oui, ajout seulement. La modification vient plus tard |
 | Liste des contenus | Une page par catégorie : ses contenus, chacun avec une courte description. Un seul modèle de page sert pour toutes les catégories | Le produit | Non |
 | Détail d'un contenu | Une longue description d'un contenu. Peut-être pas dans le MVP, mais le formulaire d'ajout collecte déjà les infos détaillées, pour que la page puisse venir plus tard | Le produit | Non |
 | Profil | Les infos de n'importe quel membre : avatar, nom, statut en ligne, un bouton pour l'ajouter ou le retirer des amis, et un lien vers sa pièce. Sur son propre profil, un bouton Modifier mène à la page de modification | Gestion utilisateur standard, Interaction utilisateur | Non |
 | Amis et chat | Les amis du membre avec leur statut en ligne, les demandes d'amis (reçues et envoyées), et le chat. Un message du chat signalé par l'IA de modération est refusé et son auteur averti | Interaction utilisateur, Fonctionnalités temps réel, IA de modération de contenu | Non |
 | Recherche | Trouve des pièces, des membres et des contenus par catégorie ou par tag, avec des filtres, du tri et de la pagination. C'est aussi comme ça que les membres trouvent les autres pièces | Recherche avancée | Non |
-| Paramètres du compte | Les réglages privés, à part du profil public : mot de passe, visibilité de la pièce, activation de la 2FA, et les actions RGPD (demander, exporter et supprimer ses données) | 2FA, Conformité RGPD | Non |
+| Paramètres du compte | Les réglages privés, à part du profil public : mot de passe, visibilité de la pièce, activation de la 2FA avec ses codes de récupération, et les actions RGPD (demander, exporter et supprimer ses données) | 2FA, Conformité RGPD | Non |
 | Politique de confidentialité | Un vrai contenu, pas un texte provisoire. Liée depuis le pied de page de chaque page | Partie obligatoire : le projet est refusé sans elle | Non |
 | Conditions d'utilisation | Mêmes règles que la Politique de confidentialité | Partie obligatoire : le projet est refusé sans elles | Non |
 
@@ -276,8 +288,9 @@ Ce sont des états ou des panneaux plutôt que des pages entières, mais chacun 
 
 | Écran | Ce qu'il fait | Demandé par |
 |---|---|---|
-| Code 2FA | Demande le code de l'application d'authentification après le mot de passe, à la connexion | 2FA |
-| Retour de 42 | Affiché pendant que la connexion 42 se termine, avec un message d'erreur si le membre a refusé l'accès | OAuth 2.0 |
+| Code 2FA | Demande le code de l'application d'authentification après le mot de passe, à la connexion. Un lien permet d'utiliser un code de récupération à la place | 2FA |
+| Mot de passe oublié | Deux étapes : demander l'email, puis choisir un nouveau mot de passe depuis le lien reçu par email. La première étape ne dit jamais si l'email a un compte | Le produit |
+| Retour de 42 | Affiché pendant que la connexion 42 se termine, avec un message d'erreur si le membre a refusé l'accès, ou si l'email a déjà un compte (il faut alors se connecter avec le mot de passe) | OAuth 2.0 |
 | Confirmation RGPD | Là où mène le lien de l'email de confirmation : confirme l'export (et donne le téléchargement) ou la suppression | Conformité RGPD |
 | Notifications | Une liste déroulante sous l'icône cloche du menu d'icônes, mise à jour en direct | Système de notifications |
 | Erreurs | Page introuvable, pièce non accessible (privée ou amis seulement), et une page hors ligne pour l'app installée | Le produit, PWA |
