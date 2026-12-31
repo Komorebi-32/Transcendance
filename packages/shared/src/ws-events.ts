@@ -1,4 +1,5 @@
 import type { ApiError } from './errors';
+import type { Uuid } from './common';
 
 /**
  * Socket.IO events between the API and the web app.
@@ -18,6 +19,9 @@ import type { ApiError } from './errors';
 /** The reply to a client event that asks for one (a Socket.IO acknowledgement). */
 export type Ack<T = void> = { ok: true; data: T } | { ok: false; error: ApiError };
 
+export interface FriendPresenceEvent {
+  userId: Uuid;
+}
 /**
  * Events the server sends. Add yours here, e.g.
  *   'content.created': (event: ContentCreatedEvent) => void;
@@ -25,11 +29,19 @@ export type Ack<T = void> = { ok: true; data: T } | { ok: false; error: ApiError
 export interface ServerToClientEvents {
   /** An error outside any acknowledgement. Same shape as REST errors. */
   'app.error': (error: ApiError) => void;
+  'friend.online': (event: FriendPresenceEvent) => void;
+  'friend.offline': (event: FriendPresenceEvent) => void;
 }
 
 /**
  * Events the client sends. Add yours here, e.g.
  *   'chat.send': (input: ChatSendInput, ack: (reply: Ack<ChatMessage>) => void) => void;
  */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- group C adds the first events
-export interface ClientToServerEvents {}
+
+export interface PresenceList {
+  userIds: Uuid[];
+}
+
+export interface ClientToServerEvents {
+  'presence.list': (ack: (reply: Ack<PresenceList>) => void) => void;
+}
