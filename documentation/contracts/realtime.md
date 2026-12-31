@@ -8,7 +8,7 @@ Every WebSocket event of the app: its payload and who receives it. The types liv
 
 ## Presence
 
-**Status:** planned (issue #XX)
+**Status:** planned (issue #42)
 
 A member is **online** while at least one of their Socket.IO connections is open. Several tabs count as one member. Presence is kept in the API's memory: it is rebuilt when clients reconnect after a restart.
 

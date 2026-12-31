@@ -8,7 +8,7 @@ Tous les événements WebSocket de l'application : leur contenu et qui les reço
 
 ## Présence
 
-**Statut :** prévu (issue #XX)
+**Statut :** prévu (issue #42)
 
 Un membre est **en ligne** tant qu'au moins une de ses connexions Socket.IO est ouverte. Plusieurs onglets comptent pour un seul membre. La présence est gardée en mémoire par l'API : elle se reconstruit quand les clients se reconnectent après un redémarrage.
 
