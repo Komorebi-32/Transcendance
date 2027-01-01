@@ -7,6 +7,7 @@ export const API_PREFIX = 'api';
 export * from './common';
 export * from './content/contents';
 export * from './content/files';
+export * from './content/search';
 export * from './enums';
 export * from './errors';
 export * from './health';
