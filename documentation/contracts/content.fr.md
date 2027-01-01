@@ -62,6 +62,24 @@ Un fichier qui ne respecte pas une règle est refusé avant d'être envoyé :
 
 L'application web vérifie chaque fichier dans `uploadFile` (`apps/web/src/app/api/files.ts`), y compris les fichiers déposés sur le champ : l'attribut `accept` ne filtre que le sélecteur de fichiers.
 
+## Recherche de contenus
+
+Définie une seule fois dans `packages/shared/src/content/search.ts` (sous-issue #117), et utilisée par la page de recherche et par l'API (issue parente #116).
+
+- `ContentSearchQuerySchema` : la requête de `GET /api/search/contents`, lue dans l'URL, par ex. `?q=prince&type=book&sort=year&order=desc&page=2`. Chaque champ peut être omis.
+- `ContentSearchPageSchema` : une page de résultats, `paginatedSchema(ContentSchema)` ([contracts.fr.md](../platform/contracts.fr.md#identifiants-dates-et-pagination)).
+
+| Champ              | Règle                                                                  | Par défaut     |
+| ------------------ | ---------------------------------------------------------------------- | -------------- |
+| `q`                | les mots cherchés, jusqu'à 100 caractères (`SEARCH_TEXT_MAX_LENGTH`)   | aucun          |
+| `type`             | un des 7 types                                                         | tous les types |
+| `tag`              | un tag, jusqu'à 100 caractères, mis en minuscules comme `content_tags` | aucun          |
+| `sort`             | `title`, `createdAt`, `year` ou `rating` (`ContentSortSchema`)         | `title`        |
+| `order`            | `asc` ou `desc`                                                        | `asc`          |
+| `page`, `pageSize` | de `PageQuerySchema` : page 1 ou plus, 1 à 100 résultats par page      | 1, 20          |
+
+Les espaces autour de `q` et de `tag` sont retirés. Un champ vide (`?q=`, `?type=`) veut dire « rien choisi », pas une erreur : les filtres marchent donc sans mots. Du HTML ou du SQL dans `q` reste du simple texte : il n'est jamais exécuté.
+
 ## Routes
 
 ### `POST /api/files`

@@ -62,6 +62,24 @@ A file that breaks a rule is refused before it is sent:
 
 The web app checks every file in `uploadFile` (`apps/web/src/app/api/files.ts`), including files dropped on the field: the `accept` attribute only filters the file picker.
 
+## Content search
+
+Defined once in `packages/shared/src/content/search.ts` (sub-issue #117) and used by the search page and the API (parent issue #116).
+
+- `ContentSearchQuerySchema`: the query of `GET /api/search/contents`, read from the URL, e.g. `?q=prince&type=book&sort=year&order=desc&page=2`. Every field can be left out.
+- `ContentSearchPageSchema`: one page of results, `paginatedSchema(ContentSchema)` ([contracts.md](../platform/contracts.md#ids-dates-and-pagination)).
+
+| Field              | Rule                                                                 | Default    |
+| ------------------ | -------------------------------------------------------------------- | ---------- |
+| `q`                | the words searched, up to 100 characters (`SEARCH_TEXT_MAX_LENGTH`)  | none       |
+| `type`             | one of the 7 types                                                   | every type |
+| `tag`              | one tag, up to 100 characters, put in lower case like `content_tags` | none       |
+| `sort`             | `title`, `createdAt`, `year` or `rating` (`ContentSortSchema`)       | `title`    |
+| `order`            | `asc` or `desc`                                                      | `asc`      |
+| `page`, `pageSize` | from `PageQuerySchema`: page 1 or more, 1 to 100 results a page      | 1, 20      |
+
+The spaces around `q` and `tag` are removed. An empty field (`?q=`, `?type=`) means nothing chosen, not an error, so the filters work without words. HTML or SQL in `q` is kept as plain text: it is never run.
+
 ## Routes
 
 ### `POST /api/files`
